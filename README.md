@@ -118,7 +118,7 @@ API.
 
 ## The demo sessions
 
-Full instructions in [`demo/README.md`](demo/README.md). In short:
+In short:
 
 ```bash
 make traces     # export session traces for all three fixtures → docs/traces/
@@ -145,12 +145,7 @@ gives the same schedule every time.
 | `frontend/src/components/` | UI by area: `chat/`, `approval/`, `gantt/`, `charts/`, `artifacts/`, `timeline/`, `layout/` |
 | `frontend/src/lib/` | Typed mirrors of the backend models, the SSE client, formatting helpers |
 | `frontend/src/context/` | `AppContext` — the single client-side store |
-| `docs/` | `traces/` (generated session traces), `api/` (generated OpenAPI + endpoint table), `figures/` (screenshots), `findings/` (the A0 quota diagnosis and the C1 secret audit) |
-| `demo/` | How to reproduce every session |
 | `data/`, `experiments/`, `notebooks/` | Benchmark inputs and exploratory work supporting the evaluation chapter |
-
-`PROGRESS.md`, `DISCREPANCIES.md`, `QUESTIONS.md` and `CHANGES_FOR_THESIS.md` track the
-supervisor-review remediation and the handover back to the thesis text.
 
 ## Licence
 
