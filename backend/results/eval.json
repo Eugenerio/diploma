@@ -1,0 +1,127 @@
+{
+  "results": [
+    {
+      "fixture": "construction",
+      "description": "Professor's 24-task construction problem (RCPSP)",
+      "elapsed_s": 0.012,
+      "artifact_count": 32,
+      "counts_by_kind": {
+        "Message": 5,
+        "Draft": 1,
+        "ModelSelection": 1,
+        "ToolCall": 2,
+        "ToolResult": 2,
+        "Schedule": 1,
+        "Risk": 18,
+        "RiskSummary": 1,
+        "Reply": 1
+      },
+      "agents_visited": [
+        "explainer",
+        "modeler",
+        "planner",
+        "quality",
+        "scheduler"
+      ],
+      "total_artifact_elapsed_ms": 5,
+      "final_project_duration": 655,
+      "final_critical_path": [
+        "foundations",
+        "b_walls",
+        "a_roof",
+        "b_roof",
+        "a_windows",
+        "b_windows",
+        "c_walls",
+        "c_roof",
+        "c_windows",
+        "d_roof",
+        "e_roof",
+        "d_windows",
+        "e_windows",
+        "paths",
+        "acceptance"
+      ],
+      "final_solver": "rcpsp",
+      "task_count": 24
+    },
+    {
+      "fixture": "event_planning",
+      "description": "12-task conference event setup",
+      "elapsed_s": 0.003,
+      "artifact_count": 23,
+      "counts_by_kind": {
+        "Message": 5,
+        "Draft": 1,
+        "ModelSelection": 1,
+        "ToolCall": 2,
+        "ToolResult": 2,
+        "Schedule": 1,
+        "Risk": 9,
+        "RiskSummary": 1,
+        "Reply": 1
+      },
+      "agents_visited": [
+        "explainer",
+        "modeler",
+        "planner",
+        "quality",
+        "scheduler"
+      ],
+      "total_artifact_elapsed_ms": 1,
+      "final_project_duration": 19,
+      "final_critical_path": [
+        "venue",
+        "invites",
+        "speakers",
+        "agenda",
+        "rehearsal",
+        "setup",
+        "event",
+        "teardown"
+      ],
+      "final_solver": "rcpsp",
+      "task_count": 12
+    },
+    {
+      "fixture": "software",
+      "description": "16-task sprint-style build \u2014 design \u2192 parallel backend/frontend \u2192 testing \u2192 deploy",
+      "elapsed_s": 0.004,
+      "artifact_count": 28,
+      "counts_by_kind": {
+        "Message": 5,
+        "Draft": 1,
+        "ModelSelection": 1,
+        "ToolCall": 2,
+        "ToolResult": 2,
+        "Schedule": 1,
+        "Risk": 14,
+        "RiskSummary": 1,
+        "Reply": 1
+      },
+      "agents_visited": [
+        "explainer",
+        "modeler",
+        "planner",
+        "quality",
+        "scheduler"
+      ],
+      "total_artifact_elapsed_ms": 2,
+      "final_project_duration": 47,
+      "final_critical_path": [
+        "design",
+        "schema",
+        "be_core",
+        "be_api",
+        "fe_integration",
+        "test_integration",
+        "test_e2e",
+        "stage",
+        "uat",
+        "prod"
+      ],
+      "final_solver": "rcpsp",
+      "task_count": 16
+    }
+  ]
+}

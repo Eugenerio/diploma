@@ -1,0 +1,6010 @@
+[
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A",
+      "task_E",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_E', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_B', 'task_A', 'task_E', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_G",
+      "task_B",
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_G",
+      "task_B",
+      "task_E",
+      "task_F",
+      "task_A",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_G', 'task_B', 'task_E', 'task_A', 'task_C', 'task_D'] to achieve the goal ordering ['task_C', 'task_G', 'task_B', 'task_E', 'task_F', 'task_A', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_E",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_E', 'task_A', 'task_C', 'task_B', 'task_F'] to achieve the goal ordering ['task_B', 'task_C', 'task_D', 'task_A', 'task_E', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_G",
+      "task_H",
+      "task_E",
+      "task_A",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_A",
+      "task_F",
+      "task_H",
+      "task_D",
+      "task_B",
+      "task_C",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_D', 'task_G', 'task_H', 'task_E', 'task_A', 'task_F'] to achieve the goal ordering ['task_E', 'task_A', 'task_F', 'task_H', 'task_D', 'task_B', 'task_C', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_G",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_C",
+      "task_F",
+      "task_B",
+      "task_G",
+      "task_E",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_C', 'task_D', 'task_B', 'task_A', 'task_G', 'task_F'] to achieve the goal ordering ['task_D', 'task_C', 'task_F', 'task_B', 'task_G', 'task_E', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_D', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_H",
+      "task_G",
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_F",
+      "task_D",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_E",
+      "task_H",
+      "task_F",
+      "task_D",
+      "task_G",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_H', 'task_G', 'task_C', 'task_B', 'task_E', 'task_F', 'task_D', 'task_A'] to achieve the goal ordering ['task_B', 'task_E', 'task_H', 'task_F', 'task_D', 'task_G', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_D', 'task_B'] to achieve the goal ordering ['task_A', 'task_D', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_B', 'task_A', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_B",
+      "task_C",
+      "task_E",
+      "task_A",
+      "task_H",
+      "task_D",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_G",
+      "task_C",
+      "task_F",
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_B",
+      "task_H"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_B', 'task_C', 'task_E', 'task_A', 'task_H', 'task_D', 'task_G'] to achieve the goal ordering ['task_G', 'task_C', 'task_F', 'task_D', 'task_E', 'task_A', 'task_B', 'task_H']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_B', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_B', 'task_A'] to achieve the goal ordering ['task_C', 'task_D', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_F",
+      "task_C",
+      "task_G",
+      "task_E",
+      "task_B",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_G",
+      "task_F",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_F', 'task_C', 'task_G', 'task_E', 'task_B', 'task_D'] to achieve the goal ordering ['task_D', 'task_C', 'task_B', 'task_E', 'task_G', 'task_F', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_F",
+      "task_B",
+      "task_A",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_E",
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_F', 'task_B', 'task_A', 'task_E'] to achieve the goal ordering ['task_C', 'task_E', 'task_B', 'task_A', 'task_D', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_A', 'task_B'] to achieve the goal ordering ['task_B', 'task_D', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_G",
+      "task_F",
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_G",
+      "task_A",
+      "task_D",
+      "task_F",
+      "task_B",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_G', 'task_F', 'task_D', 'task_E', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_G', 'task_A', 'task_D', 'task_F', 'task_B', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_B",
+      "task_E",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_C', 'task_B', 'task_D', 'task_A', 'task_F'] to achieve the goal ordering ['task_D', 'task_C', 'task_A', 'task_B', 'task_E', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A', 'task_D'] to achieve the goal ordering ['task_B', 'task_A', 'task_D', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_F",
+      "task_C",
+      "task_E",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_E",
+      "task_F",
+      "task_D",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_F', 'task_C', 'task_E', 'task_D'] to achieve the goal ordering ['task_B', 'task_E', 'task_F', 'task_D', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_B",
+      "task_E",
+      "task_C",
+      "task_H",
+      "task_D",
+      "task_F",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_H",
+      "task_A",
+      "task_C",
+      "task_G",
+      "task_E",
+      "task_F",
+      "task_B",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_B', 'task_E', 'task_C', 'task_H', 'task_D', 'task_F', 'task_A'] to achieve the goal ordering ['task_H', 'task_A', 'task_C', 'task_G', 'task_E', 'task_F', 'task_B', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_C', 'task_D', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_G",
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_F",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_E",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_G', 'task_D', 'task_E', 'task_A', 'task_F', 'task_C'] to achieve the goal ordering ['task_F', 'task_B', 'task_D', 'task_A', 'task_C', 'task_E', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_D', 'task_A', 'task_C'] to achieve the goal ordering ['task_B', 'task_C', 'task_A', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_A', 'task_B', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_B",
+      "task_D",
+      "task_F",
+      "task_H",
+      "task_E",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_C",
+      "task_H",
+      "task_G",
+      "task_E",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_B', 'task_D', 'task_F', 'task_H', 'task_E', 'task_C', 'task_A'] to achieve the goal ordering ['task_F', 'task_C', 'task_H', 'task_G', 'task_E', 'task_D', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_E",
+      "task_B",
+      "task_D",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A', 'task_D', 'task_E'] to achieve the goal ordering ['task_A', 'task_E', 'task_B', 'task_D', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_D",
+      "task_H",
+      "task_B",
+      "task_C",
+      "task_G",
+      "task_E",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_B",
+      "task_F",
+      "task_H",
+      "task_G",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_D', 'task_H', 'task_B', 'task_C', 'task_G', 'task_E', 'task_A'] to achieve the goal ordering ['task_D', 'task_E', 'task_A', 'task_B', 'task_F', 'task_H', 'task_G', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_C",
+      "task_E",
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_G",
+      "task_A",
+      "task_D",
+      "task_F",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_C', 'task_E', 'task_B', 'task_D', 'task_A', 'task_G'] to achieve the goal ordering ['task_E', 'task_G', 'task_A', 'task_D', 'task_F', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_A', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_A', 'task_B', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_G",
+      "task_D",
+      "task_F",
+      "task_H",
+      "task_C",
+      "task_B",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_G",
+      "task_H",
+      "task_D",
+      "task_F",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_G', 'task_D', 'task_F', 'task_H', 'task_C', 'task_B', 'task_E'] to achieve the goal ordering ['task_B', 'task_A', 'task_C', 'task_G', 'task_H', 'task_D', 'task_F', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A'] to achieve the goal ordering ['task_B', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_F",
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_E",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_F', 'task_D', 'task_A', 'task_C', 'task_E'] to achieve the goal ordering ['task_F', 'task_A', 'task_D', 'task_C', 'task_E', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_H",
+      "task_G",
+      "task_F",
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_B",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_H",
+      "task_A",
+      "task_E",
+      "task_F",
+      "task_G",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_H', 'task_G', 'task_F', 'task_D', 'task_C', 'task_A', 'task_B', 'task_E'] to achieve the goal ordering ['task_D', 'task_H', 'task_A', 'task_E', 'task_F', 'task_G', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_H",
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_C",
+      "task_F",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_G",
+      "task_D",
+      "task_H",
+      "task_B",
+      "task_E",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_H', 'task_B', 'task_D', 'task_E', 'task_C', 'task_F', 'task_A'] to achieve the goal ordering ['task_C', 'task_A', 'task_G', 'task_D', 'task_H', 'task_B', 'task_E', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_F",
+      "task_D",
+      "task_E",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_E",
+      "task_B",
+      "task_F",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_F', 'task_D', 'task_E', 'task_B'] to achieve the goal ordering ['task_D', 'task_E', 'task_B', 'task_F', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_F",
+      "task_B",
+      "task_A",
+      "task_E",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_F",
+      "task_D",
+      "task_B",
+      "task_E",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_F', 'task_B', 'task_A', 'task_E', 'task_C'] to achieve the goal ordering ['task_A', 'task_F', 'task_D', 'task_B', 'task_E', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_D', 'task_A', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_E', 'task_A', 'task_B'] to achieve the goal ordering ['task_A', 'task_C', 'task_B', 'task_D', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_A', 'task_B'] to achieve the goal ordering ['task_A', 'task_C', 'task_B', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_A",
+      "task_B",
+      "task_E",
+      "task_G",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_E",
+      "task_F",
+      "task_G",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_A', 'task_B', 'task_E', 'task_G', 'task_C', 'task_D'] to achieve the goal ordering ['task_B', 'task_D', 'task_C', 'task_E', 'task_F', 'task_G', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_D",
+      "task_F",
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_F",
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_D', 'task_F', 'task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_A', 'task_F', 'task_B', 'task_D', 'task_C', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_F",
+      "task_B",
+      "task_D",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_F",
+      "task_B",
+      "task_C",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_F', 'task_B', 'task_D', 'task_E'] to achieve the goal ordering ['task_A', 'task_D', 'task_F', 'task_B', 'task_C', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_G",
+      "task_A",
+      "task_C",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_C",
+      "task_B",
+      "task_F",
+      "task_D",
+      "task_A",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_D', 'task_E', 'task_G', 'task_A', 'task_C', 'task_F'] to achieve the goal ordering ['task_E', 'task_C', 'task_B', 'task_F', 'task_D', 'task_A', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_B', 'task_A'] to achieve the goal ordering ['task_B', 'task_A', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_E",
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_B",
+      "task_E",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_E', 'task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_D', 'task_B', 'task_E', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_B",
+      "task_C",
+      "task_E",
+      "task_G",
+      "task_H",
+      "task_F",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_H",
+      "task_G",
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_B', 'task_C', 'task_E', 'task_G', 'task_H', 'task_F', 'task_A'] to achieve the goal ordering ['task_F', 'task_H', 'task_G', 'task_B', 'task_D', 'task_E', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_D",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B', 'task_D'] to achieve the goal ordering ['task_A', 'task_B', 'task_D', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_C",
+      "task_H",
+      "task_F",
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_G",
+      "task_F",
+      "task_E",
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_H"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_C', 'task_H', 'task_F', 'task_D', 'task_B', 'task_A', 'task_E'] to achieve the goal ordering ['task_A', 'task_G', 'task_F', 'task_E', 'task_D', 'task_C', 'task_B', 'task_H']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_D",
+      "task_H",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_H",
+      "task_A",
+      "task_C",
+      "task_G",
+      "task_E",
+      "task_D",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_A', 'task_C', 'task_B', 'task_E', 'task_D', 'task_H', 'task_F'] to achieve the goal ordering ['task_B', 'task_H', 'task_A', 'task_C', 'task_G', 'task_E', 'task_D', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_F",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_A",
+      "task_B",
+      "task_F",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_B', 'task_C', 'task_D', 'task_F', 'task_A'] to achieve the goal ordering ['task_E', 'task_A', 'task_B', 'task_F', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_F",
+      "task_B",
+      "task_G",
+      "task_A",
+      "task_E",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_E",
+      "task_G",
+      "task_C",
+      "task_F",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_F', 'task_B', 'task_G', 'task_A', 'task_E', 'task_D'] to achieve the goal ordering ['task_A', 'task_D', 'task_E', 'task_G', 'task_C', 'task_F', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_E",
+      "task_F",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_E",
+      "task_A",
+      "task_D",
+      "task_G",
+      "task_C",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_A', 'task_B', 'task_C', 'task_E', 'task_F', 'task_D'] to achieve the goal ordering ['task_B', 'task_E', 'task_A', 'task_D', 'task_G', 'task_C', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C', 'task_D'] to achieve the goal ordering ['task_B', 'task_C', 'task_D', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_A', 'task_D', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_E",
+      "task_F",
+      "task_G",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_F",
+      "task_C",
+      "task_G",
+      "task_D",
+      "task_A",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_E', 'task_F', 'task_G', 'task_C', 'task_B'] to achieve the goal ordering ['task_B', 'task_F', 'task_C', 'task_G', 'task_D', 'task_A', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_C",
+      "task_A",
+      "task_B",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_C', 'task_A', 'task_B', 'task_D'] to achieve the goal ordering ['task_D', 'task_A', 'task_C', 'task_B', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_C",
+      "task_E",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_D",
+      "task_F",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_C', 'task_E', 'task_D', 'task_B', 'task_A'] to achieve the goal ordering ['task_C', 'task_B', 'task_E', 'task_D', 'task_F', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_F",
+      "task_C",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_G",
+      "task_E",
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_D', 'task_A', 'task_B', 'task_F', 'task_C', 'task_G'] to achieve the goal ordering ['task_F', 'task_G', 'task_E', 'task_C', 'task_D', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_F",
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_G",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_G",
+      "task_B",
+      "task_F",
+      "task_E",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_F', 'task_D', 'task_E', 'task_A', 'task_G', 'task_C'] to achieve the goal ordering ['task_A', 'task_C', 'task_G', 'task_B', 'task_F', 'task_E', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_F",
+      "task_A",
+      "task_B",
+      "task_D",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_B', 'task_D', 'task_E', 'task_A', 'task_C'] to achieve the goal ordering ['task_E', 'task_F', 'task_A', 'task_B', 'task_D', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C', 'task_D'] to achieve the goal ordering ['task_C', 'task_D', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_E",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_E",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_A', 'task_E', 'task_B'] to achieve the goal ordering ['task_A', 'task_D', 'task_E', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_A",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_A', 'task_D'] to achieve the goal ordering ['task_A', 'task_D', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B', 'task_D'] to achieve the goal ordering ['task_D', 'task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_G",
+      "task_D",
+      "task_E",
+      "task_F",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_G",
+      "task_D",
+      "task_B",
+      "task_C",
+      "task_F",
+      "task_A",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_G', 'task_D', 'task_E', 'task_F', 'task_B', 'task_C'] to achieve the goal ordering ['task_G', 'task_D', 'task_B', 'task_C', 'task_F', 'task_A', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_F",
+      "task_E",
+      "task_B",
+      "task_G",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_D",
+      "task_G",
+      "task_A",
+      "task_C",
+      "task_F",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_F', 'task_E', 'task_B', 'task_G', 'task_C', 'task_A'] to achieve the goal ordering ['task_B', 'task_D', 'task_G', 'task_A', 'task_C', 'task_F', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_G",
+      "task_H",
+      "task_D",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_H",
+      "task_C",
+      "task_G",
+      "task_E",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_A', 'task_B', 'task_C', 'task_G', 'task_H', 'task_D', 'task_E'] to achieve the goal ordering ['task_F', 'task_H', 'task_C', 'task_G', 'task_E', 'task_D', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_E",
+      "task_A",
+      "task_D",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_E",
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_E', 'task_A', 'task_D', 'task_F'] to achieve the goal ordering ['task_C', 'task_E', 'task_D', 'task_B', 'task_A', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_E",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_D', 'task_E', 'task_B'] to achieve the goal ordering ['task_D', 'task_A', 'task_C', 'task_E', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_A",
+      "task_D",
+      "task_F",
+      "task_H",
+      "task_C",
+      "task_B",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_H",
+      "task_A",
+      "task_G",
+      "task_F",
+      "task_D",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_A', 'task_D', 'task_F', 'task_H', 'task_C', 'task_B', 'task_G'] to achieve the goal ordering ['task_E', 'task_H', 'task_A', 'task_G', 'task_F', 'task_D', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_F",
+      "task_E",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_F",
+      "task_C",
+      "task_E",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_F', 'task_E', 'task_A', 'task_B'] to achieve the goal ordering ['task_A', 'task_B', 'task_F', 'task_C', 'task_E', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_E",
+      "task_D",
+      "task_C",
+      "task_F",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_F",
+      "task_E",
+      "task_C",
+      "task_B",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_E', 'task_D', 'task_C', 'task_F', 'task_B'] to achieve the goal ordering ['task_A', 'task_F', 'task_E', 'task_C', 'task_B', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_C",
+      "task_E",
+      "task_B",
+      "task_D",
+      "task_G",
+      "task_A",
+      "task_H"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_B",
+      "task_H",
+      "task_G",
+      "task_C",
+      "task_F",
+      "task_A",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_C', 'task_E', 'task_B', 'task_D', 'task_G', 'task_A', 'task_H'] to achieve the goal ordering ['task_E', 'task_B', 'task_H', 'task_G', 'task_C', 'task_F', 'task_A', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_E",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_E', 'task_B', 'task_A'] to achieve the goal ordering ['task_C', 'task_E', 'task_D', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_D",
+      "task_E",
+      "task_F",
+      "task_B",
+      "task_C",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_E",
+      "task_G",
+      "task_F",
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_D', 'task_E', 'task_F', 'task_B', 'task_C', 'task_G'] to achieve the goal ordering ['task_D', 'task_E', 'task_G', 'task_F', 'task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_H",
+      "task_D",
+      "task_G",
+      "task_E",
+      "task_B",
+      "task_F",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_H",
+      "task_A",
+      "task_F",
+      "task_B",
+      "task_E",
+      "task_D",
+      "task_C",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_H', 'task_D', 'task_G', 'task_E', 'task_B', 'task_F', 'task_A', 'task_C'] to achieve the goal ordering ['task_H', 'task_A', 'task_F', 'task_B', 'task_E', 'task_D', 'task_C', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_F",
+      "task_G",
+      "task_D",
+      "task_C",
+      "task_E",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_G",
+      "task_A",
+      "task_F",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_F', 'task_G', 'task_D', 'task_C', 'task_E', 'task_A'] to achieve the goal ordering ['task_G', 'task_A', 'task_F', 'task_C', 'task_D', 'task_E', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_D', 'task_B'] to achieve the goal ordering ['task_B', 'task_C', 'task_A', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_F",
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_E",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_F', 'task_B', 'task_C', 'task_D', 'task_E'] to achieve the goal ordering ['task_C', 'task_A', 'task_D', 'task_B', 'task_E', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_F",
+      "task_E",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_F",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_D', 'task_C', 'task_F', 'task_E', 'task_B'] to achieve the goal ordering ['task_B', 'task_C', 'task_D', 'task_E', 'task_F', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_D', 'task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_D",
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_D",
+      "task_E",
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_D', 'task_B', 'task_C', 'task_A', 'task_E'] to achieve the goal ordering ['task_F', 'task_D', 'task_E', 'task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B",
+      "task_E",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B', 'task_E', 'task_D'] to achieve the goal ordering ['task_E', 'task_B', 'task_D', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_G",
+      "task_D",
+      "task_C",
+      "task_F",
+      "task_E",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_G",
+      "task_E",
+      "task_F",
+      "task_D",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_G', 'task_D', 'task_C', 'task_F', 'task_E', 'task_A'] to achieve the goal ordering ['task_A', 'task_C', 'task_G', 'task_E', 'task_F', 'task_D', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_G",
+      "task_B",
+      "task_E",
+      "task_C",
+      "task_D",
+      "task_F",
+      "task_H"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_F",
+      "task_C",
+      "task_D",
+      "task_H",
+      "task_G",
+      "task_A",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_G', 'task_B', 'task_E', 'task_C', 'task_D', 'task_F', 'task_H'] to achieve the goal ordering ['task_B', 'task_F', 'task_C', 'task_D', 'task_H', 'task_G', 'task_A', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_D', 'task_C'] to achieve the goal ordering ['task_D', 'task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_E",
+      "task_H",
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_G",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_E",
+      "task_B",
+      "task_G",
+      "task_H"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_E', 'task_H', 'task_B', 'task_C', 'task_D', 'task_G', 'task_A'] to achieve the goal ordering ['task_F', 'task_C', 'task_D', 'task_A', 'task_E', 'task_B', 'task_G', 'task_H']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_B', 'task_A'] to achieve the goal ordering ['task_D', 'task_A', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_D', 'task_A', 'task_C'] to achieve the goal ordering ['task_D', 'task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_E",
+      "task_F",
+      "task_H",
+      "task_C",
+      "task_B",
+      "task_G",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_F",
+      "task_G",
+      "task_E",
+      "task_H",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_E', 'task_F', 'task_H', 'task_C', 'task_B', 'task_G', 'task_A'] to achieve the goal ordering ['task_D', 'task_C', 'task_A', 'task_F', 'task_G', 'task_E', 'task_H', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_F",
+      "task_E",
+      "task_H",
+      "task_G",
+      "task_D",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_H",
+      "task_F",
+      "task_C",
+      "task_G",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_F', 'task_E', 'task_H', 'task_G', 'task_D', 'task_C', 'task_A'] to achieve the goal ordering ['task_E', 'task_D', 'task_A', 'task_H', 'task_F', 'task_C', 'task_G', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_E",
+      "task_F",
+      "task_A",
+      "task_D",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_C",
+      "task_F",
+      "task_B",
+      "task_E",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_E', 'task_F', 'task_A', 'task_D', 'task_C'] to achieve the goal ordering ['task_D', 'task_C', 'task_F', 'task_B', 'task_E', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_H",
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_G",
+      "task_B",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_G",
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_H",
+      "task_C",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_H', 'task_C', 'task_A', 'task_D', 'task_G', 'task_B', 'task_E'] to achieve the goal ordering ['task_A', 'task_G', 'task_B', 'task_D', 'task_E', 'task_H', 'task_C', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_G",
+      "task_E",
+      "task_A",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_E",
+      "task_F",
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_D', 'task_G', 'task_E', 'task_A', 'task_F'] to achieve the goal ordering ['task_B', 'task_E', 'task_F', 'task_C', 'task_D', 'task_A', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_F",
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_F",
+      "task_E",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_F', 'task_E', 'task_D', 'task_A', 'task_C'] to achieve the goal ordering ['task_A', 'task_B', 'task_F', 'task_E', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_B', 'task_C', 'task_D', 'task_A'] to achieve the goal ordering ['task_C', 'task_D', 'task_E', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_D",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_E', 'task_D', 'task_A'] to achieve the goal ordering ['task_B', 'task_A', 'task_C', 'task_D', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_E",
+      "task_D",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_E', 'task_D', 'task_C'] to achieve the goal ordering ['task_D', 'task_B', 'task_C', 'task_A', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_A",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_A', 'task_D'] to achieve the goal ordering ['task_A', 'task_D', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_G",
+      "task_D",
+      "task_B",
+      "task_E",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_F",
+      "task_D",
+      "task_G",
+      "task_E",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_G', 'task_D', 'task_B', 'task_E', 'task_C', 'task_A'] to achieve the goal ordering ['task_A', 'task_F', 'task_D', 'task_G', 'task_E', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_D', 'task_B'] to achieve the goal ordering ['task_C', 'task_D', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_F",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_F",
+      "task_B",
+      "task_G",
+      "task_D",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_C', 'task_B', 'task_E', 'task_F', 'task_G'] to achieve the goal ordering ['task_A', 'task_C', 'task_F', 'task_B', 'task_G', 'task_D', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_E",
+      "task_B",
+      "task_A",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_E', 'task_B', 'task_A', 'task_D'] to achieve the goal ordering ['task_C', 'task_B', 'task_D', 'task_E', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_A', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_E",
+      "task_B",
+      "task_F",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_D",
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_E', 'task_B', 'task_F', 'task_C', 'task_A'] to achieve the goal ordering ['task_F', 'task_D', 'task_B', 'task_C', 'task_A', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_E",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C', 'task_D', 'task_E'] to achieve the goal ordering ['task_D', 'task_A', 'task_C', 'task_E', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A'] to achieve the goal ordering ['task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_A",
+      "task_F",
+      "task_B",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_F",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_A', 'task_F', 'task_B', 'task_C', 'task_D'] to achieve the goal ordering ['task_E', 'task_D', 'task_A', 'task_F', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_E",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_D', 'task_E', 'task_B'] to achieve the goal ordering ['task_B', 'task_D', 'task_A', 'task_E', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_F",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_F",
+      "task_E",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_F', 'task_C', 'task_D', 'task_E', 'task_A'] to achieve the goal ordering ['task_C', 'task_F', 'task_E', 'task_D', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_E",
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_D",
+      "task_E",
+      "task_G",
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_E', 'task_B', 'task_A', 'task_D', 'task_C', 'task_F'] to achieve the goal ordering ['task_F', 'task_D', 'task_E', 'task_G', 'task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_H",
+      "task_B",
+      "task_F",
+      "task_G",
+      "task_D",
+      "task_E",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_F",
+      "task_C",
+      "task_H",
+      "task_G",
+      "task_E",
+      "task_D",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_H', 'task_B', 'task_F', 'task_G', 'task_D', 'task_E', 'task_A'] to achieve the goal ordering ['task_A', 'task_F', 'task_C', 'task_H', 'task_G', 'task_E', 'task_D', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_F",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_E",
+      "task_G",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_C', 'task_B', 'task_D', 'task_A', 'task_F', 'task_G'] to achieve the goal ordering ['task_F', 'task_D', 'task_C', 'task_A', 'task_E', 'task_G', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_E",
+      "task_A",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_E', 'task_A', 'task_D'] to achieve the goal ordering ['task_E', 'task_C', 'task_D', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_G",
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_E",
+      "task_D",
+      "task_G",
+      "task_B",
+      "task_C",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_G', 'task_D', 'task_E', 'task_A', 'task_C', 'task_F'] to achieve the goal ordering ['task_A', 'task_E', 'task_D', 'task_G', 'task_B', 'task_C', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_D', 'task_B', 'task_C'] to achieve the goal ordering ['task_A', 'task_B', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_E",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_C",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C', 'task_E', 'task_D'] to achieve the goal ordering ['task_A', 'task_D', 'task_B', 'task_C', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_B', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_E",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_B', 'task_A', 'task_E'] to achieve the goal ordering ['task_A', 'task_D', 'task_B', 'task_E', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_F",
+      "task_G",
+      "task_E",
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_H"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_H",
+      "task_E",
+      "task_A",
+      "task_F",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_F', 'task_G', 'task_E', 'task_A', 'task_D', 'task_B', 'task_H'] to achieve the goal ordering ['task_B', 'task_D', 'task_C', 'task_H', 'task_E', 'task_A', 'task_F', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_B', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_F",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_C",
+      "task_F",
+      "task_A",
+      "task_B",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_D', 'task_A', 'task_C', 'task_F', 'task_B'] to achieve the goal ordering ['task_E', 'task_C', 'task_F', 'task_A', 'task_B', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_E",
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_D', 'task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_D', 'task_E', 'task_B', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C', 'task_D'] to achieve the goal ordering ['task_C', 'task_D', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_E",
+      "task_F",
+      "task_C",
+      "task_G",
+      "task_H",
+      "task_D",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_C",
+      "task_G",
+      "task_D",
+      "task_F",
+      "task_H",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_E', 'task_F', 'task_C', 'task_G', 'task_H', 'task_D', 'task_A'] to achieve the goal ordering ['task_E', 'task_C', 'task_G', 'task_D', 'task_F', 'task_H', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B",
+      "task_D",
+      "task_F",
+      "task_E",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_F",
+      "task_D",
+      "task_G",
+      "task_E",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B', 'task_D', 'task_F', 'task_E', 'task_G'] to achieve the goal ordering ['task_C', 'task_F', 'task_D', 'task_G', 'task_E', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_H",
+      "task_A",
+      "task_G",
+      "task_C",
+      "task_E",
+      "task_F",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_H",
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_G",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_H', 'task_A', 'task_G', 'task_C', 'task_E', 'task_F', 'task_D'] to achieve the goal ordering ['task_F', 'task_H', 'task_E', 'task_A', 'task_C', 'task_D', 'task_G', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_G",
+      "task_D",
+      "task_F",
+      "task_E",
+      "task_C",
+      "task_A",
+      "task_H"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_F",
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_H",
+      "task_G",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_G', 'task_D', 'task_F', 'task_E', 'task_C', 'task_A', 'task_H'] to achieve the goal ordering ['task_E', 'task_F', 'task_C', 'task_A', 'task_D', 'task_H', 'task_G', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_D', 'task_B', 'task_C'] to achieve the goal ordering ['task_B', 'task_C', 'task_D', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_F",
+      "task_B",
+      "task_E",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_E",
+      "task_G",
+      "task_A",
+      "task_F",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_D', 'task_F', 'task_B', 'task_E', 'task_G'] to achieve the goal ordering ['task_B', 'task_E', 'task_G', 'task_A', 'task_F', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_G",
+      "task_C",
+      "task_E",
+      "task_H"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_G",
+      "task_H",
+      "task_E",
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_A', 'task_D', 'task_B', 'task_G', 'task_C', 'task_E', 'task_H'] to achieve the goal ordering ['task_C', 'task_G', 'task_H', 'task_E', 'task_B', 'task_D', 'task_A', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_G",
+      "task_F",
+      "task_E",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_G",
+      "task_A",
+      "task_F",
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_B', 'task_G', 'task_F', 'task_E', 'task_A'] to achieve the goal ordering ['task_G', 'task_A', 'task_F', 'task_B', 'task_C', 'task_D', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_B', 'task_A'] to achieve the goal ordering ['task_B', 'task_D', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_D', 'task_B', 'task_E'] to achieve the goal ordering ['task_A', 'task_C', 'task_D', 'task_E', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_A",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_A', 'task_D'] to achieve the goal ordering ['task_C', 'task_A', 'task_D', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_A', 'task_B', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_E",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A', 'task_D', 'task_E'] to achieve the goal ordering ['task_B', 'task_A', 'task_E', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_G",
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_F",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_F",
+      "task_E",
+      "task_B",
+      "task_G",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_G', 'task_D', 'task_B', 'task_A', 'task_F', 'task_C'] to achieve the goal ordering ['task_A', 'task_D', 'task_F', 'task_E', 'task_B', 'task_G', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_F",
+      "task_D",
+      "task_A",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_E",
+      "task_C",
+      "task_A",
+      "task_F",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_F', 'task_D', 'task_A', 'task_E'] to achieve the goal ordering ['task_D', 'task_E', 'task_C', 'task_A', 'task_F', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_G",
+      "task_F",
+      "task_D",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_F",
+      "task_E",
+      "task_B",
+      "task_G",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B', 'task_G', 'task_F', 'task_D', 'task_E'] to achieve the goal ordering ['task_D', 'task_F', 'task_E', 'task_B', 'task_G', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_H",
+      "task_D",
+      "task_F",
+      "task_C",
+      "task_B",
+      "task_G",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_G",
+      "task_H",
+      "task_E",
+      "task_A",
+      "task_F",
+      "task_B",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_H', 'task_D', 'task_F', 'task_C', 'task_B', 'task_G', 'task_E'] to achieve the goal ordering ['task_C', 'task_G', 'task_H', 'task_E', 'task_A', 'task_F', 'task_B', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_A",
+      "task_D",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_F",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_E', 'task_A', 'task_D', 'task_F'] to achieve the goal ordering ['task_D', 'task_A', 'task_B', 'task_C', 'task_F', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_D', 'task_E', 'task_A'] to achieve the goal ordering ['task_D', 'task_A', 'task_B', 'task_C', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_E",
+      "task_G",
+      "task_D",
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_D",
+      "task_C",
+      "task_G",
+      "task_F",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_E', 'task_G', 'task_D', 'task_B', 'task_C', 'task_A'] to achieve the goal ordering ['task_E', 'task_D', 'task_C', 'task_G', 'task_F', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_D', 'task_B'] to achieve the goal ordering ['task_B', 'task_C', 'task_D', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_F",
+      "task_G",
+      "task_A",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_G",
+      "task_D",
+      "task_E",
+      "task_C",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_D', 'task_F', 'task_G', 'task_A', 'task_E'] to achieve the goal ordering ['task_A', 'task_B', 'task_G', 'task_D', 'task_E', 'task_C', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_F",
+      "task_H",
+      "task_E",
+      "task_B",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_F",
+      "task_H",
+      "task_D",
+      "task_E",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_C', 'task_F', 'task_H', 'task_E', 'task_B', 'task_G'] to achieve the goal ordering ['task_B', 'task_A', 'task_C', 'task_F', 'task_H', 'task_D', 'task_E', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_H",
+      "task_A",
+      "task_E",
+      "task_B",
+      "task_F",
+      "task_G",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_E",
+      "task_B",
+      "task_G",
+      "task_H",
+      "task_D",
+      "task_A",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_H', 'task_A', 'task_E', 'task_B', 'task_F', 'task_G', 'task_C', 'task_D'] to achieve the goal ordering ['task_C', 'task_E', 'task_B', 'task_G', 'task_H', 'task_D', 'task_A', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_F",
+      "task_A",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_F",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_D', 'task_F', 'task_A', 'task_E'] to achieve the goal ordering ['task_B', 'task_C', 'task_D', 'task_E', 'task_F', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_B', 'task_D', 'task_C', 'task_A', 'task_E'] to achieve the goal ordering ['task_E', 'task_C', 'task_D', 'task_B', 'task_A', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_H",
+      "task_A",
+      "task_E",
+      "task_G",
+      "task_B",
+      "task_D",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_H",
+      "task_G",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_H', 'task_A', 'task_E', 'task_G', 'task_B', 'task_D', 'task_C'] to achieve the goal ordering ['task_F', 'task_A', 'task_B', 'task_C', 'task_D', 'task_H', 'task_G', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_D', 'task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_B', 'task_D', 'task_A', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_A",
+      "task_F",
+      "task_D",
+      "task_G",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_E",
+      "task_G",
+      "task_F",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_A', 'task_F', 'task_D', 'task_G', 'task_B', 'task_C'] to achieve the goal ordering ['task_B', 'task_A', 'task_D', 'task_E', 'task_G', 'task_F', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_E",
+      "task_D",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_D', 'task_E', 'task_C'] to achieve the goal ordering ['task_B', 'task_A', 'task_E', 'task_D', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_A', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_D', 'task_C', 'task_B', 'task_E'] to achieve the goal ordering ['task_E', 'task_B', 'task_A', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_E",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_F",
+      "task_E",
+      "task_G",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_D', 'task_B', 'task_A', 'task_C', 'task_E', 'task_F'] to achieve the goal ordering ['task_C', 'task_D', 'task_A', 'task_F', 'task_E', 'task_G', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_E', 'task_A', 'task_C', 'task_D'] to achieve the goal ordering ['task_B', 'task_E', 'task_D', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_H",
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_G",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_F",
+      "task_D",
+      "task_G",
+      "task_H",
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_H', 'task_E', 'task_D', 'task_A', 'task_G', 'task_C', 'task_B'] to achieve the goal ordering ['task_E', 'task_F', 'task_D', 'task_G', 'task_H', 'task_B', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A', 'task_D'] to achieve the goal ordering ['task_B', 'task_D', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_F",
+      "task_A",
+      "task_E",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_F",
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_F', 'task_A', 'task_E', 'task_B'] to achieve the goal ordering ['task_E', 'task_F', 'task_B', 'task_D', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_A",
+      "task_B",
+      "task_E",
+      "task_D",
+      "task_F",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_C",
+      "task_E",
+      "task_F",
+      "task_B",
+      "task_G",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_A', 'task_B', 'task_E', 'task_D', 'task_F', 'task_C'] to achieve the goal ordering ['task_D', 'task_C', 'task_E', 'task_F', 'task_B', 'task_G', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_D",
+      "task_H",
+      "task_F",
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_H",
+      "task_F",
+      "task_E",
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_D', 'task_H', 'task_F', 'task_A', 'task_C', 'task_B', 'task_G'] to achieve the goal ordering ['task_H', 'task_F', 'task_E', 'task_C', 'task_D', 'task_B', 'task_A', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_D",
+      "task_G",
+      "task_C",
+      "task_F",
+      "task_A",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_G",
+      "task_A",
+      "task_F",
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_D', 'task_G', 'task_C', 'task_F', 'task_A', 'task_E'] to achieve the goal ordering ['task_G', 'task_A', 'task_F', 'task_C', 'task_B', 'task_E', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_G",
+      "task_E",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_F",
+      "task_D",
+      "task_G",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_D', 'task_B', 'task_A', 'task_G', 'task_E', 'task_C'] to achieve the goal ordering ['task_C', 'task_B', 'task_E', 'task_F', 'task_D', 'task_G', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_G",
+      "task_B",
+      "task_C",
+      "task_H",
+      "task_D",
+      "task_E",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_G",
+      "task_B",
+      "task_F",
+      "task_H"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_G', 'task_B', 'task_C', 'task_H', 'task_D', 'task_E', 'task_A'] to achieve the goal ordering ['task_C', 'task_E', 'task_D', 'task_A', 'task_G', 'task_B', 'task_F', 'task_H']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_F",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_E",
+      "task_B",
+      "task_F",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_E', 'task_A', 'task_C', 'task_F', 'task_B'] to achieve the goal ordering ['task_A', 'task_C', 'task_E', 'task_B', 'task_F', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_D', 'task_C', 'task_A'] to achieve the goal ordering ['task_B', 'task_A', 'task_D', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_F",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_F",
+      "task_D",
+      "task_E",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_B', 'task_C', 'task_A', 'task_F', 'task_D'] to achieve the goal ordering ['task_A', 'task_B', 'task_F', 'task_D', 'task_E', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_G",
+      "task_C",
+      "task_E",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_E",
+      "task_G",
+      "task_F",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_B', 'task_G', 'task_C', 'task_E', 'task_F'] to achieve the goal ordering ['task_C', 'task_D', 'task_B', 'task_E', 'task_G', 'task_F', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_D', 'task_B'] to achieve the goal ordering ['task_D', 'task_A', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_E",
+      "task_G",
+      "task_H",
+      "task_F",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_D",
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_F",
+      "task_H",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_D', 'task_C', 'task_E', 'task_G', 'task_H', 'task_F', 'task_A'] to achieve the goal ordering ['task_E', 'task_D', 'task_B', 'task_C', 'task_A', 'task_F', 'task_H', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_E",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_E",
+      "task_B",
+      "task_D",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_B', 'task_E', 'task_C'] to achieve the goal ordering ['task_C', 'task_E', 'task_B', 'task_D', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_C', 'task_B', 'task_A', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_A', 'task_B', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_C",
+      "task_E",
+      "task_F",
+      "task_B",
+      "task_A",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_G",
+      "task_D",
+      "task_F",
+      "task_E",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_C', 'task_E', 'task_F', 'task_B', 'task_A', 'task_D'] to achieve the goal ordering ['task_C', 'task_B', 'task_G', 'task_D', 'task_F', 'task_E', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_E",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_F",
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_B', 'task_A', 'task_E', 'task_F'] to achieve the goal ordering ['task_E', 'task_F', 'task_A', 'task_B', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_F",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_F",
+      "task_E",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_D', 'task_C', 'task_B', 'task_F', 'task_E'] to achieve the goal ordering ['task_A', 'task_D', 'task_B', 'task_F', 'task_E', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_D",
+      "task_F",
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_E",
+      "task_D",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_D', 'task_F', 'task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_B', 'task_C', 'task_A', 'task_E', 'task_D', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_G",
+      "task_F",
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_E",
+      "task_C",
+      "task_G",
+      "task_B",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_G', 'task_F', 'task_B', 'task_A', 'task_D', 'task_E'] to achieve the goal ordering ['task_D', 'task_A', 'task_E', 'task_C', 'task_G', 'task_B', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_E",
+      "task_F",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_E",
+      "task_A",
+      "task_F",
+      "task_B",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_E', 'task_F', 'task_B', 'task_A'] to achieve the goal ordering ['task_C', 'task_E', 'task_A', 'task_F', 'task_B', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_E",
+      "task_F",
+      "task_G",
+      "task_B",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_D",
+      "task_E",
+      "task_G",
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_E', 'task_F', 'task_G', 'task_B', 'task_D'] to achieve the goal ordering ['task_F', 'task_D', 'task_E', 'task_G', 'task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_E",
+      "task_C",
+      "task_F",
+      "task_G",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_F",
+      "task_E",
+      "task_D",
+      "task_G",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_E', 'task_C', 'task_F', 'task_G', 'task_D'] to achieve the goal ordering ['task_B', 'task_A', 'task_F', 'task_E', 'task_D', 'task_G', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_G",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_B",
+      "task_G",
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_E', 'task_D', 'task_A', 'task_C', 'task_G', 'task_F'] to achieve the goal ordering ['task_D', 'task_B', 'task_G', 'task_E', 'task_A', 'task_C', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_D', 'task_A'] to achieve the goal ordering ['task_D', 'task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_C",
+      "task_F",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_C', 'task_F', 'task_D', 'task_B', 'task_A'] to achieve the goal ordering ['task_F', 'task_A', 'task_C', 'task_D', 'task_E', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_C",
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_A",
+      "task_E",
+      "task_D",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_C', 'task_E', 'task_D', 'task_A', 'task_B'] to achieve the goal ordering ['task_F', 'task_A', 'task_E', 'task_D', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_F",
+      "task_G",
+      "task_H",
+      "task_E",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_H",
+      "task_G",
+      "task_C",
+      "task_B",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_F', 'task_G', 'task_H', 'task_E', 'task_C', 'task_D'] to achieve the goal ordering ['task_E', 'task_D', 'task_A', 'task_H', 'task_G', 'task_C', 'task_B', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_E",
+      "task_G",
+      "task_C",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_F",
+      "task_G",
+      "task_A",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_B', 'task_A', 'task_E', 'task_G', 'task_C', 'task_F'] to achieve the goal ordering ['task_C', 'task_D', 'task_B', 'task_F', 'task_G', 'task_A', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_B",
+      "task_E",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_B', 'task_E', 'task_C', 'task_A'] to achieve the goal ordering ['task_E', 'task_C', 'task_B', 'task_D', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_E",
+      "task_G",
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_C",
+      "task_D",
+      "task_G",
+      "task_A",
+      "task_B",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_E', 'task_G', 'task_A', 'task_D', 'task_C', 'task_B'] to achieve the goal ordering ['task_F', 'task_C', 'task_D', 'task_G', 'task_A', 'task_B', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_D', 'task_E', 'task_A', 'task_C'] to achieve the goal ordering ['task_A', 'task_C', 'task_B', 'task_E', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_G",
+      "task_A",
+      "task_E",
+      "task_C",
+      "task_B",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_G",
+      "task_A",
+      "task_E",
+      "task_D",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_G', 'task_A', 'task_E', 'task_C', 'task_B', 'task_F'] to achieve the goal ordering ['task_F', 'task_G', 'task_A', 'task_E', 'task_D', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_A', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_A",
+      "task_G",
+      "task_B",
+      "task_E",
+      "task_H",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_H",
+      "task_F",
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_E",
+      "task_D",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_A', 'task_G', 'task_B', 'task_E', 'task_H', 'task_C', 'task_D'] to achieve the goal ordering ['task_H', 'task_F', 'task_B', 'task_C', 'task_A', 'task_E', 'task_D', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_E",
+      "task_G",
+      "task_F",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_B",
+      "task_F",
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_D', 'task_C', 'task_E', 'task_G', 'task_F', 'task_B'] to achieve the goal ordering ['task_E', 'task_B', 'task_F', 'task_C', 'task_D', 'task_A', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_H",
+      "task_B",
+      "task_E",
+      "task_F",
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_H",
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_F",
+      "task_E",
+      "task_G",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_H', 'task_B', 'task_E', 'task_F', 'task_D', 'task_C', 'task_A', 'task_G'] to achieve the goal ordering ['task_H', 'task_B', 'task_D', 'task_C', 'task_F', 'task_E', 'task_G', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_F",
+      "task_G",
+      "task_A",
+      "task_B",
+      "task_H",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_G",
+      "task_F",
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_E",
+      "task_H"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_F', 'task_G', 'task_A', 'task_B', 'task_H', 'task_E'] to achieve the goal ordering ['task_C', 'task_G', 'task_F', 'task_B', 'task_D', 'task_A', 'task_E', 'task_H']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A'] to achieve the goal ordering ['task_B', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_E",
+      "task_B",
+      "task_H",
+      "task_C",
+      "task_G",
+      "task_D",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_E",
+      "task_F",
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_G",
+      "task_H"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_E', 'task_B', 'task_H', 'task_C', 'task_G', 'task_D', 'task_F'] to achieve the goal ordering ['task_A', 'task_E', 'task_F', 'task_C', 'task_D', 'task_B', 'task_G', 'task_H']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_F",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_D",
+      "task_F",
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_C', 'task_D', 'task_B', 'task_F', 'task_A'] to achieve the goal ordering ['task_E', 'task_D', 'task_F', 'task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_F",
+      "task_G",
+      "task_E",
+      "task_H",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_B",
+      "task_H",
+      "task_G",
+      "task_C",
+      "task_E",
+      "task_F",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C', 'task_F', 'task_G', 'task_E', 'task_H', 'task_D'] to achieve the goal ordering ['task_D', 'task_B', 'task_H', 'task_G', 'task_C', 'task_E', 'task_F', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_G",
+      "task_F",
+      "task_E",
+      "task_D",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_C",
+      "task_D",
+      "task_F",
+      "task_G",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_G', 'task_F', 'task_E', 'task_D', 'task_B'] to achieve the goal ordering ['task_E', 'task_C', 'task_D', 'task_F', 'task_G', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_A', 'task_B', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_H",
+      "task_D",
+      "task_F",
+      "task_E",
+      "task_C",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_C",
+      "task_H",
+      "task_A",
+      "task_G",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_H', 'task_D', 'task_F', 'task_E', 'task_C', 'task_G'] to achieve the goal ordering ['task_B', 'task_D', 'task_E', 'task_C', 'task_H', 'task_A', 'task_G', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_C",
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_E",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_F",
+      "task_G",
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_C', 'task_A', 'task_D', 'task_B', 'task_E', 'task_F'] to achieve the goal ordering ['task_E', 'task_F', 'task_G', 'task_D', 'task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_H",
+      "task_B",
+      "task_G",
+      "task_C",
+      "task_D",
+      "task_F",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_D",
+      "task_E",
+      "task_G",
+      "task_A",
+      "task_C",
+      "task_F",
+      "task_H"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_H', 'task_B', 'task_G', 'task_C', 'task_D', 'task_F', 'task_E'] to achieve the goal ordering ['task_B', 'task_D', 'task_E', 'task_G', 'task_A', 'task_C', 'task_F', 'task_H']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_E",
+      "task_G",
+      "task_F",
+      "task_C",
+      "task_B",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_A",
+      "task_G",
+      "task_F",
+      "task_D",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_E', 'task_G', 'task_F', 'task_C', 'task_B', 'task_D'] to achieve the goal ordering ['task_E', 'task_A', 'task_G', 'task_F', 'task_D', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_D', 'task_B', 'task_C'] to achieve the goal ordering ['task_A', 'task_D', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_E', 'task_D', 'task_A', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_C', 'task_D', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_E",
+      "task_F",
+      "task_H",
+      "task_B",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_G",
+      "task_A",
+      "task_F",
+      "task_H",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_A', 'task_E', 'task_F', 'task_H', 'task_B', 'task_G'] to achieve the goal ordering ['task_D', 'task_C', 'task_B', 'task_G', 'task_A', 'task_F', 'task_H', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_D",
+      "task_G",
+      "task_B",
+      "task_H",
+      "task_A",
+      "task_C",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A",
+      "task_E",
+      "task_D",
+      "task_H",
+      "task_G",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_D', 'task_G', 'task_B', 'task_H', 'task_A', 'task_C', 'task_E'] to achieve the goal ordering ['task_C', 'task_B', 'task_A', 'task_E', 'task_D', 'task_H', 'task_G', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_F",
+      "task_E",
+      "task_H",
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_G",
+      "task_H",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_F', 'task_E', 'task_H', 'task_A', 'task_C', 'task_D', 'task_G'] to achieve the goal ordering ['task_F', 'task_C', 'task_B', 'task_D', 'task_A', 'task_G', 'task_H', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_B', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_B', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_E",
+      "task_A",
+      "task_D",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_E",
+      "task_F",
+      "task_D",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_E', 'task_A', 'task_D', 'task_F'] to achieve the goal ordering ['task_A', 'task_E', 'task_F', 'task_D', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_A', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_B",
+      "task_A",
+      "task_F",
+      "task_C",
+      "task_G",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_F",
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_G",
+      "task_E",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_B', 'task_A', 'task_F', 'task_C', 'task_G', 'task_E'] to achieve the goal ordering ['task_F', 'task_B', 'task_A', 'task_D', 'task_G', 'task_E', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_C",
+      "task_B",
+      "task_G",
+      "task_A",
+      "task_F",
+      "task_E"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_G",
+      "task_B",
+      "task_F",
+      "task_D",
+      "task_E",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_C', 'task_B', 'task_G', 'task_A', 'task_F', 'task_E'] to achieve the goal ordering ['task_A', 'task_G', 'task_B', 'task_F', 'task_D', 'task_E', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_E",
+      "task_G",
+      "task_D",
+      "task_A",
+      "task_H",
+      "task_B",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_C",
+      "task_H",
+      "task_B",
+      "task_D",
+      "task_G",
+      "task_A",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_E', 'task_G', 'task_D', 'task_A', 'task_H', 'task_B', 'task_F'] to achieve the goal ordering ['task_E', 'task_C', 'task_H', 'task_B', 'task_D', 'task_G', 'task_A', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_E",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_E', 'task_C', 'task_D'] to achieve the goal ordering ['task_B', 'task_E', 'task_A', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_F",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_F",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_D', 'task_E', 'task_F', 'task_A'] to achieve the goal ordering ['task_C', 'task_B', 'task_A', 'task_D', 'task_F', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_D', 'task_C', 'task_B'] to achieve the goal ordering ['task_B', 'task_D', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_B",
+      "task_D",
+      "task_F",
+      "task_E",
+      "task_H",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_G",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_F",
+      "task_B",
+      "task_H"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_B', 'task_D', 'task_F', 'task_E', 'task_H', 'task_A', 'task_C'] to achieve the goal ordering ['task_A', 'task_G', 'task_C', 'task_D', 'task_E', 'task_F', 'task_B', 'task_H']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_D",
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_E",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_D', 'task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_A', 'task_B', 'task_C', 'task_E', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_D",
+      "task_E",
+      "task_B",
+      "task_C",
+      "task_G",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_F",
+      "task_D",
+      "task_G",
+      "task_B",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_D', 'task_E', 'task_B', 'task_C', 'task_G', 'task_A'] to achieve the goal ordering ['task_C', 'task_A', 'task_F', 'task_D', 'task_G', 'task_B', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_B",
+      "task_G",
+      "task_A",
+      "task_D",
+      "task_F",
+      "task_C",
+      "task_H"
+    ],
+    "goal_order": [
+      "task_G",
+      "task_H",
+      "task_E",
+      "task_F",
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_B', 'task_G', 'task_A', 'task_D', 'task_F', 'task_C', 'task_H'] to achieve the goal ordering ['task_G', 'task_H', 'task_E', 'task_F', 'task_A', 'task_D', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_C",
+      "task_B",
+      "task_D",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_C",
+      "task_E",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_C', 'task_B', 'task_D', 'task_A'] to achieve the goal ordering ['task_D', 'task_C', 'task_E', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_A",
+      "task_G",
+      "task_D",
+      "task_B",
+      "task_H",
+      "task_C",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_H",
+      "task_C",
+      "task_E",
+      "task_B",
+      "task_A",
+      "task_F",
+      "task_D",
+      "task_G"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_A', 'task_G', 'task_D', 'task_B', 'task_H', 'task_C', 'task_F'] to achieve the goal ordering ['task_H', 'task_C', 'task_E', 'task_B', 'task_A', 'task_F', 'task_D', 'task_G']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_E",
+      "task_B",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_F",
+      "task_B",
+      "task_C",
+      "task_A",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_D', 'task_E', 'task_B', 'task_F'] to achieve the goal ordering ['task_E', 'task_F', 'task_B', 'task_C', 'task_A', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_A', 'task_B'] to achieve the goal ordering ['task_B', 'task_C', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_G",
+      "task_D",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_C",
+      "task_B",
+      "task_G",
+      "task_A",
+      "task_F",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_A', 'task_C', 'task_B', 'task_G', 'task_D', 'task_F'] to achieve the goal ordering ['task_E', 'task_C', 'task_B', 'task_G', 'task_A', 'task_F', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A'] to achieve the goal ordering ['task_C', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_F",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_A",
+      "task_F",
+      "task_E",
+      "task_D",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_E', 'task_D', 'task_A', 'task_F', 'task_C'] to achieve the goal ordering ['task_C', 'task_A', 'task_F', 'task_E', 'task_D', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_B', 'task_A'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_B",
+      "task_C",
+      "task_D",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_E",
+      "task_D",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_B', 'task_C', 'task_D', 'task_A'] to achieve the goal ordering ['task_A', 'task_E', 'task_D', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_D",
+      "task_A",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_D', 'task_B', 'task_A'] to achieve the goal ordering ['task_C', 'task_D', 'task_A', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_A",
+      "task_G",
+      "task_E",
+      "task_B",
+      "task_H",
+      "task_C",
+      "task_F"
+    ],
+    "goal_order": [
+      "task_G",
+      "task_F",
+      "task_B",
+      "task_H",
+      "task_A",
+      "task_D",
+      "task_E",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_A', 'task_G', 'task_E', 'task_B', 'task_H', 'task_C', 'task_F'] to achieve the goal ordering ['task_G', 'task_F', 'task_B', 'task_H', 'task_A', 'task_D', 'task_E', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_D",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_D', 'task_C'] to achieve the goal ordering ['task_A', 'task_D', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_F",
+      "task_B",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_G",
+      "task_E",
+      "task_C",
+      "task_B",
+      "task_F",
+      "task_D",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_E', 'task_A', 'task_C', 'task_F', 'task_B', 'task_G'] to achieve the goal ordering ['task_G', 'task_E', 'task_C', 'task_B', 'task_F', 'task_D', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_A",
+      "task_B",
+      "task_D",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_E",
+      "task_B",
+      "task_A",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_A', 'task_B', 'task_D', 'task_C'] to achieve the goal ordering ['task_C', 'task_E', 'task_B', 'task_A', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_E",
+      "task_C",
+      "task_G",
+      "task_D",
+      "task_B",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_F",
+      "task_G",
+      "task_B",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_E', 'task_C', 'task_G', 'task_D', 'task_B', 'task_A'] to achieve the goal ordering ['task_E', 'task_A', 'task_C', 'task_F', 'task_G', 'task_B', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_E",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_E",
+      "task_C",
+      "task_D",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_E', 'task_C', 'task_D'] to achieve the goal ordering ['task_A', 'task_E', 'task_C', 'task_D', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_C",
+      "task_B"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C'] to achieve the goal ordering ['task_A', 'task_C', 'task_B']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_A",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_C",
+      "task_B",
+      "task_A"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_A', 'task_C'] to achieve the goal ordering ['task_C', 'task_B', 'task_A']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_D",
+      "task_F",
+      "task_C",
+      "task_E",
+      "task_G",
+      "task_H",
+      "task_A",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_B",
+      "task_D",
+      "task_C",
+      "task_G",
+      "task_F",
+      "task_A",
+      "task_H"
+    ],
+    "query": "Reorder tasks from ['task_D', 'task_F', 'task_C', 'task_E', 'task_G', 'task_H', 'task_A', 'task_B'] to achieve the goal ordering ['task_E', 'task_B', 'task_D', 'task_C', 'task_G', 'task_F', 'task_A', 'task_H']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_E",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_D",
+      "task_A",
+      "task_C",
+      "task_B",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_C', 'task_E', 'task_D'] to achieve the goal ordering ['task_D', 'task_A', 'task_C', 'task_B', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_B",
+      "task_C",
+      "task_A"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_B', 'task_C', 'task_A'] to achieve the goal ordering ['task_A', 'task_B', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 6
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_B",
+      "task_E",
+      "task_D",
+      "task_C"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_B",
+      "task_D",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_B', 'task_E', 'task_D', 'task_C'] to achieve the goal ordering ['task_E', 'task_B', 'task_D', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 10
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_B",
+      "task_A",
+      "task_G",
+      "task_E",
+      "task_H",
+      "task_C",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_D",
+      "task_A",
+      "task_H",
+      "task_G",
+      "task_B",
+      "task_C",
+      "task_F"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_B', 'task_A', 'task_G', 'task_E', 'task_H', 'task_C', 'task_D'] to achieve the goal ordering ['task_E', 'task_D', 'task_A', 'task_H', 'task_G', 'task_B', 'task_C', 'task_F']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_E",
+      "task_C",
+      "task_F",
+      "task_A",
+      "task_D",
+      "task_B",
+      "task_G"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_F",
+      "task_G",
+      "task_B",
+      "task_E",
+      "task_D",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_E', 'task_C', 'task_F', 'task_A', 'task_D', 'task_B', 'task_G'] to achieve the goal ordering ['task_A', 'task_F', 'task_G', 'task_B', 'task_E', 'task_D', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_A",
+      "task_B",
+      "task_C",
+      "task_E",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_A",
+      "task_B",
+      "task_F",
+      "task_D",
+      "task_C",
+      "task_E"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_A', 'task_B', 'task_C', 'task_E', 'task_D'] to achieve the goal ordering ['task_A', 'task_B', 'task_F', 'task_D', 'task_C', 'task_E']. Each step can only move one task at a time.",
+    "optimal_steps": 12
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_D",
+      "task_C",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_D', 'task_C', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_G",
+      "task_E",
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_F",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_G",
+      "task_E",
+      "task_F",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_G', 'task_E', 'task_A', 'task_C', 'task_D', 'task_F', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_C', 'task_G', 'task_E', 'task_F', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 14
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_A",
+      "task_C",
+      "task_D",
+      "task_B"
+    ],
+    "goal_order": [
+      "task_B",
+      "task_A",
+      "task_C",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_A', 'task_C', 'task_D', 'task_B'] to achieve the goal ordering ['task_B', 'task_A', 'task_C', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 8
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_F",
+      "task_A",
+      "task_H",
+      "task_C",
+      "task_B",
+      "task_G",
+      "task_E",
+      "task_D"
+    ],
+    "goal_order": [
+      "task_G",
+      "task_F",
+      "task_A",
+      "task_C",
+      "task_H",
+      "task_B",
+      "task_E",
+      "task_D"
+    ],
+    "query": "Reorder tasks from ['task_F', 'task_A', 'task_H', 'task_C', 'task_B', 'task_G', 'task_E', 'task_D'] to achieve the goal ordering ['task_G', 'task_F', 'task_A', 'task_C', 'task_H', 'task_B', 'task_E', 'task_D']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  },
+  {
+    "domain": "task_ordering",
+    "initial_order": [
+      "task_C",
+      "task_G",
+      "task_E",
+      "task_F",
+      "task_D",
+      "task_A",
+      "task_B",
+      "task_H"
+    ],
+    "goal_order": [
+      "task_E",
+      "task_G",
+      "task_D",
+      "task_H",
+      "task_B",
+      "task_F",
+      "task_A",
+      "task_C"
+    ],
+    "query": "Reorder tasks from ['task_C', 'task_G', 'task_E', 'task_F', 'task_D', 'task_A', 'task_B', 'task_H'] to achieve the goal ordering ['task_E', 'task_G', 'task_D', 'task_H', 'task_B', 'task_F', 'task_A', 'task_C']. Each step can only move one task at a time.",
+    "optimal_steps": 16
+  }
+]

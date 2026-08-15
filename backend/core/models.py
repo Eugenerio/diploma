@@ -1,0 +1,300 @@
+"""Typed data models for tasks, schedule, agents, and approval flow."""
+
+from typing import Any, Dict, List, Literal, Optional
+
+from pydantic import BaseModel, Field
+
+from core.blackboard import Artifact
+from core.memory import WorkingMemory
+
+
+# ---------------------------------------------------------------------------
+# Domain: Tasks & Schedule
+# ---------------------------------------------------------------------------
+
+SolverName = Literal["cpm", "rcpsp", "cpm_fallback", "crash", "pert"]
+
+
+class Person(BaseModel):
+    id: str
+    name: str
+    skills: List[str] = []
+
+
+class PertEstimate(BaseModel):
+    optimistic: int     # "a"
+    most_likely: int    # "m"
+    pessimistic: int    # "b"
+
+
+class Task(BaseModel):
+    id: str
+    name: str
+    duration: int
+    dependencies: List[str] = []
+    resources: Optional[Dict[str, int]] = None
+    required_skills: List[str] = []
+    assigned_to: Optional[List[str]] = None
+    duration_estimate: Optional[PertEstimate] = None
+
+
+class ScheduledTask(Task):
+    early_start: int
+    early_finish: int
+    late_start: int
+    late_finish: int
+    slack: int
+    is_critical: bool
+
+
+class ScheduleResult(BaseModel):
+    tasks: List[ScheduledTask]
+    project_duration: int
+    critical_path: List[str]
+    solver: SolverName = "cpm"
+    resource_capacities: Optional[Dict[str, int]] = None
+    people: Optional[List[Person]] = None
+
+
+class CrashResult(BaseModel):
+    schedule: ScheduleResult
+    crash_dict: Dict[str, int]
+    total_cost: float
+    original_duration: int
+    optimized_duration: int
+    reduction: int
+
+
+# ---------------------------------------------------------------------------
+# Model selection & stochastic (PERT) results
+# ---------------------------------------------------------------------------
+
+ModelKind = Literal["cpm", "rcpsp", "crash", "pert"]
+
+
+class ModelSelection(BaseModel):
+    kind: ModelKind
+    why: List[str] = []
+    alternatives_considered: List[Dict[str, Any]] = []   # [{"kind": "...", "why_rejected": "..."}]
+
+
+class StochasticResult(BaseModel):
+    expected_project_duration: float
+    variance: float
+    std_dev: float
+    p_by_day: Dict[int, float] = {}
+    critical_path_expected: List[str] = []
+    distribution_samples: Optional[List[float]] = None
+
+
+# ---------------------------------------------------------------------------
+# Risks (deterministic analysis output)
+# ---------------------------------------------------------------------------
+
+RiskKind = Literal["zero_slack", "long_crit_task", "spof", "overloaded", "resource_peak"]
+Severity = Literal["high", "medium", "low"]
+
+
+class Risk(BaseModel):
+    severity: Severity
+    kind: RiskKind
+    task_ids: List[str]
+    message: str
+    mitigation: str
+
+
+class Concern(BaseModel):
+    id: str
+    proposal_id: str
+    severity: Severity
+    rule: str
+    message: str
+    round: int = 0
+
+
+class Rebuttal(BaseModel):
+    id: str
+    concern_id: str
+    proposal_id: str
+    argument: str
+    round: int = 1
+
+
+# ---------------------------------------------------------------------------
+# Sprint Coach proposals
+# ---------------------------------------------------------------------------
+
+MutationOp = Literal[
+    "update_duration",
+    "add_task",
+    "remove_dependency",
+    "add_dependency",
+    "reassign",
+    "split",
+]
+
+
+class TaskMutation(BaseModel):
+    op: MutationOp
+    task_id: str
+    payload: Dict[str, Any] = {}
+
+
+class ImpactStats(BaseModel):
+    duration_delta: int
+    cost_delta: float = 0.0
+    critical_path_changed: bool = False
+
+
+class ScheduleDiff(BaseModel):
+    before: Optional[ScheduleResult] = None
+    after: Optional[ScheduleResult] = None
+    tasks_changed: List[str] = []
+
+
+ProposalKind = Literal["parallelize", "crash", "rebalance", "split"]
+
+
+class Proposal(BaseModel):
+    id: str
+    kind: ProposalKind
+    summary: str
+    rationale: str
+    mutations: List[TaskMutation]
+    diff: ScheduleDiff
+    impact: ImpactStats
+    provenance: Dict[str, Any] = {}
+    revision_of: Optional[str] = None
+    round: int = 0
+
+
+class Decision(BaseModel):
+    proposal_id: str
+    accepted: bool
+
+
+# ---------------------------------------------------------------------------
+# Chat I/O
+# ---------------------------------------------------------------------------
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class ChatRequest(BaseModel):
+    message: str
+    history: List[ChatMessage] = []
+    current_tasks: List[Task] = []
+    schedule: Optional[ScheduleResult] = None
+    resource_capacities: Optional[Dict[str, int]] = None
+    people: Optional[List[Person]] = None
+    thread_id: Optional[str] = None
+    brief_id: Optional[str] = None
+    user_key: Optional[str] = None
+    # User-set crash budget in PLN. Routed straight into WorkingMemory as a
+    # `budget` constraint so Sprint Coach picks it up via the existing
+    # auto-injection in agents/sprint_coach.py.
+    budget_pln: Optional[float] = None
+
+
+class ChatResumeRequest(BaseModel):
+    thread_id: str
+    decisions: List[Decision]
+
+
+# ---------------------------------------------------------------------------
+# Graph progress
+# ---------------------------------------------------------------------------
+
+GraphPhase = Literal[
+    "planning", "modelling", "scheduling", "auditing", "proposing",
+    "awaiting_approval", "done",
+]
+
+
+class PhaseEvent(BaseModel):
+    """Which stage of a turn the graph has just entered.
+
+    Emitted per node entry so the UI can always say what the system is doing —
+    and, crucially, when it has stopped and is waiting for the user. `phase` and
+    `label` are user-facing; `node` is the internal LangGraph node name, kept for
+    the trace and for tests, and never shown as prose.
+    """
+
+    phase: GraphPhase
+    node: str
+    label: str
+    is_terminal: bool
+
+
+# ---------------------------------------------------------------------------
+# Model-provider failures
+# ---------------------------------------------------------------------------
+
+LLMErrorKind = Literal["rate_limit", "auth", "unavailable", "unknown"]
+LLMLimitKind = Literal["per_minute", "per_day", "unknown"]
+
+
+class LLMErrorEvent(BaseModel):
+    """A model-provider failure, described in terms the user can act on.
+
+    Emitted as the SSE `error` frame and stored as the payload of an `Error`
+    blackboard artifact. `message` is the only field rendered as prose and is
+    written for a project manager: no provider strings, no exception class
+    names, no stack traces — those stay in the server log.
+    """
+
+    kind: LLMErrorKind
+    message: str
+    is_transient: bool
+    failed_at_node: str
+    retry_after_seconds: Optional[int] = None
+    # Only meaningful when kind == "rate_limit".
+    limit_kind: Optional[LLMLimitKind] = None
+    # How many times the call was attempted before the failure was reported.
+    attempts: int = 1
+
+
+# ---------------------------------------------------------------------------
+# Zero-quota demo replay
+# ---------------------------------------------------------------------------
+
+class DemoFixture(BaseModel):
+    """One checked-in evaluation fixture, offered as a replayable session."""
+
+    name: str
+    description: str
+    task_count: int
+
+
+class DemoReplayResponse(BaseModel):
+    """A complete pre-computed session: everything the UI needs to render a
+    finished turn that is paused at the approval gate, produced by running the
+    real graph against a checked-in fixture with a scripted model substitute.
+
+    `used_live_model` is part of the contract, not decoration: the point of this
+    endpoint is that it is false.
+    """
+
+    fixture: str
+    description: str
+    message: str
+    reply: str
+    thread_id: str
+    awaiting_approval: bool
+    used_live_model: bool = False
+
+    tasks: List[Task] = []
+    people: List[Person] = []
+    resource_capacities: Dict[str, int] = {}
+    schedule: Optional[ScheduleResult] = None
+    schedule_pre_edit: Optional[ScheduleResult] = None
+    risks: List[Risk] = []
+    proposals: List[Proposal] = []
+    concerns: List[Concern] = []
+    artifacts: List[Artifact] = []
+    phases: List[PhaseEvent] = []
+    memory: WorkingMemory = Field(default_factory=WorkingMemory)
+    model_selection: Optional[ModelSelection] = None
+    stochastic_result: Optional[StochasticResult] = None

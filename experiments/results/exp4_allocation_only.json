@@ -1,0 +1,402 @@
+[
+  {
+    "n_agents": 3,
+    "n_tasks": 9,
+    "n_assigned": 9,
+    "skill_match_rate": 1.0,
+    "time_s": 0.091,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 9,
+    "n_assigned": 9,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 10,
+    "n_assigned": 10,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 7,
+    "n_assigned": 7,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 12,
+    "n_assigned": 12,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 2,
+    "n_tasks": 8,
+    "n_assigned": 8,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 2,
+    "n_tasks": 11,
+    "n_assigned": 11,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 10,
+    "n_assigned": 10,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 11,
+    "n_assigned": 11,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 2,
+    "n_tasks": 10,
+    "n_assigned": 10,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 2,
+    "n_tasks": 6,
+    "n_assigned": 6,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 12,
+    "n_assigned": 12,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 10,
+    "n_assigned": 10,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 2,
+    "n_tasks": 9,
+    "n_assigned": 9,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 8,
+    "n_assigned": 8,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 9,
+    "n_assigned": 9,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 12,
+    "n_assigned": 12,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 2,
+    "n_tasks": 10,
+    "n_assigned": 10,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 8,
+    "n_assigned": 8,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 6,
+    "n_assigned": 6,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 6,
+    "n_assigned": 6,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 8,
+    "n_assigned": 8,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 9,
+    "n_assigned": 9,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 10,
+    "n_assigned": 10,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 2,
+    "n_tasks": 9,
+    "n_assigned": 9,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 11,
+    "n_assigned": 11,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 10,
+    "n_assigned": 10,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 8,
+    "n_assigned": 8,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 8,
+    "n_assigned": 8,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 9,
+    "n_assigned": 9,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 6,
+    "n_assigned": 6,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 9,
+    "n_assigned": 9,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 2,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 9,
+    "n_assigned": 9,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 9,
+    "n_assigned": 9,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 6,
+    "n_assigned": 6,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 4,
+    "n_tasks": 5,
+    "n_assigned": 5,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 5,
+    "n_tasks": 7,
+    "n_assigned": 7,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 6,
+    "n_assigned": 6,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  },
+  {
+    "n_agents": 3,
+    "n_tasks": 6,
+    "n_assigned": 6,
+    "skill_match_rate": 1.0,
+    "time_s": 0.0,
+    "success": true
+  }
+]

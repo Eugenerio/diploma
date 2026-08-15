@@ -1,0 +1,178 @@
+{
+  "name": "software",
+  "description": "16-task sprint-style build — design → parallel backend/frontend → testing → deploy",
+  "message": "Plan a 4-sprint software build.",
+  "tasks": [
+    {
+      "id": "design",
+      "name": "UX + API design",
+      "duration": 5,
+      "dependencies": [],
+      "resources": {"devs": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "schema",
+      "name": "Database schema",
+      "duration": 3,
+      "dependencies": ["design"],
+      "resources": {"devs": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "be_core",
+      "name": "Backend core",
+      "duration": 8,
+      "dependencies": ["schema"],
+      "resources": {"devs": 2},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "be_auth",
+      "name": "Auth module",
+      "duration": 4,
+      "dependencies": ["be_core"],
+      "resources": {"devs": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "be_api",
+      "name": "API endpoints",
+      "duration": 6,
+      "dependencies": ["be_core"],
+      "resources": {"devs": 2},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "fe_shell",
+      "name": "Frontend shell",
+      "duration": 3,
+      "dependencies": ["design"],
+      "resources": {"devs": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "fe_pages",
+      "name": "Page components",
+      "duration": 8,
+      "dependencies": ["fe_shell"],
+      "resources": {"devs": 2},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "fe_integration",
+      "name": "Wire FE to API",
+      "duration": 4,
+      "dependencies": ["fe_pages", "be_api"],
+      "resources": {"devs": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "test_unit",
+      "name": "Unit tests",
+      "duration": 4,
+      "dependencies": ["be_api", "fe_pages"],
+      "resources": {"qa": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "test_integration",
+      "name": "Integration tests",
+      "duration": 5,
+      "dependencies": ["fe_integration"],
+      "resources": {"qa": 2},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "test_e2e",
+      "name": "E2E / smoke",
+      "duration": 3,
+      "dependencies": ["test_integration"],
+      "resources": {"qa": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "perf",
+      "name": "Perf / load",
+      "duration": 2,
+      "dependencies": ["test_integration"],
+      "resources": {"qa": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "docs",
+      "name": "Docs + runbook",
+      "duration": 3,
+      "dependencies": ["fe_integration"],
+      "resources": {"devs": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "stage",
+      "name": "Deploy to staging",
+      "duration": 1,
+      "dependencies": ["test_e2e", "perf"],
+      "resources": {"devs": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "uat",
+      "name": "User acceptance",
+      "duration": 3,
+      "dependencies": ["stage"],
+      "resources": {"qa": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "prod",
+      "name": "Production release",
+      "duration": 1,
+      "dependencies": ["uat", "docs"],
+      "resources": {"devs": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    }
+  ],
+  "resource_capacities": {"devs": 3, "qa": 2},
+  "people": [],
+  "script": [
+    {"name": "_final", "text": "planner: no task changes"},
+    {"name": "_final", "text": "modeler: picked rcpsp — resources present"},
+    {"name": "solve_rcpsp", "args": {}},
+    {"name": "_final", "text": "scheduler: RCPSP completed"},
+    {"name": "analyze_risks", "args": {}},
+    {"name": "_final", "text": "quality_a: risks analyzed"},
+    {"name": "_final", "text": "Sprint build scheduled."}
+  ]
+}

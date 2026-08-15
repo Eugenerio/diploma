@@ -1,0 +1,4002 @@
+[
+  {
+    "id": 1,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 17,
+    "n_resources": 7
+  },
+  {
+    "id": 2,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 39,
+    "n_resources": 5
+  },
+  {
+    "id": 3,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 21,
+    "n_resources": 2
+  },
+  {
+    "id": 4,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 44,
+    "n_resources": 2
+  },
+  {
+    "id": 5,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 32,
+    "n_resources": 8
+  },
+  {
+    "id": 6,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 9,
+    "n_resources": 6
+  },
+  {
+    "id": 7,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 13,
+    "n_resources": 3
+  },
+  {
+    "id": 8,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 39,
+    "n_resources": 2
+  },
+  {
+    "id": 9,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 26,
+    "n_resources": 5
+  },
+  {
+    "id": 10,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 29,
+    "n_resources": 7
+  },
+  {
+    "id": 11,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 48,
+    "n_resources": 4
+  },
+  {
+    "id": 12,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 32,
+    "n_resources": 5
+  },
+  {
+    "id": 13,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 5,
+    "n_resources": 4
+  },
+  {
+    "id": 14,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 20,
+    "n_resources": 6
+  },
+  {
+    "id": 15,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 22,
+    "n_resources": 8
+  },
+  {
+    "id": 16,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 28,
+    "n_resources": 5
+  },
+  {
+    "id": 17,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 15,
+    "n_resources": 1
+  },
+  {
+    "id": 18,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "simple",
+    "n_tasks": 17,
+    "n_resources": 2
+  },
+  {
+    "id": 19,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 29,
+    "n_resources": 3
+  },
+  {
+    "id": 20,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 33,
+    "n_resources": 4
+  },
+  {
+    "id": 21,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 43,
+    "n_resources": 8
+  },
+  {
+    "id": 22,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 29,
+    "n_resources": 2
+  },
+  {
+    "id": 23,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 31,
+    "n_resources": 4
+  },
+  {
+    "id": 24,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 49,
+    "n_resources": 6
+  },
+  {
+    "id": 25,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 47,
+    "n_resources": 1
+  },
+  {
+    "id": 26,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 42,
+    "n_resources": 5
+  },
+  {
+    "id": 27,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 50,
+    "n_resources": 4
+  },
+  {
+    "id": 28,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 42,
+    "n_resources": 5
+  },
+  {
+    "id": 29,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 20,
+    "n_resources": 8
+  },
+  {
+    "id": 30,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 46,
+    "n_resources": 3
+  },
+  {
+    "id": 31,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 35,
+    "n_resources": 6
+  },
+  {
+    "id": 32,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 27,
+    "n_resources": 1
+  },
+  {
+    "id": 33,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 11,
+    "n_resources": 3
+  },
+  {
+    "id": 34,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 28,
+    "n_resources": 7
+  },
+  {
+    "id": 35,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 15,
+    "n_resources": 7
+  },
+  {
+    "id": 36,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 15,
+    "n_resources": 8
+  },
+  {
+    "id": 37,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 19,
+    "n_resources": 5
+  },
+  {
+    "id": 38,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 29,
+    "n_resources": 1
+  },
+  {
+    "id": 39,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 30,
+    "n_resources": 5
+  },
+  {
+    "id": 40,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 39,
+    "n_resources": 3
+  },
+  {
+    "id": 41,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 45,
+    "n_resources": 1
+  },
+  {
+    "id": 42,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 41,
+    "n_resources": 6
+  },
+  {
+    "id": 43,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 36,
+    "n_resources": 2
+  },
+  {
+    "id": 44,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 25,
+    "n_resources": 4
+  },
+  {
+    "id": 45,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 20,
+    "n_resources": 4
+  },
+  {
+    "id": 46,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 37,
+    "n_resources": 1
+  },
+  {
+    "id": 47,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 9,
+    "n_resources": 2
+  },
+  {
+    "id": 48,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 41,
+    "n_resources": 7
+  },
+  {
+    "id": 49,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 6,
+    "n_resources": 1
+  },
+  {
+    "id": 50,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 10,
+    "n_resources": 4
+  },
+  {
+    "id": 51,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 47,
+    "n_resources": 3
+  },
+  {
+    "id": 52,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 44,
+    "n_resources": 6
+  },
+  {
+    "id": 53,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 40,
+    "n_resources": 8
+  },
+  {
+    "id": 54,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 19,
+    "n_resources": 1
+  },
+  {
+    "id": 55,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 5,
+    "n_resources": 1
+  },
+  {
+    "id": 56,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 34,
+    "n_resources": 6
+  },
+  {
+    "id": 57,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 14,
+    "n_resources": 6
+  },
+  {
+    "id": 58,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 16,
+    "n_resources": 1
+  },
+  {
+    "id": 59,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 35,
+    "n_resources": 6
+  },
+  {
+    "id": 60,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 5,
+    "n_resources": 6
+  },
+  {
+    "id": 61,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "moderate",
+    "n_tasks": 21,
+    "n_resources": 7
+  },
+  {
+    "id": 62,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 24,
+    "n_resources": 5
+  },
+  {
+    "id": 63,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 7,
+    "n_resources": 4
+  },
+  {
+    "id": 64,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 28,
+    "n_resources": 6
+  },
+  {
+    "id": 65,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 34,
+    "n_resources": 8
+  },
+  {
+    "id": 66,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 48,
+    "n_resources": 5
+  },
+  {
+    "id": 67,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 19,
+    "n_resources": 6
+  },
+  {
+    "id": 68,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 8,
+    "n_resources": 2
+  },
+  {
+    "id": 69,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 12,
+    "n_resources": 1
+  },
+  {
+    "id": 70,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 31,
+    "n_resources": 3
+  },
+  {
+    "id": 71,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 18,
+    "n_resources": 3
+  },
+  {
+    "id": 72,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 24,
+    "n_resources": 3
+  },
+  {
+    "id": 73,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 15,
+    "n_resources": 7
+  },
+  {
+    "id": 74,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 7,
+    "n_resources": 5
+  },
+  {
+    "id": 75,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 30,
+    "n_resources": 3
+  },
+  {
+    "id": 76,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 19,
+    "n_resources": 3
+  },
+  {
+    "id": 77,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 17,
+    "n_resources": 3
+  },
+  {
+    "id": 78,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 14,
+    "n_resources": 2
+  },
+  {
+    "id": 79,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 19,
+    "n_resources": 6
+  },
+  {
+    "id": 80,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 19,
+    "n_resources": 7
+  },
+  {
+    "id": 81,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 21,
+    "n_resources": 3
+  },
+  {
+    "id": 82,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "simple",
+    "n_tasks": 37,
+    "n_resources": 2
+  },
+  {
+    "id": 83,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 39,
+    "n_resources": 4
+  },
+  {
+    "id": 84,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 14,
+    "n_resources": 1
+  },
+  {
+    "id": 85,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 49,
+    "n_resources": 4
+  },
+  {
+    "id": 86,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 28,
+    "n_resources": 8
+  },
+  {
+    "id": 87,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 29,
+    "n_resources": 5
+  },
+  {
+    "id": 88,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 40,
+    "n_resources": 5
+  },
+  {
+    "id": 89,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 9,
+    "n_resources": 8
+  },
+  {
+    "id": 90,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 18,
+    "n_resources": 5
+  },
+  {
+    "id": 91,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 25,
+    "n_resources": 6
+  },
+  {
+    "id": 92,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 42,
+    "n_resources": 4
+  },
+  {
+    "id": 93,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 17,
+    "n_resources": 3
+  },
+  {
+    "id": 94,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 23,
+    "n_resources": 1
+  },
+  {
+    "id": 95,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 37,
+    "n_resources": 2
+  },
+  {
+    "id": 96,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 31,
+    "n_resources": 7
+  },
+  {
+    "id": 97,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 19,
+    "n_resources": 2
+  },
+  {
+    "id": 98,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 35,
+    "n_resources": 1
+  },
+  {
+    "id": 99,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 16,
+    "n_resources": 3
+  },
+  {
+    "id": 100,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 18,
+    "n_resources": 5
+  },
+  {
+    "id": 101,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 20,
+    "n_resources": 2
+  },
+  {
+    "id": 102,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 12,
+    "n_resources": 5
+  },
+  {
+    "id": 103,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 39,
+    "n_resources": 7
+  },
+  {
+    "id": 104,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 17,
+    "n_resources": 8
+  },
+  {
+    "id": 105,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 19,
+    "n_resources": 4
+  },
+  {
+    "id": 106,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 49,
+    "n_resources": 5
+  },
+  {
+    "id": 107,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 28,
+    "n_resources": 7
+  },
+  {
+    "id": 108,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 14,
+    "n_resources": 5
+  },
+  {
+    "id": 109,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 6,
+    "n_resources": 7
+  },
+  {
+    "id": 110,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 48,
+    "n_resources": 6
+  },
+  {
+    "id": 111,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 23,
+    "n_resources": 6
+  },
+  {
+    "id": 112,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "simple",
+    "n_tasks": 19,
+    "n_resources": 8
+  },
+  {
+    "id": 113,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 46,
+    "n_resources": 5
+  },
+  {
+    "id": 114,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "moderate",
+    "n_tasks": 19,
+    "n_resources": 6
+  },
+  {
+    "id": 115,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 34,
+    "n_resources": 1
+  },
+  {
+    "id": 116,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 28,
+    "n_resources": 6
+  },
+  {
+    "id": 117,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 8,
+    "n_resources": 1
+  },
+  {
+    "id": 118,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 12,
+    "n_resources": 4
+  },
+  {
+    "id": 119,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 21,
+    "n_resources": 3
+  },
+  {
+    "id": 120,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 12,
+    "n_resources": 4
+  },
+  {
+    "id": 121,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 47,
+    "n_resources": 2
+  },
+  {
+    "id": 122,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 16,
+    "n_resources": 1
+  },
+  {
+    "id": 123,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 12,
+    "n_resources": 1
+  },
+  {
+    "id": 124,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 23,
+    "n_resources": 2
+  },
+  {
+    "id": 125,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 26,
+    "n_resources": 7
+  },
+  {
+    "id": 126,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 40,
+    "n_resources": 6
+  },
+  {
+    "id": 127,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 38,
+    "n_resources": 7
+  },
+  {
+    "id": 128,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 40,
+    "n_resources": 4
+  },
+  {
+    "id": 129,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 26,
+    "n_resources": 4
+  },
+  {
+    "id": 130,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 48,
+    "n_resources": 8
+  },
+  {
+    "id": 131,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 37,
+    "n_resources": 7
+  },
+  {
+    "id": 132,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 25,
+    "n_resources": 1
+  },
+  {
+    "id": 133,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 37,
+    "n_resources": 8
+  },
+  {
+    "id": 134,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 25,
+    "n_resources": 2
+  },
+  {
+    "id": 135,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 46,
+    "n_resources": 2
+  },
+  {
+    "id": 136,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "simple",
+    "n_tasks": 31,
+    "n_resources": 3
+  },
+  {
+    "id": 137,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 31,
+    "n_resources": 8
+  },
+  {
+    "id": 138,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 42,
+    "n_resources": 8
+  },
+  {
+    "id": 139,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 45,
+    "n_resources": 8
+  },
+  {
+    "id": 140,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 5,
+    "n_resources": 7
+  },
+  {
+    "id": 141,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 14,
+    "n_resources": 2
+  },
+  {
+    "id": 142,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 28,
+    "n_resources": 4
+  },
+  {
+    "id": 143,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 32,
+    "n_resources": 4
+  },
+  {
+    "id": 144,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 8,
+    "n_resources": 3
+  },
+  {
+    "id": 145,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 26,
+    "n_resources": 3
+  },
+  {
+    "id": 146,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 11,
+    "n_resources": 3
+  },
+  {
+    "id": 147,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 43,
+    "n_resources": 3
+  },
+  {
+    "id": 148,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 16,
+    "n_resources": 2
+  },
+  {
+    "id": 149,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 31,
+    "n_resources": 2
+  },
+  {
+    "id": 150,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 23,
+    "n_resources": 7
+  },
+  {
+    "id": 151,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "simple",
+    "n_tasks": 39,
+    "n_resources": 8
+  },
+  {
+    "id": 152,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 40,
+    "n_resources": 1
+  },
+  {
+    "id": 153,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 18,
+    "n_resources": 3
+  },
+  {
+    "id": 154,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 50,
+    "n_resources": 7
+  },
+  {
+    "id": 155,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 30,
+    "n_resources": 4
+  },
+  {
+    "id": 156,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 12,
+    "n_resources": 1
+  },
+  {
+    "id": 157,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 41,
+    "n_resources": 6
+  },
+  {
+    "id": 158,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 8,
+    "n_resources": 4
+  },
+  {
+    "id": 159,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 6,
+    "n_resources": 1
+  },
+  {
+    "id": 160,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 11,
+    "n_resources": 2
+  },
+  {
+    "id": 161,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 32,
+    "n_resources": 2
+  },
+  {
+    "id": 162,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 19,
+    "n_resources": 4
+  },
+  {
+    "id": 163,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 20,
+    "n_resources": 2
+  },
+  {
+    "id": 164,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 49,
+    "n_resources": 3
+  },
+  {
+    "id": 165,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 29,
+    "n_resources": 2
+  },
+  {
+    "id": 166,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 23,
+    "n_resources": 2
+  },
+  {
+    "id": 167,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 28,
+    "n_resources": 3
+  },
+  {
+    "id": 168,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 6,
+    "n_resources": 7
+  },
+  {
+    "id": 169,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 40,
+    "n_resources": 4
+  },
+  {
+    "id": 170,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 6,
+    "n_resources": 2
+  },
+  {
+    "id": 171,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 25,
+    "n_resources": 1
+  },
+  {
+    "id": 172,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 26,
+    "n_resources": 6
+  },
+  {
+    "id": 173,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 48,
+    "n_resources": 5
+  },
+  {
+    "id": 174,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 50,
+    "n_resources": 3
+  },
+  {
+    "id": 175,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 10,
+    "n_resources": 1
+  },
+  {
+    "id": 176,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 48,
+    "n_resources": 2
+  },
+  {
+    "id": 177,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 28,
+    "n_resources": 8
+  },
+  {
+    "id": 178,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 31,
+    "n_resources": 4
+  },
+  {
+    "id": 179,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 47,
+    "n_resources": 7
+  },
+  {
+    "id": 180,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 26,
+    "n_resources": 3
+  },
+  {
+    "id": 181,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 27,
+    "n_resources": 1
+  },
+  {
+    "id": 182,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 42,
+    "n_resources": 5
+  },
+  {
+    "id": 183,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 35,
+    "n_resources": 2
+  },
+  {
+    "id": 184,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 39,
+    "n_resources": 3
+  },
+  {
+    "id": 185,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 19,
+    "n_resources": 6
+  },
+  {
+    "id": 186,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 25,
+    "n_resources": 1
+  },
+  {
+    "id": 187,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 16,
+    "n_resources": 4
+  },
+  {
+    "id": 188,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 24,
+    "n_resources": 8
+  },
+  {
+    "id": 189,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 36,
+    "n_resources": 8
+  },
+  {
+    "id": 190,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 36,
+    "n_resources": 8
+  },
+  {
+    "id": 191,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 41,
+    "n_resources": 6
+  },
+  {
+    "id": 192,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 48,
+    "n_resources": 7
+  },
+  {
+    "id": 193,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 19,
+    "n_resources": 4
+  },
+  {
+    "id": 194,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 24,
+    "n_resources": 3
+  },
+  {
+    "id": 195,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 17,
+    "n_resources": 7
+  },
+  {
+    "id": 196,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 29,
+    "n_resources": 7
+  },
+  {
+    "id": 197,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 15,
+    "n_resources": 3
+  },
+  {
+    "id": 198,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 21,
+    "n_resources": 4
+  },
+  {
+    "id": 199,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 19,
+    "n_resources": 4
+  },
+  {
+    "id": 200,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 31,
+    "n_resources": 4
+  },
+  {
+    "id": 201,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 13,
+    "n_resources": 3
+  },
+  {
+    "id": 202,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 33,
+    "n_resources": 3
+  },
+  {
+    "id": 203,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 39,
+    "n_resources": 4
+  },
+  {
+    "id": 204,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 17,
+    "n_resources": 5
+  },
+  {
+    "id": 205,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 16,
+    "n_resources": 3
+  },
+  {
+    "id": 206,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 44,
+    "n_resources": 7
+  },
+  {
+    "id": 207,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 11,
+    "n_resources": 1
+  },
+  {
+    "id": 208,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "moderate",
+    "n_tasks": 14,
+    "n_resources": 8
+  },
+  {
+    "id": 209,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 10,
+    "n_resources": 2
+  },
+  {
+    "id": 210,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 42,
+    "n_resources": 6
+  },
+  {
+    "id": 211,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 43,
+    "n_resources": 8
+  },
+  {
+    "id": 212,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 45,
+    "n_resources": 2
+  },
+  {
+    "id": 213,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 49,
+    "n_resources": 4
+  },
+  {
+    "id": 214,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 47,
+    "n_resources": 7
+  },
+  {
+    "id": 215,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 11,
+    "n_resources": 4
+  },
+  {
+    "id": 216,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 45,
+    "n_resources": 7
+  },
+  {
+    "id": 217,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "simple",
+    "n_tasks": 42,
+    "n_resources": 8
+  },
+  {
+    "id": 218,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 46,
+    "n_resources": 1
+  },
+  {
+    "id": 219,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 35,
+    "n_resources": 5
+  },
+  {
+    "id": 220,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 26,
+    "n_resources": 2
+  },
+  {
+    "id": 221,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 31,
+    "n_resources": 1
+  },
+  {
+    "id": 222,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 18,
+    "n_resources": 4
+  },
+  {
+    "id": 223,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 40,
+    "n_resources": 5
+  },
+  {
+    "id": 224,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 8,
+    "n_resources": 5
+  },
+  {
+    "id": 225,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 20,
+    "n_resources": 4
+  },
+  {
+    "id": 226,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 25,
+    "n_resources": 6
+  },
+  {
+    "id": 227,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 27,
+    "n_resources": 4
+  },
+  {
+    "id": 228,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 25,
+    "n_resources": 4
+  },
+  {
+    "id": 229,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 17,
+    "n_resources": 1
+  },
+  {
+    "id": 230,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 11,
+    "n_resources": 7
+  },
+  {
+    "id": 231,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 38,
+    "n_resources": 1
+  },
+  {
+    "id": 232,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 40,
+    "n_resources": 6
+  },
+  {
+    "id": 233,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "simple",
+    "n_tasks": 28,
+    "n_resources": 2
+  },
+  {
+    "id": 234,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "simple",
+    "n_tasks": 50,
+    "n_resources": 1
+  },
+  {
+    "id": 235,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 48,
+    "n_resources": 3
+  },
+  {
+    "id": 236,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 24,
+    "n_resources": 5
+  },
+  {
+    "id": 237,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 50,
+    "n_resources": 1
+  },
+  {
+    "id": 238,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 16,
+    "n_resources": 3
+  },
+  {
+    "id": 239,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 37,
+    "n_resources": 4
+  },
+  {
+    "id": 240,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 28,
+    "n_resources": 5
+  },
+  {
+    "id": 241,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "simple",
+    "n_tasks": 37,
+    "n_resources": 2
+  },
+  {
+    "id": 242,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 31,
+    "n_resources": 8
+  },
+  {
+    "id": 243,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 43,
+    "n_resources": 2
+  },
+  {
+    "id": 244,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 33,
+    "n_resources": 4
+  },
+  {
+    "id": 245,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 5,
+    "n_resources": 4
+  },
+  {
+    "id": 246,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 27,
+    "n_resources": 3
+  },
+  {
+    "id": 247,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 27,
+    "n_resources": 6
+  },
+  {
+    "id": 248,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 37,
+    "n_resources": 3
+  },
+  {
+    "id": 249,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 9,
+    "n_resources": 1
+  },
+  {
+    "id": 250,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 44,
+    "n_resources": 7
+  },
+  {
+    "id": 251,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 28,
+    "n_resources": 6
+  },
+  {
+    "id": 252,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 50,
+    "n_resources": 6
+  },
+  {
+    "id": 253,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 33,
+    "n_resources": 4
+  },
+  {
+    "id": 254,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 13,
+    "n_resources": 3
+  },
+  {
+    "id": 255,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 13,
+    "n_resources": 3
+  },
+  {
+    "id": 256,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 17,
+    "n_resources": 1
+  },
+  {
+    "id": 257,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 23,
+    "n_resources": 6
+  },
+  {
+    "id": 258,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 45,
+    "n_resources": 4
+  },
+  {
+    "id": 259,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 13,
+    "n_resources": 7
+  },
+  {
+    "id": 260,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 48,
+    "n_resources": 8
+  },
+  {
+    "id": 261,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 41,
+    "n_resources": 4
+  },
+  {
+    "id": 262,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 7,
+    "n_resources": 7
+  },
+  {
+    "id": 263,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 43,
+    "n_resources": 1
+  },
+  {
+    "id": 264,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 38,
+    "n_resources": 4
+  },
+  {
+    "id": 265,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 21,
+    "n_resources": 4
+  },
+  {
+    "id": 266,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 14,
+    "n_resources": 3
+  },
+  {
+    "id": 267,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 20,
+    "n_resources": 2
+  },
+  {
+    "id": 268,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 17,
+    "n_resources": 4
+  },
+  {
+    "id": 269,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 9,
+    "n_resources": 4
+  },
+  {
+    "id": 270,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 24,
+    "n_resources": 1
+  },
+  {
+    "id": 271,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 19,
+    "n_resources": 4
+  },
+  {
+    "id": 272,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 25,
+    "n_resources": 7
+  },
+  {
+    "id": 273,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 46,
+    "n_resources": 2
+  },
+  {
+    "id": 274,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 31,
+    "n_resources": 7
+  },
+  {
+    "id": 275,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 41,
+    "n_resources": 4
+  },
+  {
+    "id": 276,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 46,
+    "n_resources": 4
+  },
+  {
+    "id": 277,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 47,
+    "n_resources": 8
+  },
+  {
+    "id": 278,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "moderate",
+    "n_tasks": 10,
+    "n_resources": 3
+  },
+  {
+    "id": 279,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 8,
+    "n_resources": 5
+  },
+  {
+    "id": 280,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 8,
+    "n_resources": 3
+  },
+  {
+    "id": 281,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 22,
+    "n_resources": 1
+  },
+  {
+    "id": 282,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 32,
+    "n_resources": 5
+  },
+  {
+    "id": 283,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 10,
+    "n_resources": 5
+  },
+  {
+    "id": 284,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "simple",
+    "n_tasks": 34,
+    "n_resources": 6
+  },
+  {
+    "id": 285,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 12,
+    "n_resources": 8
+  },
+  {
+    "id": 286,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 24,
+    "n_resources": 4
+  },
+  {
+    "id": 287,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 21,
+    "n_resources": 3
+  },
+  {
+    "id": 288,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 50,
+    "n_resources": 6
+  },
+  {
+    "id": 289,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "moderate",
+    "n_tasks": 25,
+    "n_resources": 2
+  },
+  {
+    "id": 290,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 12,
+    "n_resources": 5
+  },
+  {
+    "id": 291,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 49,
+    "n_resources": 7
+  },
+  {
+    "id": 292,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 29,
+    "n_resources": 8
+  },
+  {
+    "id": 293,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 22,
+    "n_resources": 5
+  },
+  {
+    "id": 294,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "moderate",
+    "n_tasks": 49,
+    "n_resources": 2
+  },
+  {
+    "id": 295,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 38,
+    "n_resources": 1
+  },
+  {
+    "id": 296,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 16,
+    "n_resources": 1
+  },
+  {
+    "id": 297,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 29,
+    "n_resources": 5
+  },
+  {
+    "id": 298,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 23,
+    "n_resources": 2
+  },
+  {
+    "id": 299,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 21,
+    "n_resources": 5
+  },
+  {
+    "id": 300,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 34,
+    "n_resources": 7
+  },
+  {
+    "id": 301,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 48,
+    "n_resources": 4
+  },
+  {
+    "id": 302,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 19,
+    "n_resources": 6
+  },
+  {
+    "id": 303,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 28,
+    "n_resources": 6
+  },
+  {
+    "id": 304,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 44,
+    "n_resources": 6
+  },
+  {
+    "id": 305,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 37,
+    "n_resources": 1
+  },
+  {
+    "id": 306,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 23,
+    "n_resources": 6
+  },
+  {
+    "id": 307,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 45,
+    "n_resources": 4
+  },
+  {
+    "id": 308,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 42,
+    "n_resources": 6
+  },
+  {
+    "id": 309,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 50,
+    "n_resources": 6
+  },
+  {
+    "id": 310,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 36,
+    "n_resources": 7
+  },
+  {
+    "id": 311,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 47,
+    "n_resources": 8
+  },
+  {
+    "id": 312,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 37,
+    "n_resources": 8
+  },
+  {
+    "id": 313,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 49,
+    "n_resources": 2
+  },
+  {
+    "id": 314,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 48,
+    "n_resources": 2
+  },
+  {
+    "id": 315,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 35,
+    "n_resources": 2
+  },
+  {
+    "id": 316,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 16,
+    "n_resources": 6
+  },
+  {
+    "id": 317,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 47,
+    "n_resources": 8
+  },
+  {
+    "id": 318,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 18,
+    "n_resources": 1
+  },
+  {
+    "id": 319,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 15,
+    "n_resources": 7
+  },
+  {
+    "id": 320,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 28,
+    "n_resources": 1
+  },
+  {
+    "id": 321,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 20,
+    "n_resources": 8
+  },
+  {
+    "id": 322,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 28,
+    "n_resources": 7
+  },
+  {
+    "id": 323,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 10,
+    "n_resources": 6
+  },
+  {
+    "id": 324,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 10,
+    "n_resources": 8
+  },
+  {
+    "id": 325,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 47,
+    "n_resources": 4
+  },
+  {
+    "id": 326,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 10,
+    "n_resources": 8
+  },
+  {
+    "id": 327,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 11,
+    "n_resources": 7
+  },
+  {
+    "id": 328,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 5,
+    "n_resources": 7
+  },
+  {
+    "id": 329,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 44,
+    "n_resources": 6
+  },
+  {
+    "id": 330,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 36,
+    "n_resources": 1
+  },
+  {
+    "id": 331,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 19,
+    "n_resources": 8
+  },
+  {
+    "id": 332,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 31,
+    "n_resources": 4
+  },
+  {
+    "id": 333,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 20,
+    "n_resources": 2
+  },
+  {
+    "id": 334,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 40,
+    "n_resources": 3
+  },
+  {
+    "id": 335,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 47,
+    "n_resources": 1
+  },
+  {
+    "id": 336,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 41,
+    "n_resources": 4
+  },
+  {
+    "id": 337,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 37,
+    "n_resources": 3
+  },
+  {
+    "id": 338,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 41,
+    "n_resources": 1
+  },
+  {
+    "id": 339,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 47,
+    "n_resources": 4
+  },
+  {
+    "id": 340,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 9,
+    "n_resources": 6
+  },
+  {
+    "id": 341,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 39,
+    "n_resources": 3
+  },
+  {
+    "id": 342,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 20,
+    "n_resources": 7
+  },
+  {
+    "id": 343,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 48,
+    "n_resources": 6
+  },
+  {
+    "id": 344,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 43,
+    "n_resources": 5
+  },
+  {
+    "id": 345,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 14,
+    "n_resources": 6
+  },
+  {
+    "id": 346,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 48,
+    "n_resources": 7
+  },
+  {
+    "id": 347,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 35,
+    "n_resources": 5
+  },
+  {
+    "id": 348,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 30,
+    "n_resources": 2
+  },
+  {
+    "id": 349,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 37,
+    "n_resources": 1
+  },
+  {
+    "id": 350,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 25,
+    "n_resources": 1
+  },
+  {
+    "id": 351,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 44,
+    "n_resources": 3
+  },
+  {
+    "id": 352,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "simple",
+    "n_tasks": 50,
+    "n_resources": 4
+  },
+  {
+    "id": 353,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 32,
+    "n_resources": 3
+  },
+  {
+    "id": 354,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 15,
+    "n_resources": 2
+  },
+  {
+    "id": 355,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 42,
+    "n_resources": 4
+  },
+  {
+    "id": 356,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 19,
+    "n_resources": 4
+  },
+  {
+    "id": 357,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 47,
+    "n_resources": 5
+  },
+  {
+    "id": 358,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 35,
+    "n_resources": 4
+  },
+  {
+    "id": 359,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "simple",
+    "n_tasks": 23,
+    "n_resources": 4
+  },
+  {
+    "id": 360,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 7,
+    "n_resources": 4
+  },
+  {
+    "id": 361,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "simple",
+    "n_tasks": 9,
+    "n_resources": 7
+  },
+  {
+    "id": 362,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 46,
+    "n_resources": 3
+  },
+  {
+    "id": 363,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 12,
+    "n_resources": 6
+  },
+  {
+    "id": 364,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 26,
+    "n_resources": 3
+  },
+  {
+    "id": 365,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 13,
+    "n_resources": 8
+  },
+  {
+    "id": 366,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "simple",
+    "n_tasks": 49,
+    "n_resources": 5
+  },
+  {
+    "id": 367,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 10,
+    "n_resources": 1
+  },
+  {
+    "id": 368,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 24,
+    "n_resources": 3
+  },
+  {
+    "id": 369,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 40,
+    "n_resources": 2
+  },
+  {
+    "id": 370,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 35,
+    "n_resources": 4
+  },
+  {
+    "id": 371,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "simple",
+    "n_tasks": 23,
+    "n_resources": 8
+  },
+  {
+    "id": 372,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 13,
+    "n_resources": 2
+  },
+  {
+    "id": 373,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 11,
+    "n_resources": 8
+  },
+  {
+    "id": 374,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 11,
+    "n_resources": 5
+  },
+  {
+    "id": 375,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 27,
+    "n_resources": 8
+  },
+  {
+    "id": 376,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 48,
+    "n_resources": 2
+  },
+  {
+    "id": 377,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 27,
+    "n_resources": 1
+  },
+  {
+    "id": 378,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 26,
+    "n_resources": 8
+  },
+  {
+    "id": 379,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 39,
+    "n_resources": 4
+  },
+  {
+    "id": 380,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 20,
+    "n_resources": 6
+  },
+  {
+    "id": 381,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 50,
+    "n_resources": 2
+  },
+  {
+    "id": 382,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 35,
+    "n_resources": 3
+  },
+  {
+    "id": 383,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 21,
+    "n_resources": 1
+  },
+  {
+    "id": 384,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 40,
+    "n_resources": 2
+  },
+  {
+    "id": 385,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 36,
+    "n_resources": 5
+  },
+  {
+    "id": 386,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 20,
+    "n_resources": 2
+  },
+  {
+    "id": 387,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 16,
+    "n_resources": 6
+  },
+  {
+    "id": 388,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 30,
+    "n_resources": 3
+  },
+  {
+    "id": 389,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "simple",
+    "n_tasks": 36,
+    "n_resources": 7
+  },
+  {
+    "id": 390,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 6,
+    "n_resources": 1
+  },
+  {
+    "id": 391,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "simple",
+    "n_tasks": 45,
+    "n_resources": 4
+  },
+  {
+    "id": 392,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 36,
+    "n_resources": 2
+  },
+  {
+    "id": 393,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 11,
+    "n_resources": 2
+  },
+  {
+    "id": 394,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 44,
+    "n_resources": 1
+  },
+  {
+    "id": 395,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 44,
+    "n_resources": 2
+  },
+  {
+    "id": 396,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 36,
+    "n_resources": 7
+  },
+  {
+    "id": 397,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 41,
+    "n_resources": 3
+  },
+  {
+    "id": 398,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 38,
+    "n_resources": 2
+  },
+  {
+    "id": 399,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 18,
+    "n_resources": 3
+  },
+  {
+    "id": 400,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 18,
+    "n_resources": 5
+  },
+  {
+    "id": 401,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 13,
+    "n_resources": 7
+  },
+  {
+    "id": 402,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 19,
+    "n_resources": 1
+  },
+  {
+    "id": 403,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 40,
+    "n_resources": 6
+  },
+  {
+    "id": 404,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 23,
+    "n_resources": 5
+  },
+  {
+    "id": 405,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 47,
+    "n_resources": 2
+  },
+  {
+    "id": 406,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 7,
+    "n_resources": 1
+  },
+  {
+    "id": 407,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 7,
+    "n_resources": 3
+  },
+  {
+    "id": 408,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 48,
+    "n_resources": 2
+  },
+  {
+    "id": 409,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 45,
+    "n_resources": 2
+  },
+  {
+    "id": 410,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 29,
+    "n_resources": 7
+  },
+  {
+    "id": 411,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 28,
+    "n_resources": 5
+  },
+  {
+    "id": 412,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 41,
+    "n_resources": 5
+  },
+  {
+    "id": 413,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 15,
+    "n_resources": 6
+  },
+  {
+    "id": 414,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 6,
+    "n_resources": 7
+  },
+  {
+    "id": 415,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 48,
+    "n_resources": 5
+  },
+  {
+    "id": 416,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 23,
+    "n_resources": 4
+  },
+  {
+    "id": 417,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 15,
+    "n_resources": 3
+  },
+  {
+    "id": 418,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 37,
+    "n_resources": 7
+  },
+  {
+    "id": 419,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 16,
+    "n_resources": 6
+  },
+  {
+    "id": 420,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 42,
+    "n_resources": 8
+  },
+  {
+    "id": 421,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 32,
+    "n_resources": 2
+  },
+  {
+    "id": 422,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 40,
+    "n_resources": 6
+  },
+  {
+    "id": 423,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 41,
+    "n_resources": 8
+  },
+  {
+    "id": 424,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 32,
+    "n_resources": 3
+  },
+  {
+    "id": 425,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 24,
+    "n_resources": 7
+  },
+  {
+    "id": 426,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 32,
+    "n_resources": 5
+  },
+  {
+    "id": 427,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 29,
+    "n_resources": 7
+  },
+  {
+    "id": 428,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 10,
+    "n_resources": 6
+  },
+  {
+    "id": 429,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 21,
+    "n_resources": 8
+  },
+  {
+    "id": 430,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 35,
+    "n_resources": 4
+  },
+  {
+    "id": 431,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 29,
+    "n_resources": 6
+  },
+  {
+    "id": 432,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 11,
+    "n_resources": 4
+  },
+  {
+    "id": 433,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 46,
+    "n_resources": 2
+  },
+  {
+    "id": 434,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 25,
+    "n_resources": 2
+  },
+  {
+    "id": 435,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "complex",
+    "n_tasks": 48,
+    "n_resources": 6
+  },
+  {
+    "id": 436,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 27,
+    "n_resources": 4
+  },
+  {
+    "id": 437,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 46,
+    "n_resources": 6
+  },
+  {
+    "id": 438,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 24,
+    "n_resources": 3
+  },
+  {
+    "id": 439,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 15,
+    "n_resources": 8
+  },
+  {
+    "id": 440,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 26,
+    "n_resources": 2
+  },
+  {
+    "id": 441,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 5,
+    "n_resources": 7
+  },
+  {
+    "id": 442,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 13,
+    "n_resources": 2
+  },
+  {
+    "id": 443,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 9,
+    "n_resources": 6
+  },
+  {
+    "id": 444,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 15,
+    "n_resources": 8
+  },
+  {
+    "id": 445,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 44,
+    "n_resources": 1
+  },
+  {
+    "id": 446,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 47,
+    "n_resources": 3
+  },
+  {
+    "id": 447,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 7,
+    "n_resources": 1
+  },
+  {
+    "id": 448,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 49,
+    "n_resources": 3
+  },
+  {
+    "id": 449,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 37,
+    "n_resources": 1
+  },
+  {
+    "id": 450,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 8,
+    "n_resources": 3
+  },
+  {
+    "id": 451,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "complex",
+    "n_tasks": 31,
+    "n_resources": 4
+  },
+  {
+    "id": 452,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "complex",
+    "n_tasks": 25,
+    "n_resources": 4
+  },
+  {
+    "id": 453,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 49,
+    "n_resources": 8
+  },
+  {
+    "id": 454,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 15,
+    "n_resources": 4
+  },
+  {
+    "id": 455,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "simple",
+    "n_tasks": 41,
+    "n_resources": 4
+  },
+  {
+    "id": 456,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 24,
+    "n_resources": 5
+  },
+  {
+    "id": 457,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 37,
+    "n_resources": 8
+  },
+  {
+    "id": 458,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 44,
+    "n_resources": 3
+  },
+  {
+    "id": 459,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "moderate",
+    "n_tasks": 30,
+    "n_resources": 8
+  },
+  {
+    "id": 460,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 15,
+    "n_resources": 2
+  },
+  {
+    "id": 461,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "simple",
+    "n_tasks": 6,
+    "n_resources": 7
+  },
+  {
+    "id": 462,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "moderate",
+    "n_tasks": 38,
+    "n_resources": 8
+  },
+  {
+    "id": 463,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "moderate",
+    "n_tasks": 10,
+    "n_resources": 1
+  },
+  {
+    "id": 464,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 50,
+    "n_resources": 1
+  },
+  {
+    "id": 465,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 48,
+    "n_resources": 7
+  },
+  {
+    "id": 466,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "complex",
+    "n_tasks": 28,
+    "n_resources": 4
+  },
+  {
+    "id": 467,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 9,
+    "n_resources": 6
+  },
+  {
+    "id": 468,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 46,
+    "n_resources": 6
+  },
+  {
+    "id": 469,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 41,
+    "n_resources": 6
+  },
+  {
+    "id": 470,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 50,
+    "n_resources": 2
+  },
+  {
+    "id": 471,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 46,
+    "n_resources": 2
+  },
+  {
+    "id": 472,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "simple",
+    "n_tasks": 22,
+    "n_resources": 5
+  },
+  {
+    "id": 473,
+    "query": "Show me a Gantt chart representation of the current schedule.",
+    "type": "visualization",
+    "complexity": "moderate",
+    "n_tasks": 46,
+    "n_resources": 3
+  },
+  {
+    "id": 474,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 45,
+    "n_resources": 2
+  },
+  {
+    "id": 475,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "moderate",
+    "n_tasks": 41,
+    "n_resources": 2
+  },
+  {
+    "id": 476,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "simple",
+    "n_tasks": 26,
+    "n_resources": 8
+  },
+  {
+    "id": 477,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 37,
+    "n_resources": 4
+  },
+  {
+    "id": 478,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "simple",
+    "n_tasks": 12,
+    "n_resources": 4
+  },
+  {
+    "id": 479,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "complex",
+    "n_tasks": 20,
+    "n_resources": 6
+  },
+  {
+    "id": 480,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "simple",
+    "n_tasks": 43,
+    "n_resources": 5
+  },
+  {
+    "id": 481,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 49,
+    "n_resources": 3
+  },
+  {
+    "id": 482,
+    "query": "What happens to the schedule if tasks F and G are swapped in priority?",
+    "type": "priority_change",
+    "complexity": "moderate",
+    "n_tasks": 5,
+    "n_resources": 6
+  },
+  {
+    "id": 483,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 44,
+    "n_resources": 6
+  },
+  {
+    "id": 484,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 47,
+    "n_resources": 7
+  },
+  {
+    "id": 485,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "simple",
+    "n_tasks": 38,
+    "n_resources": 7
+  },
+  {
+    "id": 486,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "moderate",
+    "n_tasks": 27,
+    "n_resources": 7
+  },
+  {
+    "id": 487,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "moderate",
+    "n_tasks": 31,
+    "n_resources": 2
+  },
+  {
+    "id": 488,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 41,
+    "n_resources": 3
+  },
+  {
+    "id": 489,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "complex",
+    "n_tasks": 9,
+    "n_resources": 5
+  },
+  {
+    "id": 490,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "simple",
+    "n_tasks": 37,
+    "n_resources": 7
+  },
+  {
+    "id": 491,
+    "query": "Given these activity durations and dependencies, which activities are on the critical path?",
+    "type": "critical_path_query",
+    "complexity": "complex",
+    "n_tasks": 31,
+    "n_resources": 2
+  },
+  {
+    "id": 492,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "moderate",
+    "n_tasks": 18,
+    "n_resources": 6
+  },
+  {
+    "id": 493,
+    "query": "Which tasks have the most float and can be delayed without affecting the project?",
+    "type": "slack_analysis",
+    "complexity": "complex",
+    "n_tasks": 10,
+    "n_resources": 2
+  },
+  {
+    "id": 494,
+    "query": "Which resource is the bottleneck in this project schedule?",
+    "type": "bottleneck_analysis",
+    "complexity": "moderate",
+    "n_tasks": 41,
+    "n_resources": 6
+  },
+  {
+    "id": 495,
+    "query": "Suggest how to compress the schedule by 20% using resource additions.",
+    "type": "crashing",
+    "complexity": "simple",
+    "n_tasks": 46,
+    "n_resources": 7
+  },
+  {
+    "id": 496,
+    "query": "I have 3 workers. Task X needs 2 workers for 4 days, task Y needs 1 worker for 6 days, task Z needs 2 workers for 3 days. What schedule minimizes the makespan?",
+    "type": "resource_constrained",
+    "complexity": "complex",
+    "n_tasks": 10,
+    "n_resources": 4
+  },
+  {
+    "id": 497,
+    "query": "What is the earliest completion time if task A (5 days) must finish before task B (3 days) and task C (4 days) which can run in parallel after A?",
+    "type": "critical_path",
+    "complexity": "moderate",
+    "n_tasks": 46,
+    "n_resources": 4
+  },
+  {
+    "id": 498,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "complex",
+    "n_tasks": 41,
+    "n_resources": 1
+  },
+  {
+    "id": 499,
+    "query": "Can you reschedule to meet the deadline if I add one more developer?",
+    "type": "resource_leveling",
+    "complexity": "moderate",
+    "n_tasks": 50,
+    "n_resources": 5
+  },
+  {
+    "id": 500,
+    "query": "How many days will the project be delayed if task D slips by 3 days?",
+    "type": "what_if_analysis",
+    "complexity": "simple",
+    "n_tasks": 31,
+    "n_resources": 2
+  }
+]

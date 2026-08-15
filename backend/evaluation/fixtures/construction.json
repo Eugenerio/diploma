@@ -1,0 +1,258 @@
+{
+  "name": "construction",
+  "description": "Professor's 24-task construction problem (RCPSP)",
+  "message": "Build me a schedule for this construction project.",
+  "tasks": [
+    {
+      "id": "foundations",
+      "name": "Foundations",
+      "duration": 50,
+      "dependencies": [],
+      "resources": {"workers": 10, "crane": 1, "concrete_mixer": 2},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "a_walls",
+      "name": "Block A — Walls",
+      "duration": 60,
+      "dependencies": ["foundations"],
+      "resources": {"workers": 8, "crane": 1, "concrete_mixer": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "a_roof",
+      "name": "Block A — Roof",
+      "duration": 40,
+      "dependencies": ["a_walls"],
+      "resources": {"workers": 6, "crane": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "a_windows",
+      "name": "Block A — Windows",
+      "duration": 20,
+      "dependencies": ["a_roof"],
+      "resources": {"workers": 4},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "a_finishing",
+      "name": "Block A — Finishing",
+      "duration": 70,
+      "dependencies": ["a_windows"],
+      "resources": {"workers": 5},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "b_walls",
+      "name": "Block B — Walls",
+      "duration": 50,
+      "dependencies": ["foundations"],
+      "resources": {"workers": 8, "crane": 1, "concrete_mixer": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "b_roof",
+      "name": "Block B — Roof",
+      "duration": 40,
+      "dependencies": ["b_walls"],
+      "resources": {"workers": 6, "crane": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "b_windows",
+      "name": "Block B — Windows",
+      "duration": 30,
+      "dependencies": ["b_roof"],
+      "resources": {"workers": 4},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "b_finishing",
+      "name": "Block B — Finishing",
+      "duration": 50,
+      "dependencies": ["b_windows"],
+      "resources": {"workers": 5},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "c_walls",
+      "name": "Block C — Walls",
+      "duration": 50,
+      "dependencies": ["a_roof", "b_roof"],
+      "resources": {"workers": 8, "crane": 1, "concrete_mixer": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "c_roof",
+      "name": "Block C — Roof",
+      "duration": 40,
+      "dependencies": ["c_walls"],
+      "resources": {"workers": 6, "crane": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "c_windows",
+      "name": "Block C — Windows",
+      "duration": 30,
+      "dependencies": ["c_roof"],
+      "resources": {"workers": 4},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "c_finishing",
+      "name": "Block C — Finishing",
+      "duration": 50,
+      "dependencies": ["c_windows"],
+      "resources": {"workers": 5},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "d_walls",
+      "name": "Block D — Walls",
+      "duration": 70,
+      "dependencies": ["c_roof"],
+      "resources": {"workers": 8, "crane": 1, "concrete_mixer": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "d_roof",
+      "name": "Block D — Roof",
+      "duration": 50,
+      "dependencies": ["d_walls"],
+      "resources": {"workers": 6, "crane": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "d_windows",
+      "name": "Block D — Windows",
+      "duration": 30,
+      "dependencies": ["d_roof"],
+      "resources": {"workers": 4},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "d_finishing",
+      "name": "Block D — Finishing",
+      "duration": 30,
+      "dependencies": ["d_windows"],
+      "resources": {"workers": 5},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "e_walls",
+      "name": "Block E — Walls",
+      "duration": 70,
+      "dependencies": ["c_roof"],
+      "resources": {"workers": 8, "crane": 1, "concrete_mixer": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "e_roof",
+      "name": "Block E — Roof",
+      "duration": 50,
+      "dependencies": ["e_walls"],
+      "resources": {"workers": 6, "crane": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "e_windows",
+      "name": "Block E — Windows",
+      "duration": 30,
+      "dependencies": ["e_roof"],
+      "resources": {"workers": 4},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "e_finishing",
+      "name": "Block E — Finishing",
+      "duration": 30,
+      "dependencies": ["e_windows"],
+      "resources": {"workers": 5},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "paths",
+      "name": "Paths",
+      "duration": 25,
+      "dependencies": ["a_finishing", "b_finishing", "c_finishing", "d_windows", "e_windows"],
+      "resources": {"workers": 6},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "greenery",
+      "name": "Greenery",
+      "duration": 20,
+      "dependencies": ["a_finishing", "b_finishing", "c_finishing", "d_windows", "e_windows"],
+      "resources": {"workers": 4},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "acceptance",
+      "name": "Final Acceptance",
+      "duration": 30,
+      "dependencies": ["paths", "greenery"],
+      "resources": {"workers": 2},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    }
+  ],
+  "resource_capacities": {"workers": 15, "crane": 1, "concrete_mixer": 2},
+  "people": [],
+  "script": [
+    {"name": "_final", "text": "planner: no task changes"},
+    {"name": "_final", "text": "modeler: picked rcpsp — resources present"},
+    {"name": "solve_rcpsp", "args": {}},
+    {"name": "_final", "text": "scheduler: RCPSP completed"},
+    {"name": "analyze_risks", "args": {}},
+    {"name": "_final", "text": "quality_a: risks analyzed"},
+    {"name": "_final", "text": "Plan ready: RCPSP schedule."}
+  ]
+}

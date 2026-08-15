@@ -1,0 +1,26 @@
+# Local virtualenv and caches
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local persistence + uploads (the container makes its own)
+.persistence/
+.uploads/
+
+# Secrets and editor noise
+.env
+.env.local
+.DS_Store
+.idea/
+.vscode/
+
+# Source-of-truth-stays-out
+tests/
+results/
+.claude/
+.next/

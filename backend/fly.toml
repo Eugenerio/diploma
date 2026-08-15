@@ -1,0 +1,52 @@
+# Fly.io app config for the backend service.
+#
+# First-time deploy:
+#   flyctl auth login
+#   flyctl launch --no-deploy --copy-config        # uses this file, picks the app name
+#   flyctl volumes create diploma_data --region waw --size 1   # 1 GB is plenty for SQLite
+#   flyctl secrets set GEMINI_API_KEY="..."        # also: ALLOWED_ORIGINS, optional model overrides
+#   flyctl deploy
+#
+# Subsequent deploys:
+#   flyctl deploy
+#
+# Logs / status:
+#   flyctl logs
+#   flyctl status
+
+app = "diploma-backend"          # change to your unique app name before deploy
+primary_region = "waw"           # Warsaw — closest to Eugene; pick the region nearest your users
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PERSISTENCE_DB_PATH = "/data/memory.sqlite3"
+
+# Persistent volume for the SQLite cross-session preference store. The
+# database lives at /data/memory.sqlite3 inside the container.
+[[mounts]]
+  source = "diploma_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+
+  # Keep at least one machine warm so Server-Sent Events connections do
+  # not get killed by an auto-stop. Set to 0 if you are happy to absorb a
+  # cold start (~5s) on the first request.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    hard_limit = 25
+    soft_limit = 20
+
+# SSE-friendly machine sizing. 512 MB covers OR-Tools + Pydantic + LangGraph
+# comfortably for the project sizes used in the thesis.
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

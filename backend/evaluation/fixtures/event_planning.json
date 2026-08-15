@@ -1,0 +1,138 @@
+{
+  "name": "event_planning",
+  "description": "12-task conference event setup",
+  "message": "Plan the event setup.",
+  "tasks": [
+    {
+      "id": "venue",
+      "name": "Book venue",
+      "duration": 3,
+      "dependencies": [],
+      "resources": {"coordinators": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "catering",
+      "name": "Secure catering",
+      "duration": 2,
+      "dependencies": ["venue"],
+      "resources": {"coordinators": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "invites",
+      "name": "Send invites",
+      "duration": 4,
+      "dependencies": ["venue"],
+      "resources": {"coordinators": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "speakers",
+      "name": "Confirm speakers",
+      "duration": 5,
+      "dependencies": ["invites"],
+      "resources": {"coordinators": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "agenda",
+      "name": "Draft agenda",
+      "duration": 2,
+      "dependencies": ["speakers"],
+      "resources": {"coordinators": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "av",
+      "name": "AV setup",
+      "duration": 2,
+      "dependencies": ["venue"],
+      "resources": {"coordinators": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "signage",
+      "name": "Print signage",
+      "duration": 1,
+      "dependencies": ["agenda"],
+      "resources": {"coordinators": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "rsvps",
+      "name": "Track RSVPs",
+      "duration": 3,
+      "dependencies": ["invites"],
+      "resources": {"coordinators": 1},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "rehearsal",
+      "name": "Rehearsal day",
+      "duration": 1,
+      "dependencies": ["speakers", "av"],
+      "resources": {"coordinators": 2},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "setup",
+      "name": "Day-of setup",
+      "duration": 1,
+      "dependencies": ["signage", "catering", "rehearsal"],
+      "resources": {"coordinators": 2},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "event",
+      "name": "Event",
+      "duration": 1,
+      "dependencies": ["setup", "rsvps"],
+      "resources": {"coordinators": 2},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    },
+    {
+      "id": "teardown",
+      "name": "Teardown + debrief",
+      "duration": 1,
+      "dependencies": ["event"],
+      "resources": {"coordinators": 2},
+      "required_skills": [],
+      "assigned_to": null,
+      "duration_estimate": null
+    }
+  ],
+  "resource_capacities": {"coordinators": 2},
+  "people": [],
+  "script": [
+    {"name": "_final", "text": "planner: no task changes"},
+    {"name": "_final", "text": "modeler: picked rcpsp"},
+    {"name": "solve_rcpsp", "args": {}},
+    {"name": "_final", "text": "scheduler: RCPSP completed"},
+    {"name": "analyze_risks", "args": {}},
+    {"name": "_final", "text": "quality_a: risks analyzed"},
+    {"name": "_final", "text": "Event schedule ready."}
+  ]
+}

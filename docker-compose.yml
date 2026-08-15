@@ -1,0 +1,49 @@
+# One-command local development stack.
+#
+#   $ cp .env.example .env            # then add GEMINI_API_KEY
+#   $ docker compose up               # backend on :8000, frontend on :3000
+#
+# Source is bind-mounted, so editing files on the host hot-reloads inside
+# the containers. The backend's SQLite store lives in a named volume so it
+# survives `docker compose down` and is wiped only by `docker compose down -v`.
+
+services:
+  backend:
+    build:
+      context: ./backend
+    image: diploma-backend:dev
+    container_name: diploma-backend
+    ports:
+      - "8000:8000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      SUGGESTION_MODEL: ${SUGGESTION_MODEL:-gemini-3.5-flash-lite}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+      PERSISTENCE_DB_PATH: /data/memory.sqlite3
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./backend:/app
+      - backend_data:/data
+    command:
+      ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+  frontend:
+    build:
+      context: ./frontend
+    image: diploma-frontend:dev
+    container_name: diploma-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE:-http://localhost:8000}
+    volumes:
+      - ./frontend:/app
+      # Keep container-managed dirs out of the host bind-mount.
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - backend
+
+volumes:
+  backend_data:

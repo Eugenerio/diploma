@@ -1,0 +1,18 @@
+node_modules/
+.next/
+.turbo/
+.vercel/
+
+# Local config and secrets
+.env
+.env.local
+.env*.local
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
+
+# Reports / coverage
+coverage/
+*.tsbuildinfo

@@ -1,0 +1,335 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  /* Base palette — dark, warm greys, minimal contrast */
+  --background: #0a0a0a;
+  --foreground: #e0e0e0;
+  --card: #161616;
+  --card-foreground: #e0e0e0;
+  --popover: #161616;
+  --popover-foreground: #e0e0e0;
+  --primary: #e0e0e0;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #e0e0e0;
+  --muted: #1a1a1a;
+  --muted-foreground: #555;
+  --accent: #1a1a1a;
+  --accent-foreground: #e0e0e0;
+  --destructive: var(--danger);
+  --border: #1e1e1e;
+  --input: #1e1e1e;
+  --ring: #333;
+
+  /* Semantic named colors — the canonical roles. One value per role;
+     see docs/ui-style-guide.md for the mapping rules. */
+  --ink-0:      #e0e0e0;  /* primary text (== --foreground) */
+  --ink-1:      #bbb;     /* secondary text */
+  --ink-2:      #888;     /* muted text, mono labels */
+  --ink-3:      #555;     /* faint text: captions, eyebrows, empty states */
+  --ink-4:      #333;     /* faintest text: placeholders, chrome links (== --ring) */
+  --surface-deep: #050505; /* chat column backdrop (darker than the panels) */
+  --surface-0:  #0a0a0a;  /* app / panel background */
+  --surface-1:  #111111;  /* inset wells: table cards, composer, drawers */
+  --surface-2:  #161616;  /* raised chrome: bubbles, active tabs, ghost buttons */
+  --surface-3:  #1a1a1a;  /* strongest fill: banners, tooltips, focus fills */
+  --hairline:   #1e1e1e;  /* default border (== --border) */
+  --hairline-2: #2a2a2a;  /* strong border: panel dividers, framed cards */
+
+  /* Agent accent dots — mirrors src/lib/agents.ts, the single source of
+     agent identity (label + color) in TSX. Keep the two in sync. */
+  --agent-planner:   #5b8def;
+  --agent-modeler:   #9b7fd4;
+  --agent-scheduler: #e8845a;
+  --agent-quality:   #e06b8a;
+  --agent-sprint:    #59b89d;
+  --agent-explainer: #c9c6be;
+  --agent-apply:     #d4c44e;
+
+  /* Status roles. *-soft = light variant for text on dark/tinted fills. */
+  --ok:          #59b89d;
+  --ok-soft:     #8ce0a6;
+  --danger:      #c45555;
+  --danger-soft: #e0918c;
+  --danger-tint: #c4555508; /* critical-row background tint */
+  --warn:        #d2a45f;
+  --warn-soft:   #f0c28a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-surface-deep: var(--surface-deep);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-hairline: var(--hairline);
+  --color-hairline-2: var(--hairline-2);
+  --color-ink-0: var(--ink-0);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-agent-planner: var(--agent-planner);
+  --color-agent-modeler: var(--agent-modeler);
+  --color-agent-scheduler: var(--agent-scheduler);
+  --color-agent-quality: var(--agent-quality);
+  --color-agent-sprint: var(--agent-sprint);
+  --color-agent-explainer: var(--agent-explainer);
+  --color-agent-apply: var(--agent-apply);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-tint: var(--danger-tint);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+
+  --font-serif: var(--font-serif);
+  --font-sans:  var(--font-sans);
+  --font-mono:  var(--font-mono);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { font-family: var(--font-sans); }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01", "ss02";
+  }
+}
+
+/* Scrollbars: hidden by default, visible for specific panels */
+::-webkit-scrollbar { width: 0; height: 0; }
+* { scrollbar-width: none; }
+
+.timeline-scroll { scrollbar-width: thin; scrollbar-color: var(--hairline-2) transparent; }
+.timeline-scroll::-webkit-scrollbar { width: 6px; }
+.timeline-scroll::-webkit-scrollbar-thumb {
+  background: var(--hairline-2);
+  border-radius: 3px;
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes blink {
+  0%,100% { opacity: 1 }
+  50% { opacity: 0.15 }
+}
+.dot-blink { animation: blink 1.4s infinite; }
+.dot-blink:nth-child(2) { animation-delay: 0.2s; }
+.dot-blink:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-msg-in { animation: msg-in 0.25s ease-out both; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.animate-fade-in { animation: fade-in 0.3s ease-out both; }
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in { animation: scale-in 0.25s ease-out both; }
+
+@keyframes bar-in {
+  from { opacity: 0; transform: translateY(-100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-bar-in { animation: bar-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ── Gantt ──────────────────────────────────────────────────── */
+.gantt-bar { transition: filter 0.15s ease-out, opacity 0.15s ease-out; cursor: pointer; }
+.gantt-bar:hover { filter: brightness(1.3); }
+.task-row { transition: background-color 0.15s ease-out; }
+.task-row:hover { background-color: rgba(255,255,255,0.02); }
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-msg-in,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-bar-in,
+  .dot-blink {
+    animation: none !important;
+  }
+  .gantt-bar,
+  .task-row { transition: none !important; }
+}
+
+/* ── Suggestion chip — subtle card-pill ─────────────────────── */
+.suggestion-chip {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: border-color 0.2s ease-out, color 0.2s ease-out, background 0.2s ease-out;
+}
+.suggestion-chip:hover:not(:disabled) {
+  border-color: var(--hairline-2);
+  background: rgba(255,255,255,0.015);
+  color: var(--ink-1);
+}
+.suggestion-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Card (starter / loaded-brief rows) ─────────────────────── */
+.soft-card {
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: transparent;
+  transition: border-color 0.2s ease-out, background 0.2s ease-out;
+}
+.soft-card:hover {
+  border-color: var(--hairline-2);
+  background: rgba(255,255,255,0.015);
+}
+
+/* ── Report markdown ────────────────────────────────────────── */
+.report-markdown h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-0);
+  margin: 20px 0 8px;
+  letter-spacing: -0.005em;
+}
+.report-markdown h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-0);
+  margin: 14px 0 6px;
+}
+.report-markdown p {
+  margin: 6px 0;
+  color: var(--ink-1);
+}
+.report-markdown ul,
+.report-markdown ol {
+  margin: 6px 0 10px 18px;
+  list-style-position: outside;
+}
+.report-markdown ul { list-style-type: disc; }
+.report-markdown ol { list-style-type: decimal; }
+.report-markdown li {
+  margin: 3px 0;
+  color: var(--ink-1);
+}
+.report-markdown li > ul,
+.report-markdown li > ol { margin: 3px 0 3px 16px; }
+.report-markdown strong { color: var(--ink-0); font-weight: 600; }
+.report-markdown code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--surface-3);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--ink-0);
+}
+.report-markdown hr {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: 14px 0;
+}
+
+/* ── Report / print ─────────────────────────────────────────── */
+@media print {
+  @page { size: A4; margin: 14mm; }
+
+  html, body {
+    background: #ffffff !important;
+    color: #111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide the app, show only the report overlay (a direct child of <body>
+     via portal). display:none — not visibility — so the hidden app frees
+     its layout space instead of pushing the report onto page 2. The :has()
+     guard keeps normal printing intact when no report is open. */
+  body:has(> .report-root) > *:not(.report-root) { display: none !important; }
+
+  .report-no-print { display: none !important; }
+
+  /* The overlay is portaled to <body>. Static positioning lets the report
+     flow as a normal document so the browser paginates ALL of it — an
+     absolutely-positioned inset-0 box is clamped to one viewport height
+     and prints a single clipped page. */
+  .report-root {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111 !important;
+  }
+  .report-root * {
+    background: transparent !important;
+    color: #111 !important;
+    border-color: #d6d6d6 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .report-root [class*="border"] { border-color: #d6d6d6 !important; }
+
+  .report-paper {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .report-paper .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Gantt in print: readable strokes on white */
+  .report-root .gantt-bar { filter: none !important; }
+  .report-root svg rect[fill="#c45555"] { fill: #b33 !important; }
+  .report-root svg rect[fill="#222"]    { fill: #e8e8e8 !important; stroke: #888 !important; stroke-width: 0.5px !important; }
+  .report-root svg line { stroke: #d6d6d6 !important; }
+  .report-root svg text { fill: #111 !important; }
+  /* Critical-row tint: legacy arbitrary class + the token utility that
+     replaces it (bg-danger-tint). Keep both while components migrate. */
+  .report-root .bg-\[\#c4555508\] { background: #faeaea !important; }
+  .report-root .bg-danger-tint { background: #faeaea !important; }
+}

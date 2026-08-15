@@ -1,0 +1,2 @@
+# Runtime cross-session memory DB (recreated by main.py lifespan on startup)
+.persistence/

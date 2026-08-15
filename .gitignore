@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+*.egg
+
+# Environment — never commit real values; the .env.example files are tracked.
+.env
+.env.*
+!.env.example
+
+# Local databases & persistence stores (PERSISTENCE_DB_PATH and friends).
+# A dev database was committed once (see docs/findings/secret-audit.md); these
+# rules stop that happening again.
+*.db
+*.sqlite
+*.sqlite3
+.persistence/
+
+# Uploaded project briefs. They are held in memory today
+# (backend/core/brief_cache.py) and never written to disk — these rules are
+# here so that moving them to disk cannot silently start committing them.
+uploads/
+**/briefs/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+coverage/
+.playwright-mcp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node (frontend has its own .gitignore too)
+node_modules/
+
+# Next.js build artefacts (can appear under backend/ too when run there)
+**/.next/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Prompts & Claude config
+prompts/
+CLAUDE.md
+AGENTS.md
+**/.claude/
+
+# MCP config
+.mcp.json
+
+# Thesis documents & LaTeX. The author's sources stay out of the repository;
+# the *generated* tables under docs/traces/ are build output and are tracked, so
+# the thesis can \input them and reviewers can see what was generated.
+*.pdf
+*.bib
+*.tex
+!docs/traces/**/*.tex
+!docs/api/**/*.tex
+# …and the 297-byte synthetic PDF the upload test posts. Without it a fresh
+# clone cannot run the suite (test_upload_route.py fails on a missing file).
+!backend/tests/fixtures/*.pdf
+
+# Superpowers docs
+docs/superpowers/
+
+# Notebooks
+notebooks/
