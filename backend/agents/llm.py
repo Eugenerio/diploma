@@ -10,6 +10,7 @@ when — and only when — a retry can succeed, and reported as a typed
 
 from __future__ import annotations
 
+import contextvars
 import json
 import logging
 import os
@@ -22,7 +23,7 @@ from typing import Any, Callable, List, Literal, Optional, Protocol
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
 
 from config import GEMINI_MODEL
-from core.blackboard import Blackboard
+from core.blackboard import Blackboard, TokenUsage
 from core.models import LLMErrorEvent
 
 log = logging.getLogger(__name__)
@@ -345,6 +346,105 @@ def is_llm_error_payload(payload: Any) -> bool:
 
 
 # ---------------------------------------------------------------------------
+# Token usage
+# ---------------------------------------------------------------------------
+
+#: The graph node currently executing. Set by `agents.graph._wrap_llm_node`, read
+#: here so a usage record can name the node without threading the name through
+#: every agent's signature. A ContextVar rather than a global because LangGraph
+#: runs nodes on worker threads.
+current_node: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar(
+    "current_node", default=None,
+)
+
+
+def extract_usage(message: Any) -> Optional[dict[str, Any]]:
+    """Pull token counts off one provider response, or None if it reported none.
+
+    Reads langchain's normalised `usage_metadata`, whose field names were taken
+    from the installed SDK (langchain-core 1.2, langchain-google-genai 4.2):
+    `input_tokens`, `output_tokens`, `total_tokens`,
+    `input_token_details["cache_read"]`, `output_token_details["reasoning"]`.
+
+    Returns None — never zeros — when the response carries no usage metadata, so
+    a missing measurement stays distinguishable from a measured zero.
+    """
+    usage = getattr(message, "usage_metadata", None)
+    if not usage:
+        return None
+    if not isinstance(usage, dict):
+        usage = dict(usage)
+
+    input_details = usage.get("input_token_details") or {}
+    output_details = usage.get("output_token_details") or {}
+    return {
+        "input_tokens": usage.get("input_tokens"),
+        # NB: already includes the reasoning tokens — the provider counts them
+        # as output and bills them as output.
+        "output_tokens": usage.get("output_tokens"),
+        "reasoning_tokens": output_details.get("reasoning"),
+        "cached_input_tokens": input_details.get("cache_read"),
+        "total_tokens": usage.get("total_tokens"),
+    }
+
+
+def extract_model_id(message: Any) -> Optional[str]:
+    """The model the provider says answered, which can differ from the one asked
+    for (an alias may resolve to a dated build). `response_metadata["model_name"]`
+    carries `model_version` from the Gemini response."""
+    metadata = getattr(message, "response_metadata", None) or {}
+    name = metadata.get("model_name") or metadata.get("model")
+    return str(name) if name else None
+
+
+def _build_usage(
+    *,
+    agent: str,
+    message: Any,
+    attempt_usages: List[dict[str, Any]],
+    attempts: int,
+    round_kind: str,
+    duration_ms: int,
+) -> TokenUsage:
+    """One `TokenUsage` for one logical model call, retries folded in."""
+    totals, reported = _sum_usage(attempt_usages)
+    return TokenUsage(
+        agent=agent,
+        node=current_node.get(),
+        model=extract_model_id(message),
+        round_kind=round_kind,
+        duration_ms=duration_ms,
+        attempts=attempts,
+        reported=reported,
+        **totals,
+    )
+
+
+def _sum_usage(attempts: List[dict[str, Any]]) -> tuple[dict[str, Optional[int]], bool]:
+    """Fold the attempts of one logical call into a single set of counts.
+
+    A call retried after a rate limit is one logical call: its usage is the sum
+    over the attempts that actually reached the provider and reported something.
+    Returns (counts, reported) where `reported` is False when no attempt
+    reported anything — in which case every count stays None rather than 0.
+    """
+    fields = ("input_tokens", "output_tokens", "reasoning_tokens",
+              "cached_input_tokens", "total_tokens")
+    totals: dict[str, Optional[int]] = {f: None for f in fields}
+    reported = False
+    for attempt in attempts:
+        if attempt is None:
+            continue
+        reported = True
+        for field in fields:
+            value = attempt.get(field)
+            if value is None:
+                continue
+            totals[field] = (totals[field] or 0) + int(value)
+    return totals, reported
+
+
+# ---------------------------------------------------------------------------
 # Bounded retry with exponential backoff + jitter
 # ---------------------------------------------------------------------------
 
@@ -386,6 +486,8 @@ def invoke_with_retry(
     *,
     agent: str,
     sleep_fn: Optional[Callable[[float], None]] = None,
+    usage_sink: Optional[List[dict[str, Any]]] = None,
+    attempt_sink: Optional[List[int]] = None,
 ) -> AIMessage:
     """Call the model, retrying only failures a retry can fix.
 
@@ -394,6 +496,11 @@ def invoke_with_retry(
     total sleeping. Per-day limits and auth failures are raised on the first
     attempt: neither clears, so retrying only wastes the user's time and the
     remaining quota.
+
+    `usage_sink`, when given, receives the usage dict of every attempt that
+    reached the provider and reported one; `attempt_sink` receives the number of
+    provider round-trips made. Together they let the caller record a retried
+    call as ONE logical call whose usage is the sum of its attempts.
 
     Always raises `LLMError` (never the provider's own exception type).
     """
@@ -404,12 +511,21 @@ def invoke_with_retry(
     while True:
         attempt += 1
         try:
-            return llm.invoke(conversation)
+            result = llm.invoke(conversation)
+            if attempt_sink is not None:
+                attempt_sink.append(attempt)
+            if usage_sink is not None:
+                usage = extract_usage(result)
+                if usage is not None:
+                    usage_sink.append(usage)
+            return result
         except Exception as raw:
             err = classify_llm_exception(raw)
             err.attempts = attempt
 
             if not err.is_transient or attempt >= MAX_ATTEMPTS:
+                if attempt_sink is not None:
+                    attempt_sink.append(attempt)
                 raise err from raw
 
             delay = _next_delay(attempt, slept)
@@ -521,9 +637,12 @@ def call_agent(
 
     for _ in range(max_rounds):
         t0 = time.perf_counter()
+        attempt_usages: List[dict[str, Any]] = []
+        attempt_counts: List[int] = []
         try:
             ai: AIMessage = invoke_with_retry(
                 llm, conversation, agent=agent, sleep_fn=sleep_fn,
+                usage_sink=attempt_usages, attempt_sink=attempt_counts,
             )
         except LLMError as err:
             # The provider's own wording is logged, never returned: the user is
@@ -535,20 +654,35 @@ def call_agent(
             return event.message, tool_outputs
 
         tool_calls = getattr(ai, "tool_calls", None) or []
+        elapsed = int((time.perf_counter() - t0) * 1000)
+        usage_record = _build_usage(
+            agent=agent,
+            message=ai,
+            attempt_usages=attempt_usages,
+            attempts=attempt_counts[-1] if attempt_counts else 1,
+            round_kind="tool_call" if tool_calls else "final",
+            duration_ms=elapsed,
+        )
+
         if not tool_calls:
-            elapsed = int((time.perf_counter() - t0) * 1000)
             text = _extract_text(ai.content)
-            blackboard.post(agent, "Message", {"text": text}, elapsed_ms=elapsed)
+            blackboard.post(agent, "Message", {"text": text},
+                            elapsed_ms=elapsed, usage=usage_record)
             return text, tool_outputs
 
         conversation.append(ai)
-        for tc in tool_calls:
+        for index, tc in enumerate(tool_calls):
             name = tc["name"]
             args = tc.get("args", {})
             tool_fn = tools.get(name)
 
+            # One model call can request several tools. The usage belongs to the
+            # round, not to any single tool, so it is attached to the first
+            # ToolCall of the round and left off the rest — recording it on each
+            # would multiply the round's cost by the number of tools.
             tc_id = blackboard.post(
                 agent, "ToolCall", {"tool": name, "args": args},
+                usage=usage_record if index == 0 else None,
             )
 
             if not tool_fn:

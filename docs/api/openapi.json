@@ -1,0 +1,2144 @@
+{
+  "components": {
+    "schemas": {
+      "Artifact": {
+        "description": "One typed record on the blackboard.\n\n`triggered_by` is the previous step_id that causally produced this one;\nused by `Blackboard.chain` for provenance display and by the Explainer's\nprovenance chain rendering.",
+        "properties": {
+          "agent": {
+            "title": "Agent",
+            "type": "string"
+          },
+          "elapsed_ms": {
+            "default": 0,
+            "title": "Elapsed Ms",
+            "type": "integer"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "title": "Payload",
+            "type": "object"
+          },
+          "step_id": {
+            "title": "Step Id",
+            "type": "string"
+          },
+          "triggered_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Triggered By"
+          },
+          "ts": {
+            "title": "Ts",
+            "type": "number"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TokenUsage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "step_id",
+          "agent",
+          "kind"
+        ],
+        "title": "Artifact",
+        "type": "object"
+      },
+      "Body_upload_brief_api_upload_brief_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_brief_api_upload_brief_post",
+        "type": "object"
+      },
+      "ChatMessage": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatMessage",
+        "type": "object"
+      },
+      "ChatRequest": {
+        "properties": {
+          "brief_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brief Id"
+          },
+          "budget_pln": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Pln"
+          },
+          "current_tasks": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "title": "Current Tasks",
+            "type": "array"
+          },
+          "history": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ChatMessage"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "people": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Person"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People"
+          },
+          "resource_capacities": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Capacities"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleResult-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "thread_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thread Id"
+          },
+          "user_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Key"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "ChatRequest",
+        "type": "object"
+      },
+      "ChatResumeRequest": {
+        "properties": {
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/Decision"
+            },
+            "title": "Decisions",
+            "type": "array"
+          },
+          "thread_id": {
+            "title": "Thread Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "thread_id",
+          "decisions"
+        ],
+        "title": "ChatResumeRequest",
+        "type": "object"
+      },
+      "Concern": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "proposal_id": {
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "round": {
+            "default": 0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Severity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "proposal_id",
+          "severity",
+          "rule",
+          "message"
+        ],
+        "title": "Concern",
+        "type": "object"
+      },
+      "Constraint": {
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "budget",
+              "deadline",
+              "resource_cap",
+              "no_overtime_weekends",
+              "custom"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "source_step_id": {
+            "title": "Source Step Id",
+            "type": "string"
+          },
+          "value": {
+            "additionalProperties": true,
+            "title": "Value",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "value",
+          "source_step_id",
+          "confidence"
+        ],
+        "title": "Constraint",
+        "type": "object"
+      },
+      "Decision": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "boolean"
+          },
+          "proposal_id": {
+            "title": "Proposal Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "proposal_id",
+          "accepted"
+        ],
+        "title": "Decision",
+        "type": "object"
+      },
+      "DecisionRecord": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "boolean"
+          },
+          "applied_at_turn": {
+            "title": "Applied At Turn",
+            "type": "integer"
+          },
+          "impact_recorded": {
+            "additionalProperties": true,
+            "title": "Impact Recorded",
+            "type": "object"
+          },
+          "proposal_id": {
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "proposal_id",
+          "accepted",
+          "applied_at_turn"
+        ],
+        "title": "DecisionRecord",
+        "type": "object"
+      },
+      "DemoFixture": {
+        "description": "One checked-in evaluation fixture, offered as a replayable session.",
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "task_count": {
+            "title": "Task Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "task_count"
+        ],
+        "title": "DemoFixture",
+        "type": "object"
+      },
+      "DemoReplayResponse": {
+        "description": "A complete pre-computed session: everything the UI needs to render a\nfinished turn that is paused at the approval gate, produced by running the\nreal graph against a checked-in fixture with a scripted model substitute.\n\n`used_live_model` is part of the contract, not decoration: the point of this\nendpoint is that it is false.",
+        "properties": {
+          "artifacts": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Artifact"
+            },
+            "title": "Artifacts",
+            "type": "array"
+          },
+          "awaiting_approval": {
+            "title": "Awaiting Approval",
+            "type": "boolean"
+          },
+          "concerns": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Concern"
+            },
+            "title": "Concerns",
+            "type": "array"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "fixture": {
+            "title": "Fixture",
+            "type": "string"
+          },
+          "memory": {
+            "$ref": "#/components/schemas/WorkingMemory"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "model_selection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelSelection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "people": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            },
+            "title": "People",
+            "type": "array"
+          },
+          "phases": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PhaseEvent"
+            },
+            "title": "Phases",
+            "type": "array"
+          },
+          "proposals": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Proposal-Output"
+            },
+            "title": "Proposals",
+            "type": "array"
+          },
+          "reply": {
+            "title": "Reply",
+            "type": "string"
+          },
+          "resource_capacities": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "default": {},
+            "title": "Resource Capacities",
+            "type": "object"
+          },
+          "risks": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Risk"
+            },
+            "title": "Risks",
+            "type": "array"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleResult-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schedule_pre_edit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleResult-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stochastic_result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StochasticResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tasks": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "title": "Tasks",
+            "type": "array"
+          },
+          "thread_id": {
+            "title": "Thread Id",
+            "type": "string"
+          },
+          "used_live_model": {
+            "default": false,
+            "title": "Used Live Model",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fixture",
+          "description",
+          "message",
+          "reply",
+          "thread_id",
+          "awaiting_approval"
+        ],
+        "title": "DemoReplayResponse",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "ImpactStats": {
+        "properties": {
+          "cost_delta": {
+            "default": 0.0,
+            "title": "Cost Delta",
+            "type": "number"
+          },
+          "critical_path_changed": {
+            "default": false,
+            "title": "Critical Path Changed",
+            "type": "boolean"
+          },
+          "duration_delta": {
+            "title": "Duration Delta",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "duration_delta"
+        ],
+        "title": "ImpactStats",
+        "type": "object"
+      },
+      "ModelSelection": {
+        "properties": {
+          "alternatives_considered": {
+            "default": [],
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Alternatives Considered",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "cpm",
+              "rcpsp",
+              "crash",
+              "pert"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "why": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Why",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "ModelSelection",
+        "type": "object"
+      },
+      "OpenQuestion": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "raised_by_agent": {
+            "title": "Raised By Agent",
+            "type": "string"
+          },
+          "resolved": {
+            "default": false,
+            "title": "Resolved",
+            "type": "boolean"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "turn_raised": {
+            "title": "Turn Raised",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "raised_by_agent",
+          "turn_raised"
+        ],
+        "title": "OpenQuestion",
+        "type": "object"
+      },
+      "Person": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "skills": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Skills",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Person",
+        "type": "object"
+      },
+      "PertEstimate": {
+        "properties": {
+          "most_likely": {
+            "title": "Most Likely",
+            "type": "integer"
+          },
+          "optimistic": {
+            "title": "Optimistic",
+            "type": "integer"
+          },
+          "pessimistic": {
+            "title": "Pessimistic",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "optimistic",
+          "most_likely",
+          "pessimistic"
+        ],
+        "title": "PertEstimate",
+        "type": "object"
+      },
+      "PhaseEvent": {
+        "description": "Which stage of a turn the graph has just entered.\n\nEmitted per node entry so the UI can always say what the system is doing —\nand, crucially, when it has stopped and is waiting for the user. `phase` and\n`label` are user-facing; `node` is the internal LangGraph node name, kept for\nthe trace and for tests, and never shown as prose.",
+        "properties": {
+          "is_terminal": {
+            "title": "Is Terminal",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "planning",
+              "modelling",
+              "scheduling",
+              "auditing",
+              "proposing",
+              "awaiting_approval",
+              "done"
+            ],
+            "title": "Phase",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phase",
+          "node",
+          "label",
+          "is_terminal"
+        ],
+        "title": "PhaseEvent",
+        "type": "object"
+      },
+      "Preference": {
+        "properties": {
+          "evidence_step_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Step Ids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "source": {
+            "default": "derived_this_thread",
+            "enum": [
+              "derived_this_thread",
+              "prior_sessions",
+              "user_pinned"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "statement": {
+            "title": "Statement",
+            "type": "string"
+          },
+          "weight": {
+            "default": 0.5,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "statement"
+        ],
+        "title": "Preference",
+        "type": "object"
+      },
+      "Proposal-Input": {
+        "properties": {
+          "diff": {
+            "$ref": "#/components/schemas/ScheduleDiff-Input"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "impact": {
+            "$ref": "#/components/schemas/ImpactStats"
+          },
+          "kind": {
+            "enum": [
+              "parallelize",
+              "crash",
+              "rebalance",
+              "split"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "mutations": {
+            "items": {
+              "$ref": "#/components/schemas/TaskMutation"
+            },
+            "title": "Mutations",
+            "type": "array"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Provenance",
+            "type": "object"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "revision_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision Of"
+          },
+          "round": {
+            "default": 0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "summary",
+          "rationale",
+          "mutations",
+          "diff",
+          "impact"
+        ],
+        "title": "Proposal",
+        "type": "object"
+      },
+      "Proposal-Output": {
+        "properties": {
+          "diff": {
+            "$ref": "#/components/schemas/ScheduleDiff-Output"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "impact": {
+            "$ref": "#/components/schemas/ImpactStats"
+          },
+          "kind": {
+            "enum": [
+              "parallelize",
+              "crash",
+              "rebalance",
+              "split"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "mutations": {
+            "items": {
+              "$ref": "#/components/schemas/TaskMutation"
+            },
+            "title": "Mutations",
+            "type": "array"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Provenance",
+            "type": "object"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "revision_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision Of"
+          },
+          "round": {
+            "default": 0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "summary",
+          "rationale",
+          "mutations",
+          "diff",
+          "impact"
+        ],
+        "title": "Proposal",
+        "type": "object"
+      },
+      "ReportRequest": {
+        "properties": {
+          "applied_proposals": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Proposal-Input"
+            },
+            "title": "Applied Proposals",
+            "type": "array"
+          },
+          "language_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language Hint"
+          },
+          "people": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Person"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People"
+          },
+          "rejected_proposals": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Proposal-Input"
+            },
+            "title": "Rejected Proposals",
+            "type": "array"
+          },
+          "resource_capacities": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Capacities"
+          },
+          "risks": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Risk"
+            },
+            "title": "Risks",
+            "type": "array"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleResult-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schedule_pre_edit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleResult-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tasks": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "title": "Tasks",
+            "type": "array"
+          }
+        },
+        "title": "ReportRequest",
+        "type": "object"
+      },
+      "Risk": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "zero_slack",
+              "long_crit_task",
+              "spof",
+              "overloaded",
+              "resource_peak"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "mitigation": {
+            "title": "Mitigation",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "task_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Task Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "severity",
+          "kind",
+          "task_ids",
+          "message",
+          "mitigation"
+        ],
+        "title": "Risk",
+        "type": "object"
+      },
+      "ScheduleDiff-Input": {
+        "properties": {
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleResult-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleResult-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tasks_changed": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Tasks Changed",
+            "type": "array"
+          }
+        },
+        "title": "ScheduleDiff",
+        "type": "object"
+      },
+      "ScheduleDiff-Output": {
+        "properties": {
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleResult-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleResult-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tasks_changed": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Tasks Changed",
+            "type": "array"
+          }
+        },
+        "title": "ScheduleDiff",
+        "type": "object"
+      },
+      "ScheduleResult-Input": {
+        "properties": {
+          "critical_path": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Critical Path",
+            "type": "array"
+          },
+          "people": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Person"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People"
+          },
+          "project_duration": {
+            "title": "Project Duration",
+            "type": "integer"
+          },
+          "resource_capacities": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Capacities"
+          },
+          "solver": {
+            "default": "cpm",
+            "enum": [
+              "cpm",
+              "rcpsp",
+              "cpm_fallback",
+              "crash",
+              "pert"
+            ],
+            "title": "Solver",
+            "type": "string"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduledTask"
+            },
+            "title": "Tasks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "tasks",
+          "project_duration",
+          "critical_path"
+        ],
+        "title": "ScheduleResult",
+        "type": "object"
+      },
+      "ScheduleResult-Output": {
+        "properties": {
+          "critical_path": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Critical Path",
+            "type": "array"
+          },
+          "people": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Person"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People"
+          },
+          "project_duration": {
+            "title": "Project Duration",
+            "type": "integer"
+          },
+          "resource_capacities": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Capacities"
+          },
+          "solver": {
+            "default": "cpm",
+            "enum": [
+              "cpm",
+              "rcpsp",
+              "cpm_fallback",
+              "crash",
+              "pert"
+            ],
+            "title": "Solver",
+            "type": "string"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduledTask"
+            },
+            "title": "Tasks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "tasks",
+          "project_duration",
+          "critical_path"
+        ],
+        "title": "ScheduleResult",
+        "type": "object"
+      },
+      "ScheduledTask": {
+        "properties": {
+          "assigned_to": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To"
+          },
+          "dependencies": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Dependencies",
+            "type": "array"
+          },
+          "duration": {
+            "title": "Duration",
+            "type": "integer"
+          },
+          "duration_estimate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PertEstimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "early_finish": {
+            "title": "Early Finish",
+            "type": "integer"
+          },
+          "early_start": {
+            "title": "Early Start",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_critical": {
+            "title": "Is Critical",
+            "type": "boolean"
+          },
+          "late_finish": {
+            "title": "Late Finish",
+            "type": "integer"
+          },
+          "late_start": {
+            "title": "Late Start",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "required_skills": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Required Skills",
+            "type": "array"
+          },
+          "resources": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resources"
+          },
+          "slack": {
+            "title": "Slack",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "duration",
+          "early_start",
+          "early_finish",
+          "late_start",
+          "late_finish",
+          "slack",
+          "is_critical"
+        ],
+        "title": "ScheduledTask",
+        "type": "object"
+      },
+      "StochasticResult": {
+        "properties": {
+          "critical_path_expected": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Critical Path Expected",
+            "type": "array"
+          },
+          "distribution_samples": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distribution Samples"
+          },
+          "expected_project_duration": {
+            "title": "Expected Project Duration",
+            "type": "number"
+          },
+          "p_by_day": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "default": {},
+            "title": "P By Day",
+            "type": "object"
+          },
+          "std_dev": {
+            "title": "Std Dev",
+            "type": "number"
+          },
+          "variance": {
+            "title": "Variance",
+            "type": "number"
+          }
+        },
+        "required": [
+          "expected_project_duration",
+          "variance",
+          "std_dev"
+        ],
+        "title": "StochasticResult",
+        "type": "object"
+      },
+      "SuggestionRequest": {
+        "properties": {
+          "count": {
+            "default": 7,
+            "title": "Count",
+            "type": "integer"
+          },
+          "history_tail": {
+            "items": {
+              "type": "string"
+            },
+            "title": "History Tail",
+            "type": "array"
+          },
+          "resource_capacities": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Capacities"
+          },
+          "risks": {
+            "items": {
+              "$ref": "#/components/schemas/Risk"
+            },
+            "title": "Risks",
+            "type": "array"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleResult-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "title": "Tasks",
+            "type": "array"
+          }
+        },
+        "title": "SuggestionRequest",
+        "type": "object"
+      },
+      "SuggestionResponse": {
+        "properties": {
+          "fallback": {
+            "default": false,
+            "title": "Fallback",
+            "type": "boolean"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "suggestions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "suggestions",
+          "model"
+        ],
+        "title": "SuggestionResponse",
+        "type": "object"
+      },
+      "Task": {
+        "properties": {
+          "assigned_to": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To"
+          },
+          "dependencies": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Dependencies",
+            "type": "array"
+          },
+          "duration": {
+            "title": "Duration",
+            "type": "integer"
+          },
+          "duration_estimate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PertEstimate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "required_skills": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Required Skills",
+            "type": "array"
+          },
+          "resources": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resources"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "duration"
+        ],
+        "title": "Task",
+        "type": "object"
+      },
+      "TaskMutation": {
+        "properties": {
+          "op": {
+            "enum": [
+              "update_duration",
+              "add_task",
+              "remove_dependency",
+              "add_dependency",
+              "reassign",
+              "split"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Payload",
+            "type": "object"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op",
+          "task_id"
+        ],
+        "title": "TaskMutation",
+        "type": "object"
+      },
+      "TokenUsage": {
+        "description": "What one logical model call cost, in tokens.\n\n\"Logical call\" matters: a call retried after a rate limit is ONE record\nwhose counts are the sum of the attempts that actually reached the\nprovider, with `attempts` saying how many that was. Counting the retries\nseparately would inflate the totals.\n\nField names are taken from the installed SDK, not assumed. langchain-google-\ngenai maps Gemini's `usage_metadata` onto langchain's `UsageMetadata`:\n\n    prompt_token_count          -> input_tokens\n    candidates_token_count      -> output_tokens  (see below)\n    thoughts_token_count        -> output_token_details[\"reasoning\"]\n    cached_content_token_count  -> input_token_details[\"cache_read\"]\n\n**`output_tokens` already includes the reasoning tokens** — the wrapper adds\n`thoughts_token_count` into it. So `reasoning_tokens` is a *subset* of\n`output_tokens`, not an extra amount to add on. Billing follows the same\nconvention, which is why it is stored this way rather than \"corrected\".\n\nEvery count is Optional and stays `None` when the provider reported nothing.\nA missing measurement is never replaced by an estimate or by zero.",
+        "properties": {
+          "agent": {
+            "title": "Agent",
+            "type": "string"
+          },
+          "attempts": {
+            "default": 1,
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "cached_input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cached Input Tokens"
+          },
+          "duration_ms": {
+            "default": 0,
+            "title": "Duration Ms",
+            "type": "integer"
+          },
+          "input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Tokens"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "node": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node"
+          },
+          "output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Tokens"
+          },
+          "reasoning_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reasoning Tokens"
+          },
+          "reported": {
+            "default": true,
+            "title": "Reported",
+            "type": "boolean"
+          },
+          "round_kind": {
+            "default": "final",
+            "title": "Round Kind",
+            "type": "string"
+          },
+          "total_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Tokens"
+          }
+        },
+        "required": [
+          "agent"
+        ],
+        "title": "TokenUsage",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WorkingMemory": {
+        "properties": {
+          "constraints": {
+            "items": {
+              "$ref": "#/components/schemas/Constraint"
+            },
+            "title": "Constraints",
+            "type": "array"
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionRecord"
+            },
+            "title": "Decisions",
+            "type": "array"
+          },
+          "last_summary_at_turn": {
+            "default": 0,
+            "title": "Last Summary At Turn",
+            "type": "integer"
+          },
+          "open_questions": {
+            "items": {
+              "$ref": "#/components/schemas/OpenQuestion"
+            },
+            "title": "Open Questions",
+            "type": "array"
+          },
+          "preferences": {
+            "items": {
+              "$ref": "#/components/schemas/Preference"
+            },
+            "title": "Preferences",
+            "type": "array"
+          },
+          "summary": {
+            "default": "",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "title": "WorkingMemory",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "LLM Project Scheduler",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/chat/resume": {
+      "post": {
+        "operationId": "chat_resume_api_chat_resume_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatResumeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Chat Resume"
+      }
+    },
+    "/api/chat/stream": {
+      "post": {
+        "operationId": "chat_stream_api_chat_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Chat Stream"
+      }
+    },
+    "/api/demo": {
+      "get": {
+        "operationId": "get_demo_api_demo_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Demo"
+      }
+    },
+    "/api/demo/fixtures": {
+      "get": {
+        "operationId": "get_demo_fixtures_api_demo_fixtures_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DemoFixture"
+                  },
+                  "title": "Response Get Demo Fixtures Api Demo Fixtures Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Demo Fixtures"
+      }
+    },
+    "/api/demo/replay": {
+      "get": {
+        "operationId": "get_demo_replay_api_demo_replay_get",
+        "parameters": [
+          {
+            "description": "Fixture name to replay",
+            "in": "query",
+            "name": "fixture",
+            "required": false,
+            "schema": {
+              "default": "construction",
+              "description": "Fixture name to replay",
+              "title": "Fixture",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoReplayResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Demo Replay"
+      }
+    },
+    "/api/memory/all": {
+      "delete": {
+        "operationId": "clear_all_memory_api_memory_all_delete",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "user_key",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "title": "User Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Clear All Memory Api Memory All Delete",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Clear All Memory"
+      }
+    },
+    "/api/report/generate": {
+      "post": {
+        "operationId": "generate_report_api_report_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Generate Report Api Report Generate Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Generate Report"
+      }
+    },
+    "/api/suggestions": {
+      "post": {
+        "operationId": "generate_suggestions_api_suggestions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggestionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Generate Suggestions"
+      }
+    },
+    "/api/upload/brief": {
+      "post": {
+        "operationId": "upload_brief_api_upload_brief_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_brief_api_upload_brief_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload Brief"
+      }
+    }
+  }
+}

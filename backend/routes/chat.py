@@ -40,7 +40,13 @@ from agents.graph import build_graph, get_shared_checkpointer, phase_event_for
 from agents.llm import GeminiLLM, LLMError, is_llm_error_payload, llm_error_event
 from agents.state import new_initial_state
 from core.memory import WorkingMemory
-from core.models import ChatRequest, ChatResumeRequest, LLMErrorEvent
+from core.models import (
+    AgentUsage,
+    ChatRequest,
+    ChatResumeRequest,
+    LLMErrorEvent,
+    TurnUsage,
+)
 
 router = APIRouter()
 log = logging.getLogger("api.chat")
@@ -71,6 +77,37 @@ def _dump(x: Any) -> Any:
     return x.model_dump() if hasattr(x, "model_dump") else x
 
 
+def summarize_turn_usage(records: list[dict]) -> TurnUsage:
+    """Total one turn's model calls, and split them by agent.
+
+    Counts only what the provider reported. A call it returned no metadata for
+    contributes nothing and is counted in `calls_missing_usage`, so a non-zero
+    value there means the totals are a lower bound rather than an estimate.
+    """
+    per_agent: dict[str, AgentUsage] = {}
+    total = TurnUsage()
+
+    for record in records:
+        agent = str(record.get("agent") or "unknown")
+        bucket = per_agent.setdefault(agent, AgentUsage(agent=agent))
+
+        total.calls += 1
+        bucket.calls += 1
+        if not record.get("reported", True):
+            total.calls_missing_usage += 1
+            continue
+
+        for field in ("input_tokens", "output_tokens", "reasoning_tokens"):
+            value = record.get(field)
+            if value is None:
+                continue
+            setattr(total, field, getattr(total, field) + int(value))
+            setattr(bucket, field, getattr(bucket, field) + int(value))
+
+    total.by_agent = [per_agent[name] for name in sorted(per_agent)]
+    return total
+
+
 def _run_graph_in_thread(
     *,
     graph: Any,
@@ -84,6 +121,10 @@ def _run_graph_in_thread(
         seen_artifact_ids: set[str] = set()
         seen_task_ids: set[str] = set()
         final_state: dict = {}
+        # Accumulated from the artefacts THIS stream emits. The blackboard in
+        # state accumulates across the whole thread, so totalling that would
+        # count earlier turns again.
+        turn_usage: list[dict] = []
 
         for mode, chunk in invoker():
             # stream_mode=["tasks", "updates"] yields (mode, chunk) pairs.
@@ -133,6 +174,13 @@ def _run_graph_in_thread(
                     # frame so the client can say so, stamped with the node
                     # LangGraph actually ran (the agent name alone cannot
                     # distinguish quality_a from quality_b).
+                    usage = payload.get("usage") if isinstance(payload, dict) else None
+                    if usage:
+                        # The node is known here even when the LLM layer could
+                        # not name it.
+                        usage = {**usage, "node": usage.get("node") or str(node_name)}
+                        turn_usage.append(usage)
+
                     art_payload = payload.get("payload") if isinstance(payload, dict) else None
                     if payload.get("kind") == "Error" and is_llm_error_payload(art_payload):
                         event = LLMErrorEvent(**{**art_payload,
@@ -157,6 +205,9 @@ def _run_graph_in_thread(
                     "thread_id": thread_id,
                     "proposals": proposals,
                     "memory": _serialize_memory(state_values.get("memory")),
+                    # A paused turn has already spent its tokens, so the total
+                    # is reported here too rather than only on `complete`.
+                    "token_usage": summarize_turn_usage(turn_usage).model_dump(),
                 },
             ))
         else:
@@ -190,6 +241,7 @@ def _run_graph_in_thread(
                     "model_selection": _dump(ms),
                     "stochastic_result": _dump(sr),
                     "crash_result": crash_summary,
+                    "token_usage": summarize_turn_usage(turn_usage).model_dump(),
                 },
             ))
     except LLMError as e:

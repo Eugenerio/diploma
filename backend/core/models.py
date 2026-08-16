@@ -4,7 +4,7 @@ from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from core.blackboard import Artifact
+from core.blackboard import Artifact, TokenUsage
 from core.memory import WorkingMemory
 
 
@@ -254,6 +254,41 @@ class LLMErrorEvent(BaseModel):
     limit_kind: Optional[LLMLimitKind] = None
     # How many times the call was attempted before the failure was reported.
     attempts: int = 1
+
+
+# ---------------------------------------------------------------------------
+# Token usage
+# ---------------------------------------------------------------------------
+
+class AgentUsage(BaseModel):
+    """One agent's share of a turn."""
+
+    agent: str
+    calls: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
+    reasoning_tokens: int = 0
+
+
+class TurnUsage(BaseModel):
+    """What one conversational turn cost, in tokens.
+
+    Summed over the model calls made *during this turn only* — the blackboard
+    accumulates across the whole thread, so totalling it would count earlier
+    turns again.
+
+    `output_tokens` includes `reasoning_tokens`, following the provider's own
+    convention (see `core.blackboard.TokenUsage`). `calls_missing_usage` counts
+    calls the provider returned no metadata for; those contribute nothing to the
+    totals, so a non-zero value means the totals are a lower bound.
+    """
+
+    calls: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
+    reasoning_tokens: int = 0
+    calls_missing_usage: int = 0
+    by_agent: List[AgentUsage] = []
 
 
 # ---------------------------------------------------------------------------

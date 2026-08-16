@@ -284,13 +284,18 @@ def test_phase_events_are_additive_and_change_no_existing_frame():
     assert "phase" in kinds
 
     complete = next(d for e, d in events if e == "complete")
-    # Exactly the keys the pre-A2 contract had.
+    # The pre-A2 contract, plus `token_usage`, which T1 added deliberately so a
+    # turn reports what it cost. Kept as an exact set: a key appearing here
+    # without a decision to add it is the drift this assertion exists to catch.
     assert set(complete) == {
         "thread_id", "reply", "tasks", "schedule", "schedule_pre_edit", "risks",
         "applied_proposals", "rejected_proposals", "people", "memory",
         "model_selection", "stochastic_result", "crash_result",
+        "token_usage",
     }
 
     awaiting_body = _stream(_OPTIMIZE_BODY, _OPTIMIZE_SCRIPT)
     awaiting = next(d for e, d in awaiting_body if e == "awaiting_approval")
-    assert set(awaiting) == {"thread_id", "proposals", "memory"}
+    # `token_usage` likewise: a turn that pauses at the gate has already spent
+    # its tokens, so the total is reported here as well as on `complete`.
+    assert set(awaiting) == {"thread_id", "proposals", "memory", "token_usage"}

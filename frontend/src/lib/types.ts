@@ -1,6 +1,6 @@
 // Mirror of backend core/models.py — kept small and explicit.
 
-export type { Artifact, ArtifactKind } from "./blackboard";
+export type { Artifact, ArtifactKind, TokenUsage } from "./blackboard";
 export type {
   ModelSelectionPayload, StochasticResultPayload, PertEstimate, CrashResultPayload,
 } from "./blackboard";
@@ -113,6 +113,30 @@ export interface ChatMessage {
   isStreaming?: boolean;
 }
 
+/** Mirror of backend core/models.py::AgentUsage. */
+export interface AgentUsage {
+  agent: string;
+  calls: number;
+  input_tokens: number;
+  output_tokens: number;
+  reasoning_tokens: number;
+}
+
+/**
+ * Mirror of backend core/models.py::TurnUsage — one turn's token total.
+ * `output_tokens` includes `reasoning_tokens`. `calls_missing_usage` counts
+ * calls the provider reported nothing for; when it is non-zero the totals are a
+ * lower bound, not an estimate.
+ */
+export interface TurnUsage {
+  calls: number;
+  input_tokens: number;
+  output_tokens: number;
+  reasoning_tokens: number;
+  calls_missing_usage: number;
+  by_agent: AgentUsage[];
+}
+
 // Mirror of backend core/models.py::PhaseEvent. `phase` and `label` are
 // user-facing; `node` is the internal LangGraph node name, kept for the trace
 // and never shown as prose.
@@ -156,6 +180,7 @@ export type StreamEvent =
       thread_id: string;
       proposals: Proposal[];
       memory?: import("./memory").WorkingMemory;
+      token_usage?: TurnUsage;
     }
   | {
       type: "complete";
@@ -172,6 +197,7 @@ export type StreamEvent =
       model_selection?: import("./blackboard").ModelSelectionPayload | null;
       stochastic_result?: import("./blackboard").StochasticResultPayload | null;
       crash_result?: import("./blackboard").CrashResultPayload | null;
+      token_usage?: TurnUsage;
     }
   | ({ type: "phase" } & PhaseEvent)
   | ({ type: "error" } & LLMErrorEvent);

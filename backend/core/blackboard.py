@@ -19,6 +19,54 @@ from pydantic import BaseModel, Field, ValidationError
 log = logging.getLogger(__name__)
 
 
+class TokenUsage(BaseModel):
+    """What one logical model call cost, in tokens.
+
+    "Logical call" matters: a call retried after a rate limit is ONE record
+    whose counts are the sum of the attempts that actually reached the
+    provider, with `attempts` saying how many that was. Counting the retries
+    separately would inflate the totals.
+
+    Field names are taken from the installed SDK, not assumed. langchain-google-
+    genai maps Gemini's `usage_metadata` onto langchain's `UsageMetadata`:
+
+        prompt_token_count          -> input_tokens
+        candidates_token_count      -> output_tokens  (see below)
+        thoughts_token_count        -> output_token_details["reasoning"]
+        cached_content_token_count  -> input_token_details["cache_read"]
+
+    **`output_tokens` already includes the reasoning tokens** — the wrapper adds
+    `thoughts_token_count` into it. So `reasoning_tokens` is a *subset* of
+    `output_tokens`, not an extra amount to add on. Billing follows the same
+    convention, which is why it is stored this way rather than "corrected".
+
+    Every count is Optional and stays `None` when the provider reported nothing.
+    A missing measurement is never replaced by an estimate or by zero.
+    """
+
+    agent: str
+    node: Optional[str] = None
+    #: The model id the provider says it used, which need not be the one asked
+    #: for (an alias can resolve to a dated build).
+    model: Optional[str] = None
+
+    input_tokens: Optional[int] = None
+    output_tokens: Optional[int] = None
+    reasoning_tokens: Optional[int] = None
+    cached_input_tokens: Optional[int] = None
+    total_tokens: Optional[int] = None
+
+    #: "tool_call" when the model asked for tools this round, "final" when it
+    #: produced the answer. One agent turn is usually several tool_call rounds
+    #: followed by one final.
+    round_kind: str = "final"
+    duration_ms: int = 0
+    #: Provider round-trips folded into this record (>1 only after a retry).
+    attempts: int = 1
+    #: False when the provider returned no usage metadata at all.
+    reported: bool = True
+
+
 class Artifact(BaseModel):
     """One typed record on the blackboard.
 
@@ -34,6 +82,10 @@ class Artifact(BaseModel):
     triggered_by: Optional[str] = None
     ts: float = Field(default_factory=time.time)
     elapsed_ms: int = 0
+    #: Token usage of the model call that produced this artefact, when it was
+    #: produced by one. Typed rather than stuffed into `payload` so it crosses
+    #: the HTTP boundary with a schema.
+    usage: Optional[TokenUsage] = None
 
 
 def _new_step_id() -> str:
@@ -82,6 +134,7 @@ class Blackboard:
         *,
         triggered_by: Optional[str] = None,
         elapsed_ms: int = 0,
+        usage: Optional[TokenUsage] = None,
     ) -> str:
         step_id = _new_step_id()
         self._new.append(Artifact(
@@ -91,6 +144,7 @@ class Blackboard:
             payload=payload,
             triggered_by=triggered_by,
             elapsed_ms=elapsed_ms,
+            usage=usage,
         ))
         return step_id
 

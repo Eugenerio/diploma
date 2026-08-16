@@ -9,6 +9,33 @@ export type ArtifactKind =
   | "Decision" | "Reply" | "ApplyResult"
   | "Warning" | "Error" | "Message";
 
+/**
+ * Mirror of backend core/blackboard.py::TokenUsage — the token cost of the one
+ * model call that produced an artefact.
+ *
+ * `output_tokens` ALREADY INCLUDES `reasoning_tokens`; the provider counts and
+ * bills thinking tokens as output. Do not add them together.
+ *
+ * Every count is nullable and is null — never 0 — when the provider reported no
+ * usage metadata for that call. `reported: false` marks exactly that case.
+ * A retried call is one record: `attempts` is the number of provider
+ * round-trips folded into it.
+ */
+export interface TokenUsage {
+  agent: string;
+  node?: string | null;
+  model?: string | null;
+  input_tokens?: number | null;
+  output_tokens?: number | null;
+  reasoning_tokens?: number | null;
+  cached_input_tokens?: number | null;
+  total_tokens?: number | null;
+  round_kind: string;
+  duration_ms: number;
+  attempts: number;
+  reported: boolean;
+}
+
 export interface Artifact<P = Record<string, unknown>> {
   step_id: string;
   agent: string;           // "planner" | "modeler" | "scheduler" | "quality" | "sprint_coach" | "explainer" | "apply_edits"
@@ -17,6 +44,7 @@ export interface Artifact<P = Record<string, unknown>> {
   triggered_by?: string | null;
   ts: number;
   elapsed_ms: number;
+  usage?: TokenUsage | null;
 }
 
 // Typed payload accessors — each narrowing to the known shape for a given kind.

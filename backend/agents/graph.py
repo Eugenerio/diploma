@@ -37,7 +37,7 @@ from langgraph.types import interrupt
 
 from agents.apply_edits import apply_edits_node
 from agents.explainer import explainer_node
-from agents.llm import GeminiLLM, LLMError, LLMProtocol
+from agents.llm import GeminiLLM, LLMError, LLMProtocol, current_node
 from agents.modeler import modeler_node
 from agents.planner import planner_node
 from agents.quality import quality_node
@@ -156,12 +156,17 @@ def _wrap_llm_node(fn, llm_factory, node_name: Optional[str] = None):
     typed error event's `failed_at_node`.
     """
     def node(state: AgentState):
+        # Publish the node name so the LLM layer can stamp it onto usage
+        # records without every agent signature having to carry it.
+        token = current_node.set(node_name or fn.__name__)
         try:
             return fn(state, llm=llm_factory())
         except LLMError as err:
             if not err.node:
                 err.node = node_name or fn.__name__
             raise
+        finally:
+            current_node.reset(token)
     node.__name__ = fn.__name__
     return node
 
