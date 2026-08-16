@@ -13,10 +13,6 @@ solvers (OR-Tools CP-SAT for RCPSP, a linear program for crashing), never by the
 and every change is applied only on an explicit human decision. FastAPI backend,
 Next.js frontend.
 
-- **Reproduce a full session without an API key:** [`demo/README.md`](demo/README.md)
-- **Generated session traces:** [`docs/traces/`](docs/traces/) · **API table:** [`docs/api/`](docs/api/)
-- **Screenshots:** [`docs/figures/session/`](docs/figures/session/)
-
 ---
 
 ## Prerequisites
