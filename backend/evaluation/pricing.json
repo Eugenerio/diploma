@@ -1,0 +1,43 @@
+{
+  "_README": [
+    "Model prices, filled in by the repository owner — NOT by the tooling.",
+    "",
+    "Prices are deliberately null here. Published rates change, differ by tier",
+    "(free / paid, standard / batch), and differ between a model alias and the",
+    "dated build it resolves to. A wrong number in a thesis is worse than no",
+    "number, so backend/evaluation/cost_report.py will report tokens with no",
+    "costs at all rather than guess a rate.",
+    "",
+    "To fill this in:",
+    "  1. Open the provider's own pricing page.",
+    "  2. For each model id below, copy the input and output price PER MILLION",
+    "     TOKENS for the tier you are actually billed on.",
+    "  3. Set `currency` to the currency the page quotes (do not convert).",
+    "  4. Put the page URL in `source` and today's date in `retrieved_on`.",
+    "  5. Re-run: cd backend && python -m evaluation.cost_report",
+    "",
+    "Add a new object here for any model id that appears in the report's",
+    "`model` column but is missing from this file — the script lists them.",
+    "",
+    "Note on reasoning tokens: the provider counts thinking tokens as OUTPUT and",
+    "bills them at the output rate, and our recorded `output_tokens` already",
+    "includes them. Do not add a separate reasoning price or count them twice.",
+    "",
+    "Note on cached input: cached-read input is usually billed at a reduced",
+    "rate. `cached_input_per_1m` is optional — leave it null and the report",
+    "prices all input at the standard rate, which overstates rather than",
+    "understates the cost."
+  ],
+
+  "currency": null,
+
+  "models": {
+    "gemini-3.5-flash-lite": {
+      "input_per_1m": null,
+      "output_per_1m": null,
+      "cached_input_per_1m": null,
+      "source": null,
+      "retrieved_on": null
+    }
+  }
+}

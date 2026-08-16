@@ -1,0 +1,58 @@
+fixture,segment,step_id,agent,node,model,input_tokens,output_tokens,reasoning_tokens,cached_input_tokens,attempts,round_kind,duration_ms,reported,prompt_chars,completion_chars
+construction,plan,s68736103,planner,planner,,,,,,1,final,0,False,6207,24
+construction,plan,sb48fc2f7,modeler,modeler,,,,,,1,final,0,False,2656,41
+construction,plan,s3124330c,scheduler,scheduler,,,,,,1,tool_call,0,False,5227,0
+construction,plan,sbd3d31ff,scheduler,scheduler,,,,,,1,final,0,False,5452,26
+construction,plan,s35a0c0ca,quality,quality_a,,,,,,1,tool_call,0,False,3106,0
+construction,plan,s7ecd39b5,quality,quality_a,,,,,,1,final,0,False,3786,25
+construction,plan,sb3ffba39,explainer,explainer,,,,,,1,final,0,False,10808,27
+construction,reach gate,se7a4307e,planner,planner,,,,,,1,final,0,False,6248,46
+construction,reach gate,s739d2d51,modeler,modeler,,,,,,1,tool_call,0,False,2697,0
+construction,reach gate,s6cbc02af,modeler,modeler,,,,,,1,final,0,False,2893,27
+construction,reach gate,s98bf9cdf,scheduler,scheduler,,,,,,1,tool_call,0,False,5309,0
+construction,reach gate,sa6ec9696,scheduler,scheduler,,,,,,1,final,0,False,5534,37
+construction,reach gate,sc7c4e9ce,quality,quality_a,,,,,,1,tool_call,0,False,3147,0
+construction,reach gate,sb42f1d07,quality,quality_a,,,,,,1,final,0,False,3827,27
+construction,reach gate,sdb96e589,sprint_coach,sprint_coach,,,,,,1,tool_call,0,False,3115,0
+construction,reach gate,s8af4fc2f,sprint_coach,sprint_coach,,,,,,1,final,0,False,55018,38
+construction,apply,s5f99e071,quality,quality_a,,,,,,1,tool_call,0,False,3147,0
+construction,apply,s3d9fa96e,quality,quality_a,,,,,,1,final,0,False,3827,45
+construction,apply,s66bb261e,explainer,explainer,,,,,,1,final,0,False,12802,59
+event_planning,plan,s1bb9a566,planner,planner,,,,,,1,final,0,False,5266,24
+event_planning,plan,s3da2c882,modeler,modeler,,,,,,1,final,0,False,2051,21
+event_planning,plan,s28af0f1a,scheduler,scheduler,,,,,,1,tool_call,0,False,4257,0
+event_planning,plan,s0aeeda52,scheduler,scheduler,,,,,,1,final,0,False,4391,26
+event_planning,plan,sa57984f8,quality,quality_a,,,,,,1,tool_call,0,False,3077,0
+event_planning,plan,s43926a22,quality,quality_a,,,,,,1,final,0,False,3740,25
+event_planning,plan,s092eddbb,explainer,explainer,,,,,,1,final,0,False,9121,21
+event_planning,reach gate,s5910763e,planner,planner,,,,,,1,final,0,False,5307,46
+event_planning,reach gate,s97866e8f,modeler,modeler,,,,,,1,tool_call,0,False,2092,0
+event_planning,reach gate,sd7aafd8f,modeler,modeler,,,,,,1,final,0,False,2288,27
+event_planning,reach gate,sc52d11b4,scheduler,scheduler,,,,,,1,tool_call,0,False,4339,0
+event_planning,reach gate,sc72827a6,scheduler,scheduler,,,,,,1,final,0,False,4473,37
+event_planning,reach gate,s7077365e,quality,quality_a,,,,,,1,tool_call,0,False,3118,0
+event_planning,reach gate,s101a5a1c,quality,quality_a,,,,,,1,final,0,False,3781,27
+event_planning,reach gate,s387311ce,sprint_coach,sprint_coach,,,,,,1,tool_call,0,False,3086,0
+event_planning,reach gate,s5f747397,sprint_coach,sprint_coach,,,,,,1,final,0,False,28293,38
+event_planning,apply,s861cf900,quality,quality_a,,,,,,1,tool_call,0,False,3118,0
+event_planning,apply,s006ae0a7,quality,quality_a,,,,,,1,final,0,False,3793,45
+event_planning,apply,s46e00530,explainer,explainer,,,,,,1,final,0,False,10401,59
+software,plan,s363ef770,planner,planner,,,,,,1,final,0,False,5411,24
+software,plan,sd0e3ace3,modeler,modeler,,,,,,1,final,0,False,2068,41
+software,plan,s946ce8d7,scheduler,scheduler,,,,,,1,tool_call,0,False,4412,0
+software,plan,s434f8644,scheduler,scheduler,,,,,,1,final,0,False,4576,26
+software,plan,sb55e4009,quality,quality_a,,,,,,1,tool_call,0,False,3087,0
+software,plan,se996b0dd,quality,quality_a,,,,,,1,final,0,False,3754,25
+software,plan,sda419217,explainer,explainer,,,,,,1,final,0,False,9773,23
+software,reach gate,s74d18d53,planner,planner,,,,,,1,final,0,False,5452,46
+software,reach gate,sa9a40577,modeler,modeler,,,,,,1,tool_call,0,False,2109,0
+software,reach gate,s815edb7c,modeler,modeler,,,,,,1,final,0,False,2305,27
+software,reach gate,sdd811213,scheduler,scheduler,,,,,,1,tool_call,0,False,4494,0
+software,reach gate,sebfd8e6f,scheduler,scheduler,,,,,,1,final,0,False,4658,37
+software,reach gate,s8fc59a12,quality,quality_a,,,,,,1,tool_call,0,False,3128,0
+software,reach gate,s5e2d48b6,quality,quality_a,,,,,,1,final,0,False,3795,27
+software,reach gate,sca795f5f,sprint_coach,sprint_coach,,,,,,1,tool_call,0,False,3096,0
+software,reach gate,s31feedaf,sprint_coach,sprint_coach,,,,,,1,final,0,False,36140,38
+software,apply,sc92ed75f,quality,quality_a,,,,,,1,tool_call,0,False,3128,0
+software,apply,saef8d08a,quality,quality_a,,,,,,1,final,0,False,3819,45
+software,apply,sc2453abf,explainer,explainer,,,,,,1,final,0,False,11051,59

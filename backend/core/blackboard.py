@@ -61,6 +61,16 @@ class TokenUsage(BaseModel):
     #: followed by one final.
     round_kind: str = "final"
     duration_ms: int = 0
+
+    #: Characters actually sent and received. These are EXACT measurements of
+    #: what crossed the wire, and they are NOT tokens and must never be
+    #: converted into tokens — the ratio varies by language, by whitespace and
+    #: by tokenizer version. They are here because they are the only size signal
+    #: obtainable offline, which is what makes it possible to compare the
+    #: *shape* of agents' calls (who ships a large state snapshot) without an
+    #: API key. Cost must still come from `input_tokens` / `output_tokens`.
+    prompt_chars: Optional[int] = None
+    completion_chars: Optional[int] = None
     #: Provider round-trips folded into this record (>1 only after a retry).
     attempts: int = 1
     #: False when the provider returned no usage metadata at all.

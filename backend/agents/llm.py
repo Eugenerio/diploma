@@ -397,10 +397,24 @@ def extract_model_id(message: Any) -> Optional[str]:
     return str(name) if name else None
 
 
+def _content_length(value: Any) -> int:
+    """Characters in a message's content, list-of-parts form included."""
+    if value is None:
+        return 0
+    if isinstance(value, str):
+        return len(value)
+    if isinstance(value, list):
+        return sum(_content_length(part) for part in value)
+    if isinstance(value, dict):
+        return sum(len(str(v)) for k, v in value.items() if k in ("text", "content"))
+    return len(str(value))
+
+
 def _build_usage(
     *,
     agent: str,
     message: Any,
+    conversation: List[BaseMessage],
     attempt_usages: List[dict[str, Any]],
     attempts: int,
     round_kind: str,
@@ -416,6 +430,10 @@ def _build_usage(
         duration_ms=duration_ms,
         attempts=attempts,
         reported=reported,
+        # Exact character counts of what was sent and received. Not tokens.
+        prompt_chars=sum(_content_length(getattr(m, "content", None))
+                         for m in conversation),
+        completion_chars=_content_length(getattr(message, "content", None)),
         **totals,
     )
 
@@ -658,6 +676,7 @@ def call_agent(
         usage_record = _build_usage(
             agent=agent,
             message=ai,
+            conversation=conversation,
             attempt_usages=attempt_usages,
             attempts=attempt_counts[-1] if attempt_counts else 1,
             round_kind="tool_call" if tool_calls else "final",

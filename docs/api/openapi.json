@@ -1650,6 +1650,17 @@
             ],
             "title": "Cached Input Tokens"
           },
+          "completion_chars": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completion Chars"
+          },
           "duration_ms": {
             "default": 0,
             "title": "Duration Ms",
@@ -1698,6 +1709,17 @@
               }
             ],
             "title": "Output Tokens"
+          },
+          "prompt_chars": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Chars"
           },
           "reasoning_tokens": {
             "anyOf": [

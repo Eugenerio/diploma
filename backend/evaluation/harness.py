@@ -18,16 +18,26 @@ def load_fixture(path: Path) -> dict:
         return json.load(f)
 
 
-def run_eval(fixture: dict) -> dict:
-    """Run the graph on one fixture; return a metrics dict."""
+def run_plain_turn(fixture: dict, *, llm_factory=None) -> tuple[dict, float]:
+    """Run the fixture's own single turn and return (final_state, elapsed_s).
+
+    The turn the fixture describes: no optimisation intent, so it runs straight
+    through to the Explainer without reaching the approval gate. Split out of
+    `run_eval` so the cost report can read the resulting artefacts — including
+    their token usage — instead of only the aggregate metrics.
+
+    `llm_factory` defaults to the scripted substitute, which is what keeps this
+    offline; the cost report passes a live factory when asked to.
+    """
     tasks = [Task(**t) for t in fixture["tasks"]]
     script = [ToolCall(**c) for c in fixture["script"]]
 
     # A single FakeLLM instance is shared across all node invocations so the
     # script entries are consumed sequentially (one per agent turn), matching
     # how test_integration_demo.py and test_graph_wiring.py drive the graph.
-    shared_llm = FakeLLM(script=list(script))
-    llm_factory = lambda: shared_llm
+    if llm_factory is None:
+        shared_llm = FakeLLM(script=list(script))
+        llm_factory = lambda: shared_llm
     g = build_graph(llm_factory=llm_factory)
 
     state = new_initial_state(
@@ -39,7 +49,13 @@ def run_eval(fixture: dict) -> dict:
 
     t0 = time.perf_counter()
     result = g.invoke(state)
-    elapsed_s = time.perf_counter() - t0
+    return result, time.perf_counter() - t0
+
+
+def run_eval(fixture: dict) -> dict:
+    """Run the graph on one fixture; return a metrics dict."""
+    tasks = [Task(**t) for t in fixture["tasks"]]
+    result, elapsed_s = run_plain_turn(fixture)
 
     bb = Blackboard(existing=result.get("blackboard") or [])
     metrics = bb.metrics()

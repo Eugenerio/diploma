@@ -1,0 +1,334 @@
+{
+  "calls_missing_usage_total": 57,
+  "costs_available": false,
+  "currency": null,
+  "fixtures": {
+    "construction": {
+      "by_agent": {
+        "explainer": {
+          "calls": 2,
+          "calls_missing_usage": 2,
+          "completion_chars": 86,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 23610,
+          "reasoning_tokens": null
+        },
+        "modeler": {
+          "calls": 3,
+          "calls_missing_usage": 3,
+          "completion_chars": 68,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 8246,
+          "reasoning_tokens": null
+        },
+        "planner": {
+          "calls": 2,
+          "calls_missing_usage": 2,
+          "completion_chars": 70,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 12455,
+          "reasoning_tokens": null
+        },
+        "quality": {
+          "calls": 6,
+          "calls_missing_usage": 6,
+          "completion_chars": 97,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 20840,
+          "reasoning_tokens": null
+        },
+        "scheduler": {
+          "calls": 4,
+          "calls_missing_usage": 4,
+          "completion_chars": 63,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 21522,
+          "reasoning_tokens": null
+        },
+        "sprint_coach": {
+          "calls": 2,
+          "calls_missing_usage": 2,
+          "completion_chars": 38,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 58133,
+          "reasoning_tokens": null
+        }
+      },
+      "by_segment": {
+        "apply": {
+          "calls": 3,
+          "calls_missing_usage": 3,
+          "completion_chars": 104,
+          "cost": null,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 19776,
+          "reasoning_tokens": null
+        },
+        "plan": {
+          "calls": 7,
+          "calls_missing_usage": 7,
+          "completion_chars": 143,
+          "cost": null,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 37242,
+          "reasoning_tokens": null
+        },
+        "reach gate": {
+          "calls": 9,
+          "calls_missing_usage": 9,
+          "completion_chars": 175,
+          "cost": null,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 87788,
+          "reasoning_tokens": null
+        }
+      },
+      "calls": 19,
+      "calls_missing_usage": 19,
+      "completion_chars": 422,
+      "cost": null,
+      "duration_ms": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_chars": 144806,
+      "reasoning_tokens": null
+    },
+    "event_planning": {
+      "by_agent": {
+        "explainer": {
+          "calls": 2,
+          "calls_missing_usage": 2,
+          "completion_chars": 80,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 19522,
+          "reasoning_tokens": null
+        },
+        "modeler": {
+          "calls": 3,
+          "calls_missing_usage": 3,
+          "completion_chars": 48,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 6431,
+          "reasoning_tokens": null
+        },
+        "planner": {
+          "calls": 2,
+          "calls_missing_usage": 2,
+          "completion_chars": 70,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 10573,
+          "reasoning_tokens": null
+        },
+        "quality": {
+          "calls": 6,
+          "calls_missing_usage": 6,
+          "completion_chars": 97,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 20627,
+          "reasoning_tokens": null
+        },
+        "scheduler": {
+          "calls": 4,
+          "calls_missing_usage": 4,
+          "completion_chars": 63,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 17460,
+          "reasoning_tokens": null
+        },
+        "sprint_coach": {
+          "calls": 2,
+          "calls_missing_usage": 2,
+          "completion_chars": 38,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 31379,
+          "reasoning_tokens": null
+        }
+      },
+      "by_segment": {
+        "apply": {
+          "calls": 3,
+          "calls_missing_usage": 3,
+          "completion_chars": 104,
+          "cost": null,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 17312,
+          "reasoning_tokens": null
+        },
+        "plan": {
+          "calls": 7,
+          "calls_missing_usage": 7,
+          "completion_chars": 117,
+          "cost": null,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 31903,
+          "reasoning_tokens": null
+        },
+        "reach gate": {
+          "calls": 9,
+          "calls_missing_usage": 9,
+          "completion_chars": 175,
+          "cost": null,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 56777,
+          "reasoning_tokens": null
+        }
+      },
+      "calls": 19,
+      "calls_missing_usage": 19,
+      "completion_chars": 396,
+      "cost": null,
+      "duration_ms": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_chars": 105992,
+      "reasoning_tokens": null
+    },
+    "software": {
+      "by_agent": {
+        "explainer": {
+          "calls": 2,
+          "calls_missing_usage": 2,
+          "completion_chars": 82,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 20824,
+          "reasoning_tokens": null
+        },
+        "modeler": {
+          "calls": 3,
+          "calls_missing_usage": 3,
+          "completion_chars": 68,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 6482,
+          "reasoning_tokens": null
+        },
+        "planner": {
+          "calls": 2,
+          "calls_missing_usage": 2,
+          "completion_chars": 70,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 10863,
+          "reasoning_tokens": null
+        },
+        "quality": {
+          "calls": 6,
+          "calls_missing_usage": 6,
+          "completion_chars": 97,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 20711,
+          "reasoning_tokens": null
+        },
+        "scheduler": {
+          "calls": 4,
+          "calls_missing_usage": 4,
+          "completion_chars": 63,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 18140,
+          "reasoning_tokens": null
+        },
+        "sprint_coach": {
+          "calls": 2,
+          "calls_missing_usage": 2,
+          "completion_chars": 38,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 39236,
+          "reasoning_tokens": null
+        }
+      },
+      "by_segment": {
+        "apply": {
+          "calls": 3,
+          "calls_missing_usage": 3,
+          "completion_chars": 104,
+          "cost": null,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 17998,
+          "reasoning_tokens": null
+        },
+        "plan": {
+          "calls": 7,
+          "calls_missing_usage": 7,
+          "completion_chars": 139,
+          "cost": null,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 33081,
+          "reasoning_tokens": null
+        },
+        "reach gate": {
+          "calls": 9,
+          "calls_missing_usage": 9,
+          "completion_chars": 175,
+          "cost": null,
+          "duration_ms": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_chars": 65177,
+          "reasoning_tokens": null
+        }
+      },
+      "calls": 19,
+      "calls_missing_usage": 19,
+      "completion_chars": 418,
+      "cost": null,
+      "duration_ms": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_chars": 116256,
+      "reasoning_tokens": null
+    }
+  },
+  "models_seen": [],
+  "models_without_a_price": [],
+  "total_calls": 57
+}

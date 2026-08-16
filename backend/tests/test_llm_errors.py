@@ -6,6 +6,7 @@ sleep indirection.
 """
 
 import json
+import re
 from contextlib import contextmanager
 
 import pytest
@@ -235,14 +236,23 @@ def test_a_transient_failure_that_clears_is_not_reported():
 _FORBIDDEN_IN_UI = (
     "Traceback", "SimulatedProviderError", "RuntimeError", "ValueError",
     "LLMRateLimitError", "LLMAuthError", "LLMUnavailableError", "Exception",
-    "quota_metric", "quota_id", "retry_delay", "429", "google_api_key",
+    "quota_metric", "quota_id", "retry_delay", "google_api_key",
     "GOOGLE_API_KEY", "generativelanguage.googleapis.com", "  File \"",
 )
+
+# The status code is matched on a word boundary rather than as a substring.
+# Artefacts carry a float `ts` and integer token counts, and roughly one run in
+# thirty produced a timestamp like 1786…4293 — a false positive that made this
+# sweep flaky long before it was noticed.
+_FORBIDDEN_STATUS_RE = re.compile(r"(?<![\d.])429(?![\d.])")
 
 
 def _assert_ui_safe(text: str):
     for banned in _FORBIDDEN_IN_UI:
         assert banned not in text, f"{banned!r} must never reach the UI: {text!r}"
+    assert not _FORBIDDEN_STATUS_RE.search(text), (
+        f"a bare 429 status must never reach the UI: {text!r}"
+    )
 
 
 def test_per_minute_message_is_plain_english_and_names_the_quota():
