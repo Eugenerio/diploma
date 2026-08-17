@@ -1,7 +1,7 @@
 {
   "calls_missing_usage_total": 57,
   "costs_available": false,
-  "currency": null,
+  "currency": "USD",
   "fixtures": {
     "construction": {
       "by_agent": {
@@ -330,5 +330,6 @@
   },
   "models_seen": [],
   "models_without_a_price": [],
+  "prices_configured": true,
   "total_calls": 57
 }

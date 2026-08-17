@@ -15,6 +15,20 @@ function n(value: number): string {
   return value.toLocaleString("en-US");
 }
 
+/**
+ * Money, at four decimals because a single call costs a fraction of a cent and
+ * rounding to two would show most of them as $0.00 — the very reading this code
+ * is careful to avoid.
+ */
+export function formatMoney(
+  cost: number | null | undefined,
+  currency: string | null | undefined,
+): string | null {
+  if (cost == null) return null;
+  const amount = cost.toFixed(4);
+  return currency === "USD" || !currency ? `$${amount}` : `${amount} ${currency}`;
+}
+
 /** `1,240 in · 180 out` for one call, or the not-reported note. */
 export function formatCallUsage(usage: TokenUsage): string {
   if (!usage.reported) return NOT_REPORTED;
@@ -33,6 +47,8 @@ export function formatCallUsage(usage: TokenUsage): string {
   if (usage.attempts > 1) {
     text += ` · ${usage.attempts} attempts`;
   }
+  const money = formatMoney(usage.cost, usage.currency);
+  if (money) text += ` · ${money}`;
   return text;
 }
 
@@ -66,6 +82,12 @@ export function describeCallUsage(usage: TokenUsage): string {
         `${usage.attempts} attempts were made after a rate limit; this is their total`,
       );
     }
+    const money = formatMoney(usage.cost, usage.currency);
+    lines.push(
+      money
+        ? `cost ${money} at the configured rate`
+        : "cost unknown: this model has no configured price",
+    );
   }
   return lines.join("\n");
 }
@@ -78,6 +100,8 @@ export function formatTurnUsage(turn: TurnUsage): string {
 
   let text = `${calls} · ${n(turn.input_tokens)} in · ${n(turn.output_tokens)} out`;
   if (turn.reasoning_tokens) text += ` (${n(turn.reasoning_tokens)} thinking)`;
+  const money = formatMoney(turn.cost, turn.currency);
+  if (money) text += ` · ${money}`;
   // Say so when the total rests on only some of the calls: it is a lower bound.
   if (turn.calls_missing_usage > 0) {
     text += ` · ${n(turn.calls_missing_usage)} of ${n(turn.calls)} unmeasured`;
@@ -105,11 +129,19 @@ export function describeTurnUsage(turn: TurnUsage): string {
   for (const agent of [...turn.by_agent].sort((a, b) => b.input_tokens - a.input_tokens)) {
     const measured = agent.calls - agent.calls_missing_usage;
     // "0 · 0" would read as "this agent was free". Say what is true instead.
+    const money = formatMoney(agent.cost, turn.currency);
     const figures = measured > 0
-      ? `${n(agent.input_tokens)} · ${n(agent.output_tokens)}`
+      ? `${n(agent.input_tokens)} · ${n(agent.output_tokens)}` + (money ? `, ${money}` : "")
       : "not reported";
     lines.push(
       `  ${agent.agent}: ${agent.calls} call${agent.calls === 1 ? "" : "s"}, ${figures}`,
+    );
+  }
+  if (turn.unpriced_models?.length) {
+    lines.push(
+      "",
+      `No configured price for: ${turn.unpriced_models.join(", ")} — the money`,
+      "figures leave those calls out.",
     );
   }
   lines.push("", "Output includes thinking tokens, as the provider bills them.");

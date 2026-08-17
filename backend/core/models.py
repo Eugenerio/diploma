@@ -274,6 +274,8 @@ class AgentUsage(BaseModel):
     input_tokens: int = 0
     output_tokens: int = 0
     reasoning_tokens: int = 0
+    #: None when no call of this agent could be costed.
+    cost: Optional[float] = None
 
 
 class TurnUsage(BaseModel):
@@ -294,6 +296,13 @@ class TurnUsage(BaseModel):
     output_tokens: int = 0
     reasoning_tokens: int = 0
     calls_missing_usage: int = 0
+    #: Money for the turn, or None when nothing could be costed. Never 0.0 as a
+    #: stand-in for "unknown".
+    cost: Optional[float] = None
+    currency: Optional[str] = None
+    #: Models seen in this turn that have no configured price, so a reader can
+    #: tell a partial total from a complete one.
+    unpriced_models: List[str] = []
     by_agent: List[AgentUsage] = []
 
 
@@ -307,12 +316,15 @@ def summarize_usage_records(records: List[Dict[str, Any]]) -> "TurnUsage":
     per_agent: Dict[str, AgentUsage] = {}
     total = TurnUsage()
 
+    seen_models: set = set()
     for record in records:
         agent = str(record.get("agent") or "unknown")
         bucket = per_agent.setdefault(agent, AgentUsage(agent=agent))
 
         total.calls += 1
         bucket.calls += 1
+        if record.get("model"):
+            seen_models.add(record["model"])
         if not record.get("reported", True):
             total.calls_missing_usage += 1
             bucket.calls_missing_usage += 1
@@ -325,6 +337,20 @@ def summarize_usage_records(records: List[Dict[str, Any]]) -> "TurnUsage":
             setattr(total, field, getattr(total, field) + int(value))
             setattr(bucket, field, getattr(bucket, field) + int(value))
 
+        cost = record.get("cost")
+        if cost is not None:
+            total.cost = (total.cost or 0.0) + float(cost)
+            bucket.cost = (bucket.cost or 0.0) + float(cost)
+            total.currency = total.currency or record.get("currency")
+
+    if total.cost is not None:
+        total.cost = round(total.cost, 6)
+    for bucket in per_agent.values():
+        if bucket.cost is not None:
+            bucket.cost = round(bucket.cost, 6)
+
+    from core.pricing import unpriced_models
+    total.unpriced_models = unpriced_models(seen_models)
     total.by_agent = [per_agent[name] for name in sorted(per_agent)]
     return total
 

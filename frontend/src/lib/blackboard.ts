@@ -34,6 +34,13 @@ export interface TokenUsage {
   duration_ms: number;
   attempts: number;
   reported: boolean;
+  /**
+   * Money for this call, from backend/pricing.json. `null` — never 0 — when the
+   * model has no configured price or the provider reported no tokens: "unknown"
+   * and "free" are different claims.
+   */
+  cost?: number | null;
+  currency?: string | null;
 }
 
 export interface Artifact<P = Record<string, unknown>> {

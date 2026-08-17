@@ -18,6 +18,17 @@
             "title": "Calls Missing Usage",
             "type": "integer"
           },
+          "cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost"
+          },
           "input_tokens": {
             "default": 0,
             "title": "Input Tokens",
@@ -1703,6 +1714,28 @@
             ],
             "title": "Completion Chars"
           },
+          "cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
           "duration_ms": {
             "default": 0,
             "title": "Duration Ms",
@@ -1823,6 +1856,28 @@
             "title": "Calls Missing Usage",
             "type": "integer"
           },
+          "cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
           "input_tokens": {
             "default": 0,
             "title": "Input Tokens",
@@ -1837,6 +1892,14 @@
             "default": 0,
             "title": "Reasoning Tokens",
             "type": "integer"
+          },
+          "unpriced_models": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Unpriced Models",
+            "type": "array"
           }
         },
         "title": "TurnUsage",

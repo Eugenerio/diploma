@@ -3,7 +3,10 @@
 Deliverable of tasks T1 and T2. Nothing here is written into the thesis; this file
 and `docs/cost/cost-summary.tex` are what the text side should draw on.
 
-**Read this first: there are no token numbers yet, and none have been invented.**
+**Prices are now configured (§1a); token counts are still not.** Costs therefore remain
+unavailable, and the tooling refuses to print $0.00 in their place — see §5.
+
+**Read this next: there are no token numbers yet, and none have been invented.**
 The offline harness answers every model call with a scripted substitute, which has no
 usage metadata to report. Token counts can only come from a live run against the
 provider — see §5. What *is* measured offline is the call structure and the exact size
@@ -16,6 +19,41 @@ cd backend && python -m evaluation.cost_report --out ../docs/cost/
 ```
 
 ---
+
+## 1a. The configured prices
+
+Read from the provider's own page on **2026-08-17**; the page's own last-updated line said
+`Last updated 2026-08-13 UTC`.
+
+| | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) |
+|---|---|
+| Input, per 1M tokens | **$0.30** (text / image / video / audio) |
+| Output, per 1M tokens | **$2.50** |
+| Cached input read, per 1M | $0.03 |
+| Tier | paid, standard |
+| Free tier | **$0.00** for input and output |
+| Source | <https://ai.google.dev/gemini-api/docs/pricing> |
+
+Stored in `backend/pricing.json` with its `source`, `retrieved_on` and `tier`. **Verify
+before quoting** — these were correct on that date, not necessarily on the day you submit.
+
+Three things about them that matter for the text:
+
+1. **The figures model a paid key, not necessarily your bill.** The free tier is $0.00, so
+   costing a free-tier key would report nothing and say nothing about the system's
+   economics. Read the numbers as "what these turns would cost if billed".
+2. **The provider's own output row is labelled "Output price (including thinking tokens)"** —
+   independent confirmation of §1's point that reasoning tokens sit inside `output_tokens`
+   and are billed at the output rate. They are priced once. A test enforces it.
+3. **Output costs 8.3× input** at these rates ($2.50 vs $0.30). That inverts the picture in
+   §3: this system's *token* profile is heavily input-weighted, but its *cost* profile need
+   not be, and which dominates cannot be settled without measured output tokens. At these
+   rates, 1M input + 1M output would be $2.80 — arithmetic on the published rate, not a
+   prediction about this system.
+
+Batch pricing on the same page was half the standard rate ($0.15 / $1.25) and is not used:
+the system makes interactive calls. The context-cache *storage* charge ($1.00 per 1M tokens
+per hour) is not modelled either, because the system uses no explicit caching.
 
 ## 1. What the tooling now records
 
@@ -32,6 +70,7 @@ the trace):
 | `model` | Gemini `model_version` — what actually answered, not what was asked for |
 | `agent`, `node`, `round_kind`, `duration_ms`, `attempts`, `reported` | recorded by the wrapper |
 | `prompt_chars`, `completion_chars` | exact characters sent/received — **not tokens** |
+| `cost`, `currency` | money at the configured rate, or `null` when it cannot be known |
 
 Field names were read off the installed SDK (langchain-core 1.2, langchain-google-genai
 4.2), not assumed.
@@ -142,11 +181,17 @@ cost proxy, and the two should be distinguished wherever the thesis uses it.
 - **Any token count.** The scripted substitute reports no usage metadata, so all 57
   calls across the three fixtures are recorded with `reported: false` and null counts.
   `calls.csv` has empty token columns and the report says so in as many words.
-- **Any cost.** `backend/evaluation/pricing.json` ships with null prices deliberately.
-  Until it is filled in from the provider's pricing page — with `source` and
-  `retrieved_on` — the report prints tokens only. It never guesses a rate, and if any
-  model in the data lacks a price the whole total is withheld rather than silently
-  computed over a subset.
+- **Any cost — despite prices now being configured.** With no measured tokens there is
+  nothing to apply the rates to. This was a live trap: prices present plus zero measured
+  tokens summed to `0.0`, which would have printed **$0.0000 per turn** and read as "this
+  system is free". The report now withholds the figure and says so:
+
+  > COSTS UNAVAILABLE: prices are configured, but no call reported any tokens, so there is
+  > nothing to apply them to. Costing zero tokens would read as 'free' — it is not
+  > measured. Use --live.
+
+  A cost is also withheld, in whole rather than in part, if any model in the data has no
+  configured price — a total that silently skips rows looks complete and is not.
 - **The real input/output ratio**, for the reason in §3.
 - **Cache behaviour.** `cached_input_tokens` is recorded but is always null offline.
   Since consecutive calls in a tool loop resend a growing prefix, cache reads could
@@ -169,7 +214,15 @@ this file **the model id from the `model` column and the date of the run** — a
 count from one model version is not valid for another, and Gemini aliases resolve to
 dated builds that change underneath the alias.
 
-Then fill in `pricing.json` and re-run to get costs.
+Prices are already in place, so that one run is all that stands between this file and real
+cost figures — per call, per agent, per segment, and on screen in the UI.
+
+## 5a. Where a user sees this
+
+Costs are not report-only. The UI shows, per model call, `1,240 in · 180 out · $0.0008` on
+the trace rows and in the chat's step list; a per-agent subtotal on each agent card; and a
+per-turn line under the answer. The same never-zero rule holds on screen: an unmeasured call
+reads "tokens not reported" and an uncostable one shows no money at all, rather than $0.00.
 
 ## 6. Files
 
@@ -178,5 +231,5 @@ Then fill in `pricing.json` and re-run to get costs.
 | `docs/cost/calls.csv` | one row per model call, all three fixtures |
 | `docs/cost/summary.json` | totals, per agent, per segment, per fixture |
 | `docs/cost/cost-summary.tex` | `booktabs` table for the thesis; omits the cost column and says why while prices are absent |
-| `backend/evaluation/pricing.json` | prices, to be filled in by the repository owner |
+| `backend/pricing.json` | prices, with source and date; verify before quoting |
 | `backend/evaluation/cost_report.py` | the generator |

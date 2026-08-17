@@ -122,6 +122,8 @@ export interface AgentUsage {
   input_tokens: number;
   output_tokens: number;
   reasoning_tokens: number;
+  /** null when no call of this agent could be costed. */
+  cost?: number | null;
 }
 
 /**
@@ -136,6 +138,11 @@ export interface TurnUsage {
   output_tokens: number;
   reasoning_tokens: number;
   calls_missing_usage: number;
+  /** null when nothing could be costed. Never 0 standing in for "unknown". */
+  cost?: number | null;
+  currency?: string | null;
+  /** Models seen this turn with no configured price, so a partial total shows. */
+  unpriced_models?: string[];
   by_agent: AgentUsage[];
 }
 

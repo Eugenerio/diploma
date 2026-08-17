@@ -56,13 +56,20 @@ def _record(**kw) -> CallRecord:
 # The shipped pricing file
 # ---------------------------------------------------------------------------
 
-def test_the_shipped_pricing_file_has_no_prices_in_it():
-    """It must ship empty: a rate nobody verified is worse than no rate."""
+def test_every_configured_price_is_complete_or_absent():
+    """The file originally shipped empty, on the principle that an unverified
+    rate is worse than none. Prices have since been supplied from the provider's
+    page, so the invariant becomes: an entry either carries BOTH prices or is
+    treated as unpriced. A half-filled entry would silently cost one side at
+    nothing."""
     pricing = load_pricing()
-    assert priced_models(pricing) == {}
-    for entry in pricing["models"].values():
-        assert entry["input_per_1m"] is None
-        assert entry["output_per_1m"] is None
+    for model, entry in (pricing.get("models") or {}).items():
+        has_input = entry.get("input_per_1m") is not None
+        has_output = entry.get("output_per_1m") is not None
+        assert has_input == has_output, f"{model}: only one side is priced"
+        if has_input:
+            assert float(entry["input_per_1m"]) >= 0
+            assert float(entry["output_per_1m"]) >= 0
 
 
 def test_the_pricing_file_asks_for_a_source_and_a_date():
@@ -251,3 +258,47 @@ def test_collect_calls_labels_every_segment(tmp_path):
     assert {r.segment for r in records} == {"plan", "reach gate", "apply"}
     assert all(r.step_id for r in records)
     assert all(r.attempts >= 1 for r in records)
+
+
+# ---------------------------------------------------------------------------
+# The configured prices (T2 follow-up: they are now filled in)
+# ---------------------------------------------------------------------------
+
+def test_the_configured_price_carries_its_source_and_date():
+    """A number in a thesis needs provenance. Whatever the rate is, it must say
+    where it came from and when it was read."""
+    pricing = load_pricing()
+    priced = priced_models(pricing)
+    assert priced, "prices are expected to be configured now"
+    assert pricing["currency"], "the currency must be stated, not assumed"
+    for model, entry in priced.items():
+        assert entry.get("source", "").startswith("http"), model
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry.get("retrieved_on") or ""), model
+        assert entry.get("tier"), f"{model}: which pricing column this came from"
+
+
+def test_prices_alone_do_not_produce_a_cost_without_measured_tokens():
+    """The trap this closes: prices configured, scripted substitute answering, so
+    summing yields 0.0 and reads as "these turns are free"."""
+    pricing = load_pricing()
+    priced_model = next(iter(priced_models(pricing)))
+    unmeasured = [_record(model=priced_model, reported=False,
+                          input_tokens=None, output_tokens=None)]
+    assert cost_of(unmeasured, pricing) is None
+
+    summary = summarize(unmeasured, pricing)
+    assert summary["prices_configured"] is True
+    assert summary["costs_available"] is False
+    assert summary["fixtures"]["f"]["cost"] is None
+    assert "no call reported any tokens" in render_console(summary)
+
+
+def test_a_measured_call_is_costed_at_the_configured_rate():
+    pricing = load_pricing()
+    model = next(iter(priced_models(pricing)))
+    entry = priced_models(pricing)[model]
+    got = cost_of([_record(model=model, input_tokens=1_000_000,
+                           output_tokens=1_000_000, cached_input_tokens=None)], pricing)
+    assert got == pytest.approx(
+        float(entry["input_per_1m"]) + float(entry["output_per_1m"])
+    )

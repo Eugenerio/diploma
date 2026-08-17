@@ -71,6 +71,12 @@ class TokenUsage(BaseModel):
     #: API key. Cost must still come from `input_tokens` / `output_tokens`.
     prompt_chars: Optional[int] = None
     completion_chars: Optional[int] = None
+
+    #: Money for this call, from backend/pricing.json. None — never 0.0 — when
+    #: the model has no configured price or the provider reported no tokens:
+    #: "unknown" and "free" are different claims.
+    cost: Optional[float] = None
+    currency: Optional[str] = None
     #: Provider round-trips folded into this record (>1 only after a retry).
     attempts: int = 1
     #: False when the provider returned no usage metadata at all.

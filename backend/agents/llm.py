@@ -24,6 +24,7 @@ from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, System
 
 from config import GEMINI_MODEL
 from core.blackboard import Blackboard, TokenUsage
+from core.pricing import cost_of_call, currency as pricing_currency
 from core.models import LLMErrorEvent
 
 log = logging.getLogger(__name__)
@@ -422,10 +423,19 @@ def _build_usage(
 ) -> TokenUsage:
     """One `TokenUsage` for one logical model call, retries folded in."""
     totals, reported = _sum_usage(attempt_usages)
+    model = extract_model_id(message)
+    cost = cost_of_call(
+        model=model,
+        input_tokens=totals.get("input_tokens"),
+        output_tokens=totals.get("output_tokens"),
+        cached_input_tokens=totals.get("cached_input_tokens"),
+    )
     return TokenUsage(
         agent=agent,
         node=current_node.get(),
-        model=extract_model_id(message),
+        model=model,
+        cost=cost,
+        currency=pricing_currency() if cost is not None else None,
         round_kind=round_kind,
         duration_ms=duration_ms,
         attempts=attempts,

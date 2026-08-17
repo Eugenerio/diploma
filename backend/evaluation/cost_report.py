@@ -55,7 +55,12 @@ from evaluation.session import (                                  # noqa: E402
 )
 from evaluation.trace_export import latex_escape                  # noqa: E402
 
-PRICING_PATH = Path(__file__).resolve().parent / "pricing.json"
+from core.pricing import (                                     # noqa: E402
+    PRICING_PATH,
+    cost_of_call,
+    load_pricing as _load_pricing,
+    price_for,
+)
 DEFAULT_OUT = _BACKEND_DIR.parent / "docs" / "cost"
 
 SEGMENTS = ("plan", "reach gate", "apply")
@@ -185,10 +190,7 @@ def _live_factory():
 # ---------------------------------------------------------------------------
 
 def load_pricing(path: Path = PRICING_PATH) -> dict:
-    if not path.is_file():
-        return {"currency": None, "models": {}}
-    with path.open() as f:
-        return json.load(f)
+    return _load_pricing(path if path != PRICING_PATH else None)
 
 
 def priced_models(pricing: dict) -> dict[str, dict]:
@@ -201,31 +203,39 @@ def priced_models(pricing: dict) -> dict[str, dict]:
 
 
 def cost_of(records: Iterable[CallRecord], pricing: dict) -> Optional[float]:
-    """Money for these calls, or None if any needed price is missing.
+    """Money for these calls, or None if it cannot be known.
 
-    All-or-nothing on purpose: a total that silently skips the calls it has no
-    price for is worse than no total, because it looks complete.
+    None in three cases, all of which would otherwise produce a misleadingly
+    precise figure:
+      * no prices are configured at all;
+      * some call used a model with no configured price — a total that silently
+        skips those looks complete and is not;
+      * no call reported any tokens, so there is nothing to cost. This last one
+        matters: with prices configured but the scripted substitute answering,
+        summing would return 0.0 and read as "these turns are free".
     """
-    priced = priced_models(pricing)
-    if not priced:
+    if not priced_models(pricing):
         return None
     total = 0.0
+    costed = 0
     for record in records:
         if not record.reported:
             continue
-        entry = priced.get(record.model or "")
-        if entry is None:
+        if price_for(record.model, pricing) is None:
             return None
-        cached = record.cached_input_tokens or 0
-        plain_input = (record.input_tokens or 0) - cached
-        cached_rate = entry.get("cached_input_per_1m")
-        total += plain_input / 1_000_000 * float(entry["input_per_1m"])
-        total += cached / 1_000_000 * float(
-            cached_rate if cached_rate is not None else entry["input_per_1m"]
+        one = cost_of_call(
+            model=record.model,
+            input_tokens=record.input_tokens,
+            output_tokens=record.output_tokens,
+            cached_input_tokens=record.cached_input_tokens,
+            pricing=pricing,
         )
-        # output_tokens already includes reasoning tokens, and the provider
-        # bills them at the output rate — so they are priced once, here.
-        total += (record.output_tokens or 0) / 1_000_000 * float(entry["output_per_1m"])
+        if one is None:
+            continue
+        total += one
+        costed += 1
+    if costed == 0:
+        return None
     return round(total, 6)
 
 
@@ -271,13 +281,19 @@ def summarize(records: list[CallRecord], pricing: dict) -> dict[str, Any]:
         }
 
     models = sorted({r.model for r in records if r.model})
-    unpriced = [m for m in models if m not in priced_models(pricing)]
+    unpriced = [m for m in models if price_for(m, pricing) is None]
+    any_costed = any(
+        f["cost"] is not None for f in fixtures.values()
+    )
     return {
         "fixtures": fixtures,
         "models_seen": models,
         "models_without_a_price": unpriced,
         "currency": pricing.get("currency"),
-        "costs_available": bool(priced_models(pricing)) and not unpriced,
+        # Prices alone are not enough: without measured tokens there is nothing
+        # to apply them to.
+        "costs_available": bool(priced_models(pricing)) and not unpriced and any_costed,
+        "prices_configured": bool(priced_models(pricing)),
         "calls_missing_usage_total": sum(1 for r in records if not r.reported),
         "total_calls": len(records),
     }
@@ -402,14 +418,24 @@ def render_console(summary: dict[str, Any]) -> str:
             "lower bound."
         )
     if not summary["costs_available"]:
-        out.append(
-            "COSTS UNAVAILABLE: no prices supplied in evaluation/pricing.json. "
-            "Fill in the input and output price per million tokens (with source "
-            "and retrieved_on) and re-run. No rate has been guessed."
-        )
-        if summary["models_without_a_price"]:
-            out.append("  models needing a price: "
+        if not summary.get("prices_configured"):
+            out.append(
+                "COSTS UNAVAILABLE: no prices configured in backend/pricing.json. "
+                "Fill in the input and output price per million tokens (with "
+                "source and retrieved_on) and re-run. No rate has been guessed."
+            )
+        elif summary["models_without_a_price"]:
+            out.append("COSTS UNAVAILABLE: these models have no configured price: "
                        + ", ".join(summary["models_without_a_price"]))
+        else:
+            out.append(
+                "COSTS UNAVAILABLE: prices are configured, but no call reported "
+                "any tokens, so there is nothing to apply them to. Costing zero "
+                "tokens would read as 'free' — it is not measured. Use --live."
+            )
+    else:
+        currency = summary.get("currency") or ""
+        out.append(f"Costs are priced in {currency} from backend/pricing.json.")
     return "\n".join(out)
 
 

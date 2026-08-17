@@ -5,6 +5,7 @@ import {
   describeCallUsage,
   describeTurnUsage,
   formatCallUsage,
+  formatMoney,
   formatTurnUsage,
   sumArtifactUsage,
 } from "./usage";
@@ -179,5 +180,49 @@ describe("the never-zero rule, per agent", () => {
                    input_tokens: 0, output_tokens: 0, reasoning_tokens: 0 }],
     }));
     expect(text).toContain("modeler: 1 call, 0 · 0");
+  });
+});
+
+describe("money", () => {
+  it("shows a per-call cost at four decimals, since a call costs a fraction of a cent", () => {
+    expect(formatCallUsage(call({ cost: 0.000822, currency: "USD" })))
+      .toBe("1,240 in · 180 out · $0.0008");
+  });
+
+  it("shows a turn cost", () => {
+    expect(formatTurnUsage(turn({ cost: 0.013412, currency: "USD" })))
+      .toContain("$0.0134");
+  });
+
+  it("omits money entirely when the call could not be costed", () => {
+    const text = formatCallUsage(call({ cost: null, currency: null }));
+    expect(text).toBe("1,240 in · 180 out");
+    expect(text).not.toContain("$");
+  });
+
+  it("never renders $0.00 as a stand-in for an unknown cost", () => {
+    const text = formatTurnUsage(turn({
+      calls: 9, calls_missing_usage: 9, input_tokens: 0, output_tokens: 0,
+      cost: null,
+    }));
+    expect(text).toBe("9 calls · tokens not reported");
+    expect(text).not.toContain("$");
+  });
+
+  it("names a non-USD currency instead of assuming a dollar sign", () => {
+    expect(formatMoney(1.5, "EUR")).toBe("1.5000 EUR");
+    expect(formatMoney(1.5, "USD")).toBe("$1.5000");
+    expect(formatMoney(null, "USD")).toBeNull();
+  });
+
+  it("says so in the tooltip when a model has no configured price", () => {
+    expect(describeCallUsage(call({ cost: null })))
+      .toContain("no configured price");
+  });
+
+  it("warns in the tooltip when some models were left out of the money total", () => {
+    expect(describeTurnUsage(turn({ cost: 0.01, currency: "USD",
+                                    unpriced_models: ["mystery-model"] })))
+      .toContain("No configured price for: mystery-model");
   });
 });
