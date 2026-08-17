@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Artifact } from "@/lib/types";
 import { payloadAs, type ToolCallPayload, type ToolResultPayload } from "@/lib/blackboard";
+import { UsageBadge } from "./UsageBadge";
 
 export function ToolCallRow({ step }: { step: Artifact }) {
   const [expanded, setExpanded] = useState(false);
@@ -43,7 +44,10 @@ export function ToolCallRow({ step }: { step: Artifact }) {
           {summary && <span className="text-ink-3"> · {summary}</span>}
           {error && <span className="text-danger-soft"> · error: {formatVal(error)}</span>}
         </span>
-        <span className="text-ink-3">{step.elapsed_ms}ms</span>
+        <span className="flex items-baseline gap-2 shrink-0">
+          {step.usage && <UsageBadge usage={step.usage} />}
+          <span className="text-ink-3">{step.elapsed_ms}ms</span>
+        </span>
       </div>
       {expanded && (result || args || error) && (
         <pre className="mt-1 p-2 bg-surface-0 text-ink-2 text-[10px] overflow-x-auto">

@@ -12,7 +12,9 @@ import {
   type RebuttalPayload,
 } from "@/lib/blackboard";
 import { ToolCallRow } from "./ToolCallRow";
+import { UsageBadge } from "./UsageBadge";
 import { agentInfo } from "@/lib/agents";
+import { sumArtifactUsage } from "@/lib/usage";
 
 /** Extract the prose text from an artifact that carries a text/message field. */
 function proseText(s: Artifact): string | undefined {
@@ -65,6 +67,13 @@ export function AgentStepCard({ agent, steps }: { agent: string; steps: Artifact
     [steps],
   );
 
+  // What this agent's model calls cost, so the expensive agent is visible
+  // without expanding every row.
+  const tokens = useMemo(
+    () => sumArtifactUsage(steps.map(s => s.usage)),
+    [steps],
+  );
+
   const info = agentInfo(agent);
 
   return (
@@ -75,7 +84,27 @@ export function AgentStepCard({ agent, steps }: { agent: string; steps: Artifact
         onClick={() => setOpen(!open)}
       >
         <span>{info.label}</span>
-        <span className="text-ink-3">{totalMs}ms</span>
+        <span className="flex items-baseline gap-2">
+          {tokens.total > 0 && (
+            <span
+              className={tokens.measured > 0 ? "text-ink-3" : "text-ink-4 italic"}
+              title={
+                tokens.measured > 0
+                  ? `${tokens.total} model call(s) by this agent: `
+                    + `${tokens.input.toLocaleString("en-US")} input, `
+                    + `${tokens.output.toLocaleString("en-US")} output tokens`
+                  : `${tokens.total} model call(s) by this agent; the provider `
+                    + "reported no token counts for them"
+              }
+            >
+              {tokens.measured > 0
+                ? `${tokens.input.toLocaleString("en-US")} in · `
+                  + `${tokens.output.toLocaleString("en-US")} out`
+                : "tokens n/r"}
+            </span>
+          )}
+          <span className="text-ink-3">{totalMs}ms</span>
+        </span>
       </button>
       {open && (
         <div className="mt-2 space-y-1">
@@ -101,11 +130,17 @@ export function AgentStepCard({ agent, steps }: { agent: string; steps: Artifact
                 const text = proseText(s);
                 if (text && text !== lastProseText) {
                   out.push(
-                    <div
-                      key={s.step_id}
-                      className={`text-[12px] mt-2 ${s.kind === "Error" ? "text-danger-soft" : s.kind === "Warning" ? "text-warn-soft" : "text-ink-2"}`}
-                    >
-                      {text}
+                    <div key={s.step_id} className="mt-2">
+                      <div
+                        className={`text-[12px] ${s.kind === "Error" ? "text-danger-soft" : s.kind === "Warning" ? "text-warn-soft" : "text-ink-2"}`}
+                      >
+                        {text}
+                      </div>
+                      {s.usage && (
+                        <div className="mt-0.5">
+                          <UsageBadge usage={s.usage} />
+                        </div>
+                      )}
                     </div>,
                   );
                   lastProseText = text;

@@ -18,6 +18,8 @@ import { ProvenanceChain } from "./ProvenanceChain";
 import { LLMErrorCard } from "@/components/shared/LLMErrorCard";
 import { WhatIfResult } from "@/components/artifacts/WhatIfResult";
 import { agentInfo } from "@/lib/agents";
+import { TurnUsageLine } from "@/components/timeline/UsageBadge";
+import { formatCallUsage } from "@/lib/usage";
 
 export function AssistantMessage({
   message, isLatest, onApproveSubmit, onOpenProvenance,
@@ -29,6 +31,7 @@ export function AssistantMessage({
 }) {
   const {
     awaitingApproval, schedule, artifacts, hoodOpen, setHoodOpen, llmError,
+    turnUsage,
   } = useApp();
   const [showSteps, setShowSteps] = useState(false);
   const latestWhatIf = isLatest
@@ -101,6 +104,11 @@ export function AssistantMessage({
                     out.push(
                       <Row key={s.step_id} color={info.color}>
                         {info.label} → {payloadAs<ToolCallPayload>(s).tool}
+                        {s.usage && (
+                          <span className="text-ink-4">
+                            {" · "}{formatCallUsage(s.usage)}
+                          </span>
+                        )}
                       </Row>,
                     );
                     i++; continue;
@@ -120,6 +128,11 @@ export function AssistantMessage({
                       out.push(
                         <Row key={s.step_id} color={info.color}>
                           {info.label}: {text}
+                          {s.usage && (
+                            <span className="text-ink-4">
+                              {" · "}{formatCallUsage(s.usage)}
+                            </span>
+                          )}
                         </Row>,
                       );
                     }
@@ -195,6 +208,12 @@ export function AssistantMessage({
               />
             );
           })()}
+        </div>
+      )}
+
+      {isLatest && turnUsage && turnUsage.calls > 0 && (
+        <div className="mt-2">
+          <TurnUsageLine usage={turnUsage} />
         </div>
       )}
 

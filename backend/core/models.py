@@ -261,10 +261,16 @@ class LLMErrorEvent(BaseModel):
 # ---------------------------------------------------------------------------
 
 class AgentUsage(BaseModel):
-    """One agent's share of a turn."""
+    """One agent's share of a turn.
+
+    `calls_missing_usage` is here so a consumer can tell "this agent used no
+    tokens" from "nobody measured this agent". Without it the two are both 0 and
+    a UI would render the second as the first.
+    """
 
     agent: str
     calls: int = 0
+    calls_missing_usage: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
     reasoning_tokens: int = 0
@@ -289,6 +295,38 @@ class TurnUsage(BaseModel):
     reasoning_tokens: int = 0
     calls_missing_usage: int = 0
     by_agent: List[AgentUsage] = []
+
+
+def summarize_usage_records(records: List[Dict[str, Any]]) -> "TurnUsage":
+    """Total a turn's model calls, and split them by agent.
+
+    Counts only what the provider reported. A call it returned no metadata for
+    contributes nothing and is counted in `calls_missing_usage`, so a non-zero
+    value there means the totals are a lower bound rather than an estimate.
+    """
+    per_agent: Dict[str, AgentUsage] = {}
+    total = TurnUsage()
+
+    for record in records:
+        agent = str(record.get("agent") or "unknown")
+        bucket = per_agent.setdefault(agent, AgentUsage(agent=agent))
+
+        total.calls += 1
+        bucket.calls += 1
+        if not record.get("reported", True):
+            total.calls_missing_usage += 1
+            bucket.calls_missing_usage += 1
+            continue
+
+        for field in ("input_tokens", "output_tokens", "reasoning_tokens"):
+            value = record.get(field)
+            if value is None:
+                continue
+            setattr(total, field, getattr(total, field) + int(value))
+            setattr(bucket, field, getattr(bucket, field) + int(value))
+
+    total.by_agent = [per_agent[name] for name in sorted(per_agent)]
+    return total
 
 
 # ---------------------------------------------------------------------------
@@ -333,3 +371,6 @@ class DemoReplayResponse(BaseModel):
     memory: WorkingMemory = Field(default_factory=WorkingMemory)
     model_selection: Optional[ModelSelection] = None
     stochastic_result: Optional[StochasticResult] = None
+    #: What the replayed turn cost. Offline it reports no tokens — the scripted
+    #: substitute has none — which is itself worth showing rather than hiding.
+    token_usage: TurnUsage = Field(default_factory=TurnUsage)

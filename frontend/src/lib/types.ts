@@ -117,6 +117,8 @@ export interface ChatMessage {
 export interface AgentUsage {
   agent: string;
   calls: number;
+  /** Lets a consumer tell "used no tokens" from "was never measured". */
+  calls_missing_usage: number;
   input_tokens: number;
   output_tokens: number;
   reasoning_tokens: number;
@@ -239,6 +241,7 @@ export interface DemoReplaySession {
   memory: import("./memory").WorkingMemory;
   model_selection?: import("./blackboard").ModelSelectionPayload | null;
   stochastic_result?: import("./blackboard").StochasticResultPayload | null;
+  token_usage?: TurnUsage;
 }
 
 export interface Brief {

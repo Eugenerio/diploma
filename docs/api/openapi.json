@@ -1,6 +1,45 @@
 {
   "components": {
     "schemas": {
+      "AgentUsage": {
+        "description": "One agent's share of a turn.\n\n`calls_missing_usage` is here so a consumer can tell \"this agent used no\ntokens\" from \"nobody measured this agent\". Without it the two are both 0 and\na UI would render the second as the first.",
+        "properties": {
+          "agent": {
+            "title": "Agent",
+            "type": "string"
+          },
+          "calls": {
+            "default": 0,
+            "title": "Calls",
+            "type": "integer"
+          },
+          "calls_missing_usage": {
+            "default": 0,
+            "title": "Calls Missing Usage",
+            "type": "integer"
+          },
+          "input_tokens": {
+            "default": 0,
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "default": 0,
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "reasoning_tokens": {
+            "default": 0,
+            "title": "Reasoning Tokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "agent"
+        ],
+        "title": "AgentUsage",
+        "type": "object"
+      },
       "Artifact": {
         "description": "One typed record on the blackboard.\n\n`triggered_by` is the previous step_id that causally produced this one;\nused by `Blackboard.chain` for provenance display and by the Explainer's\nprovenance chain rendering.",
         "properties": {
@@ -528,6 +567,9 @@
           "thread_id": {
             "title": "Thread Id",
             "type": "string"
+          },
+          "token_usage": {
+            "$ref": "#/components/schemas/TurnUsage"
           },
           "used_live_model": {
             "default": false,
@@ -1758,6 +1800,46 @@
           "agent"
         ],
         "title": "TokenUsage",
+        "type": "object"
+      },
+      "TurnUsage": {
+        "description": "What one conversational turn cost, in tokens.\n\nSummed over the model calls made *during this turn only* — the blackboard\naccumulates across the whole thread, so totalling it would count earlier\nturns again.\n\n`output_tokens` includes `reasoning_tokens`, following the provider's own\nconvention (see `core.blackboard.TokenUsage`). `calls_missing_usage` counts\ncalls the provider returned no metadata for; those contribute nothing to the\ntotals, so a non-zero value means the totals are a lower bound.",
+        "properties": {
+          "by_agent": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/AgentUsage"
+            },
+            "title": "By Agent",
+            "type": "array"
+          },
+          "calls": {
+            "default": 0,
+            "title": "Calls",
+            "type": "integer"
+          },
+          "calls_missing_usage": {
+            "default": 0,
+            "title": "Calls Missing Usage",
+            "type": "integer"
+          },
+          "input_tokens": {
+            "default": 0,
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "default": 0,
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "reasoning_tokens": {
+            "default": 0,
+            "title": "Reasoning Tokens",
+            "type": "integer"
+          }
+        },
+        "title": "TurnUsage",
         "type": "object"
       },
       "ValidationError": {

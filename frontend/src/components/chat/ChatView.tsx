@@ -59,7 +59,7 @@ export default function ChatView() {
     setModelSelection, setStochasticResult,
     setCrashResult,
     setMemory,
-    setPhase, setLlmError,
+    setPhase, setLlmError, setTurnUsage,
     budgetPln, setBudgetPln,
   } = useApp();
 
@@ -74,6 +74,8 @@ export default function ChatView() {
       setThreadId(e.thread_id);
       setProposals(e.proposals);
       setMemory(e.memory ?? null);
+      // A paused turn has already spent its tokens, so report them now.
+      setTurnUsage(e.token_usage ?? null);
       setAwaitingApproval(true);
       // Update the streaming placeholder so "thinking…" goes away and the
       // ProposalList renders beneath a short intro.
@@ -97,6 +99,7 @@ export default function ChatView() {
       setStochasticResult(e.stochastic_result ?? null);
       setCrashResult(e.crash_result ?? null);
       setMemory(e.memory ?? null);
+      setTurnUsage(e.token_usage ?? null);
       // Mirror the agent's view of budget into the TopBar badge. Backend
       // convention (modeler / scheduler / sprint_coach) is latest-wins on
       // memory.constraints, so .at(-1) of the budget-filtered list is the
@@ -141,7 +144,7 @@ export default function ChatView() {
     setRisks, setAppliedRejected, setAwaitingApproval, setProposals,
     setThreadId, setPreviewProposalId, setIsStreaming,
     setModelSelection, setStochasticResult, setCrashResult, setMemory,
-    setPhase, setLlmError, setBudgetPln, setResourceCapacities,
+    setPhase, setLlmError, setTurnUsage, setBudgetPln, setResourceCapacities,
   ]);
 
   const onSend = useCallback(async (text: string) => {
@@ -149,6 +152,7 @@ export default function ChatView() {
     clearArtifacts();
     setLlmError(null);
     setPhase(null);
+    setTurnUsage(null);
     appendMessage({ role: "user", content: text });
     appendMessage({ role: "assistant", content: "", isStreaming: true });
     setIsStreaming(true);
@@ -188,7 +192,7 @@ export default function ChatView() {
   }, [
     isStreaming, awaitingApproval, messages, tasks, schedule, resourceCapacities, people,
     threadId, brief, budgetPln, handleEvent, clearArtifacts, appendMessage,
-    updateLastMessage, setIsStreaming, setLlmError, setPhase,
+    updateLastMessage, setIsStreaming, setLlmError, setPhase, setTurnUsage,
   ]);
 
   const onApproveSubmit = useCallback(async () => {

@@ -41,11 +41,11 @@ from agents.llm import GeminiLLM, LLMError, is_llm_error_payload, llm_error_even
 from agents.state import new_initial_state
 from core.memory import WorkingMemory
 from core.models import (
-    AgentUsage,
     ChatRequest,
     ChatResumeRequest,
     LLMErrorEvent,
     TurnUsage,
+    summarize_usage_records,
 )
 
 router = APIRouter()
@@ -78,34 +78,9 @@ def _dump(x: Any) -> Any:
 
 
 def summarize_turn_usage(records: list[dict]) -> TurnUsage:
-    """Total one turn's model calls, and split them by agent.
-
-    Counts only what the provider reported. A call it returned no metadata for
-    contributes nothing and is counted in `calls_missing_usage`, so a non-zero
-    value there means the totals are a lower bound rather than an estimate.
-    """
-    per_agent: dict[str, AgentUsage] = {}
-    total = TurnUsage()
-
-    for record in records:
-        agent = str(record.get("agent") or "unknown")
-        bucket = per_agent.setdefault(agent, AgentUsage(agent=agent))
-
-        total.calls += 1
-        bucket.calls += 1
-        if not record.get("reported", True):
-            total.calls_missing_usage += 1
-            continue
-
-        for field in ("input_tokens", "output_tokens", "reasoning_tokens"):
-            value = record.get(field)
-            if value is None:
-                continue
-            setattr(total, field, getattr(total, field) + int(value))
-            setattr(bucket, field, getattr(bucket, field) + int(value))
-
-    total.by_agent = [per_agent[name] for name in sorted(per_agent)]
-    return total
+    """Total this turn's model calls. Thin alias over the shared summariser so
+    the demo route can reuse it without importing this module."""
+    return summarize_usage_records(records)
 
 
 def _run_graph_in_thread(

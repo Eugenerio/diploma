@@ -6,7 +6,7 @@ import {
 
 import type {
   Artifact, Brief, ChatMessage, Decision, DemoReplaySession, LLMErrorEvent,
-  PhaseEvent, Person, Proposal, Risk, ScheduleResult, Task,
+  PhaseEvent, Person, Proposal, Risk, ScheduleResult, Task, TurnUsage,
 } from "@/lib/types";
 import type { WorkingMemory } from "@/lib/memory";
 import type { CrashResultPayload, ModelSelectionPayload, StochasticResultPayload } from "@/lib/blackboard";
@@ -53,6 +53,9 @@ interface AppState {
 
   // Which stage of the turn the graph is in, per the latest `phase` frame
   phase: PhaseEvent | null;
+
+  // What the current turn cost, once it has finished or paused
+  turnUsage: TurnUsage | null;
 
   // Last model-provider failure of the current turn, if any
   llmError: LLMErrorEvent | null;
@@ -113,6 +116,9 @@ interface AppActions {
   // Graph phase
   setPhase: (p: PhaseEvent | null) => void;
 
+  // Token usage
+  setTurnUsage: (u: TurnUsage | null) => void;
+
   // Model-provider failures
   setLlmError: (e: LLMErrorEvent | null) => void;
 
@@ -155,6 +161,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [stochasticResult, setStochasticResult] = useState<StochasticResultPayload | null>(null);
   const [crashResult, setCrashResult] = useState<CrashResultPayload | null>(null);
   const [phase, setPhase] = useState<PhaseEvent | null>(null);
+  const [turnUsage, setTurnUsage] = useState<TurnUsage | null>(null);
   const [llmError, setLlmError] = useState<LLMErrorEvent | null>(null);
   const [hoodOpen, setHoodOpen] = useState(true);
   const [isStreaming, setIsStreaming] = useState(false);
@@ -243,6 +250,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setStochasticResult(null);
     setCrashResult(null);
     setPhase(null);
+    setTurnUsage(null);
     setLlmError(null);
     setIsStreaming(false);
   }, []);
@@ -277,6 +285,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setPreviewProposalId(null);
     setAwaitingApproval(session.awaiting_approval);
     setPhase(session.phases.at(-1) ?? null);
+    setTurnUsage(session.token_usage ?? null);
     setLlmError(null);
     setIsStreaming(false);
     setMessages([
@@ -294,7 +303,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     memory,
     modelSelection, stochasticResult,
     crashResult,
-    phase, llmError,
+    phase, turnUsage, llmError,
     hoodOpen, isStreaming, budgetPln,
     setTasks, setPeople, setResourceCapacities, setSchedule, setSchedulePreEdit,
     setRisks, setBrief, clearBrief,
@@ -304,7 +313,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setMemory, clearMemory, clearAllMemory,
     setModelSelection, clearModelSelection, setStochasticResult, clearStochasticResult,
     setCrashResult, clearCrashResult,
-    setPhase, setLlmError,
+    setPhase, setTurnUsage, setLlmError,
     setHoodOpen, setIsStreaming, setBudgetPln, applyDemoSession, resetAll,
   }), [
     userKey,
@@ -315,7 +324,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     memory,
     modelSelection, stochasticResult,
     crashResult,
-    phase, llmError,
+    phase, turnUsage, llmError,
     hoodOpen, isStreaming, budgetPln,
     clearBrief,
     appendMessage, updateLastMessage, appendArtifact, clearArtifacts,

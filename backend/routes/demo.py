@@ -29,7 +29,7 @@ from fastapi import APIRouter, HTTPException, Query
 from agents.graph import get_shared_checkpointer
 from agents.llm import FakeLLM, ToolCall
 from core.memory import WorkingMemory
-from core.models import DemoFixture, DemoReplayResponse
+from core.models import DemoFixture, DemoReplayResponse, summarize_usage_records
 from data import DEMO_RESOURCE_CAPACITIES, DEMO_TASKS
 from evaluation.session import (
     DEFAULT_FIXTURE,
@@ -150,7 +150,19 @@ def get_demo_replay(
         memory=memory or WorkingMemory(),
         model_selection=values.get("model_selection"),
         stochastic_result=values.get("stochastic_result"),
+        token_usage=summarize_usage_records(_usage_records(values)),
     )
+
+
+def _usage_records(values: dict) -> list[dict]:
+    """The usage of every model call in the replayed turn."""
+    out: list[dict] = []
+    for artifact in values.get("blackboard") or []:
+        usage = artifact.get("usage") if isinstance(artifact, dict) else getattr(artifact, "usage", None)
+        if usage is None:
+            continue
+        out.append(usage if isinstance(usage, dict) else usage.model_dump())
+    return out
 
 
 def _gate_reply(values: dict) -> str:
