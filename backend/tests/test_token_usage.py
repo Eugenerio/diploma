@@ -390,3 +390,65 @@ def test_a_turn_with_no_usage_metadata_reports_zero_totals_and_says_so():
     assert total.calls > 0
     assert total.calls_missing_usage == total.calls
     assert total.input_tokens == 0, "nothing measured, so nothing counted"
+
+
+def test_the_complete_event_carries_money_when_the_model_is_priced():
+    """End-to-end proof that a dollar figure reaches the client, not just tokens.
+
+    The other route test deliberately uses an unpriced fake model id, so it never
+    exercised the money path. This one uses the id that pricing.json actually
+    prices, which is what a real key would report.
+    """
+    from core.pricing import price_for
+
+    model = "gemini-3.5-flash-lite"
+    if price_for(model) is None:
+        pytest.skip("no price configured for the model this test needs")
+
+    script = [ToolCall(name="_final", text="x")] * 8
+    usages = [usage_metadata(input_tokens=7266, output_tokens=120, reasoning=30)] * 8
+    llm = UsageFakeLLM(script, usages, model=model)
+
+    client = TestClient(app)
+    with _override(llm):
+        with client.stream("POST", "/api/chat/stream", json={
+            "message": "plan a simple project", "history": [], "current_tasks": [],
+        }) as response:
+            events = list(_read_sse(response))
+
+    total = TurnUsage(**next(d for e, d in events if e == "complete")["token_usage"])
+    assert total.cost is not None and total.cost > 0
+    assert total.currency == "USD"
+    assert total.unpriced_models == []
+    # Per agent too, so the UI's subtotals have something to show.
+    assert any(a.cost for a in total.by_agent)
+
+    # …and on the individual artefacts the trace renders.
+    priced_artifacts = [
+        d["artifact"] for e, d in events
+        if e == "artifact" and (d["artifact"].get("usage") or {}).get("cost")
+    ]
+    assert priced_artifacts, "per-call cost must reach the client"
+    one = TokenUsage(**priced_artifacts[0]["usage"])
+    # The code rounds to 6 dp, which is well below a cent.
+    assert one.cost == round(7266 / 1e6 * 0.30 + 120 / 1e6 * 2.50, 6)
+    assert one.currency == "USD"
+
+
+def test_an_unpriced_model_reaches_the_client_with_no_money_rather_than_zero():
+    llm = UsageFakeLLM(
+        [ToolCall(name="_final", text="x")] * 8,
+        [usage_metadata(input_tokens=100, output_tokens=10)] * 8,
+        model="some-unpriced-model",
+    )
+    client = TestClient(app)
+    with _override(llm):
+        with client.stream("POST", "/api/chat/stream", json={
+            "message": "plan a simple project", "history": [], "current_tasks": [],
+        }) as response:
+            events = list(_read_sse(response))
+
+    total = TurnUsage(**next(d for e, d in events if e == "complete")["token_usage"])
+    assert total.input_tokens > 0, "tokens were measured"
+    assert total.cost is None, "but the cost is unknown, not 0.0"
+    assert total.unpriced_models == ["some-unpriced-model"]
