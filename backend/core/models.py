@@ -131,6 +131,10 @@ MutationOp = Literal[
     "add_dependency",
     "reassign",
     "split",
+    # Table edits an agent can ask for. Optimisation never needed them; a user
+    # asking in chat to rename or drop a task does.
+    "rename",
+    "delete_task",
 ]
 
 
@@ -152,7 +156,9 @@ class ScheduleDiff(BaseModel):
     tasks_changed: List[str] = []
 
 
-ProposalKind = Literal["parallelize", "crash", "rebalance", "split"]
+# "edit" is a change to the user's table asked for in chat — it goes through the
+# same approval gate as Sprint Coach's optimisations.
+ProposalKind = Literal["parallelize", "crash", "rebalance", "split", "edit"]
 
 
 class Proposal(BaseModel):
@@ -192,6 +198,10 @@ class ChatRequest(BaseModel):
     thread_id: Optional[str] = None
     brief_id: Optional[str] = None
     user_key: Optional[str] = None
+    # Ids the user removed from the task table since the last turn. The client
+    # states this outright because the server cannot tell a deletion from a
+    # list that is merely out of date — see routes/chat.py::_tombstones.
+    deleted_task_ids: List[str] = []
     # User-set crash budget in PLN. Routed straight into WorkingMemory as a
     # `budget` constraint so Sprint Coach picks it up via the existing
     # auto-injection in agents/sprint_coach.py.

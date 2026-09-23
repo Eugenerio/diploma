@@ -14,7 +14,7 @@ from typing import Any, Callable, List, Optional
 
 from core.memory import Constraint, Preference
 from core.models import (
-    Person, Proposal, Risk, ScheduleResult, Task,
+    Person, Proposal, Risk, ScheduleResult, Task, TaskMutation,
 )
 from scheduling.cpm import compute_cpm
 from scheduling.crash import compute_crash_optimization
@@ -51,6 +51,39 @@ def tool_propose_tasks(
         "task_count": len(parsed),
     }
     return result
+
+
+def tool_edit_tasks(edits: List[dict], current_tasks: Optional[List[Task]] = None) -> dict:
+    """Validate a list of table edits against the table as it stands.
+
+    Nothing is applied here: the edits become a proposal the user approves
+    first. Each edit is tried in order on a running copy, so a later edit can
+    build on an earlier one (add a task, then depend on it), and an edit that
+    would not apply is reported with its reason and left out of `_mutations`.
+    """
+    from scheduling.edits import apply_mutations
+
+    running = list(current_tasks or [])
+    kept: List[TaskMutation] = []
+    skipped: List[dict] = []
+    for raw in edits or []:
+        try:
+            m = TaskMutation(**raw)
+        except Exception as e:
+            skipped.append({"task_id": (raw or {}).get("task_id", "?"), "reason": str(e)})
+            continue
+        try:
+            r = apply_mutations(running, [m])
+        except (TypeError, ValueError) as e:
+            skipped.append({"op": m.op, "task_id": m.task_id, "reason": str(e)})
+            continue
+        if r.applied:
+            kept.append(m)
+            running = r.tasks
+        else:
+            skipped.extend({"op": op, "task_id": tid, "reason": why}
+                           for op, tid, why in r.skipped)
+    return {"accepted": len(kept), "skipped": skipped, "_mutations": kept}
 
 
 def tool_assign_people(
@@ -330,6 +363,7 @@ def tool_compute_sprints(
 
 TOOL_REGISTRY: dict[str, Callable[..., Any]] = {
     "propose_tasks": tool_propose_tasks,
+    "edit_tasks": tool_edit_tasks,
     "assign_people": tool_assign_people,
     "extract_constraints": tool_extract_constraints,
     "classify_problem": tool_classify_problem,
@@ -374,6 +408,40 @@ TOOL_SPECS: List[dict] = [
                 },
             },
             "required": ["tasks"],
+        },
+    },
+    {
+        "name": "edit_tasks",
+        "description": (
+            "Propose changes to the user's EXISTING task table. List only the "
+            "changes; rows you do not name are kept exactly as they are. The "
+            "user approves or rejects them before anything is applied. Payload "
+            "per op: add_task {name, duration, dependencies?, assigned_to?}; "
+            "rename {name}; update_duration {duration}; add_dependency {dep}; "
+            "remove_dependency {dep}; reassign {assigned_to: [person ids]}; "
+            "delete_task {}."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "edits": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "op": {"type": "string", "enum": [
+                                "add_task", "rename", "update_duration",
+                                "add_dependency", "remove_dependency",
+                                "reassign", "delete_task",
+                            ]},
+                            "task_id": {"type": "string"},
+                            "payload": {"type": "object"},
+                        },
+                        "required": ["op", "task_id"],
+                    },
+                },
+            },
+            "required": ["edits"],
         },
     },
     {

@@ -256,6 +256,41 @@ def _graph() -> Any:
                        existing_checkpointer=get_shared_checkpointer())
 
 
+def _tombstones(graph: Any, config: dict, body: ChatRequest) -> list[str]:
+    """Every id the user has deleted on this thread, minus any they brought back.
+
+    Deletions must outlive the turn that made them. The reply that named the
+    task stays in the thread's message history for good, so the model keeps
+    re-proposing it; a tombstone that expired after one turn let the task
+    return on the next edit.
+
+    Only the client's own `deleted_task_ids` create one. The checkpoint is not
+    what the browser is holding — a turn whose result never arrived leaves them
+    disagreeing — so an id merely missing from `current_tasks` means "this
+    client is out of date", never "delete it".
+
+    Sending the id back in `current_tasks` forgives it: that is what re-adding
+    the task in the table looks like from here.
+    """
+    try:
+        snapshot = graph.get_state(config=config)
+    except Exception:
+        log.warning("could not read prior state for %s", config, exc_info=True)
+        snapshot = None
+    prior = (snapshot.values if snapshot else {}) or {}
+    remembered = {str(tid) for tid in (prior.get("deleted_task_ids") or [])}
+    remembered |= {str(tid) for tid in (body.deleted_task_ids or [])}
+    alive = {_task_id(t) for t in (body.current_tasks or [])}
+    return sorted(tid for tid in remembered - alive if tid)
+
+
+def _task_id(task: Any) -> str:
+    """Task id from either a model or the dict shape the checkpointer stores."""
+    if isinstance(task, dict):
+        return str(task.get("id") or "")
+    return str(getattr(task, "id", "") or "")
+
+
 @router.post("/api/chat/stream")
 async def chat_stream(body: ChatRequest):
     graph = _graph()
@@ -271,7 +306,15 @@ async def chat_stream(body: ChatRequest):
         people=body.people,
         brief_id=body.brief_id,
         user_key=body.user_key,
+        deleted_task_ids=await asyncio.to_thread(_tombstones, graph, config, body),
     )
+
+    # A request that says nothing about the table is not a request to empty
+    # it. current_tasks defaults to [] in the schema, so without this an
+    # omitted list would overwrite the thread's plan whenever the Planner
+    # passes through. An explicit [] still means empty.
+    if "current_tasks" not in body.model_fields_set:
+        initial.pop("current_tasks", None)
 
     # If the UI sent an editable crash budget, write it into WorkingMemory as
     # the most recent budget constraint. Sprint Coach's tool wrapper picks

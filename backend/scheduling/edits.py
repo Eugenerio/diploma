@@ -109,6 +109,25 @@ def apply_mutations(tasks: List[Task], mutations: List[TaskMutation]) -> Mutatio
             current[idx] = t.model_copy(update={"dependencies": new_deps})
             result.applied.append((m.op, m.task_id))
 
+        elif m.op == "rename":
+            name = str(m.payload.get("name") or "").strip()
+            if not name:
+                result.skipped.append((m.op, m.task_id, "name must not be empty"))
+                continue
+            current[idx] = t.model_copy(update={"name": name})
+            result.applied.append((m.op, m.task_id))
+
+        elif m.op == "delete_task":
+            # Every edge into the removed task goes with it, or the topo sort
+            # would reject the whole list over one dangling dependency.
+            current[:] = [
+                x if m.task_id not in x.dependencies
+                else x.model_copy(update={
+                    "dependencies": [d for d in x.dependencies if d != m.task_id]})
+                for x in current if x.id != m.task_id
+            ]
+            result.applied.append((m.op, m.task_id))
+
         elif m.op == "reassign":
             ppl = m.payload.get("assigned_to")
             current[idx] = t.model_copy(update={"assigned_to": list(ppl) if ppl else None})

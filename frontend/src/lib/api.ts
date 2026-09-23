@@ -135,6 +135,7 @@ export interface ChatStreamBody {
   message: string;
   history: ChatMessage[];
   current_tasks: Task[];
+  deleted_task_ids?: string[];
   schedule?: ScheduleResult | null;
   resource_capacities?: Record<string, number> | null;
   people?: Person[] | null;

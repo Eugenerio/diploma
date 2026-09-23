@@ -67,7 +67,10 @@ export type MutationOp =
   | "remove_dependency"
   | "add_dependency"
   | "reassign"
-  | "split";
+  | "split"
+  // Table edits an agent can ask for, e.g. a rename or removal requested in chat.
+  | "rename"
+  | "delete_task";
 
 export interface TaskMutation {
   op: MutationOp;
@@ -87,7 +90,9 @@ export interface ImpactStats {
   critical_path_changed: boolean;
 }
 
-export type ProposalKind = "parallelize" | "crash" | "rebalance" | "split";
+// "edit" is a change to the user's table asked for in chat — it goes through the
+// same approval gate as Sprint Coach's optimisations.
+export type ProposalKind = "parallelize" | "crash" | "rebalance" | "split" | "edit";
 
 export interface Proposal {
   id: string;

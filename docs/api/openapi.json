@@ -178,6 +178,14 @@
             "title": "Current Tasks",
             "type": "array"
           },
+          "deleted_task_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Deleted Task Ids",
+            "type": "array"
+          },
           "history": {
             "default": [],
             "items": {
@@ -851,7 +859,8 @@
               "parallelize",
               "crash",
               "rebalance",
-              "split"
+              "split",
+              "edit"
             ],
             "title": "Kind",
             "type": "string"
@@ -923,7 +932,8 @@
               "parallelize",
               "crash",
               "rebalance",
-              "split"
+              "split",
+              "edit"
             ],
             "title": "Kind",
             "type": "string"
@@ -1657,7 +1667,9 @@
               "remove_dependency",
               "add_dependency",
               "reassign",
-              "split"
+              "split",
+              "rename",
+              "delete_task"
             ],
             "title": "Op",
             "type": "string"

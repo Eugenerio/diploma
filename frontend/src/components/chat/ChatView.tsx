@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useApp } from "@/context/AppContext";
 import { chatResume, chatStream } from "@/lib/api";
 import { useDragResize } from "@/hooks/useDragResize";
-import type { StreamEvent } from "@/lib/types";
+import { rebaseTasks } from "@/lib/tasks";
+import type { StreamEvent, Task } from "@/lib/types";
 import { ChatInput } from "./ChatInput";
 import { MessageList } from "./MessageList";
 import { WelcomeScreen } from "./WelcomeScreen";
@@ -26,6 +27,18 @@ import { ArtifactColumn } from "@/components/artifacts/ArtifactColumn";
 const AWAITING_APPROVAL_NOTE =
   "Paused for your approval. Decide on the proposals above (rejecting all is " +
   "fine) to carry on — starting a new message here would discard them.";
+
+/**
+ * What the server was told when a turn went out: the table and the deletions
+ * it posted. Its `complete` frame is computed from exactly this, so this is
+ * what the user's edits since then are measured against. `threadId` ties it to
+ * the thread it is running on, once the server has named one.
+ */
+interface SentTurn {
+  threadId: string | null;
+  tasks: Task[];
+  deletedTaskIds: string[];
+}
 
 export default function ChatView() {
   const [decisionLogOpen, setDecisionLogOpen] = useState(false);
@@ -50,9 +63,10 @@ export default function ChatView() {
   };
 
   const {
-    tasks, people, resourceCapacities, schedule, messages, threadId, brief,
+    tasks, deletedTaskIds, people, resourceCapacities, schedule, messages, threadId, brief,
     appendMessage, updateLastMessage, appendArtifact, clearArtifacts,
-    setTasks, setPeople, setResourceCapacities, setSchedule, setSchedulePreEdit, setRisks,
+    setTasks, forgetDeletedTaskIds,
+    setPeople, setResourceCapacities, setSchedule, setSchedulePreEdit, setRisks,
     setThreadId, setProposals, setAwaitingApproval, clearDecisions,
     getDecisionsList, setAppliedRejected, setPreviewProposalId,
     setIsStreaming, isStreaming, awaitingApproval,
@@ -63,6 +77,12 @@ export default function ChatView() {
     budgetPln, setBudgetPln,
   } = useApp();
 
+  // The table keeps taking edits while a turn runs. handleEvent is memoised,
+  // so it reads the table as it is now through a ref, not a stale closure.
+  const tasksRef = useRef(tasks);
+  useEffect(() => { tasksRef.current = tasks; }, [tasks]);
+  const sentRef = useRef<SentTurn | null>(null);
+
   const handleEvent = useCallback((e: StreamEvent) => {
     if (e.type === "artifact") {
       appendArtifact(e.artifact);
@@ -72,6 +92,7 @@ export default function ChatView() {
       });
     } else if (e.type === "awaiting_approval") {
       setThreadId(e.thread_id);
+      if (sentRef.current) sentRef.current.threadId = e.thread_id;
       setProposals(e.proposals);
       setMemory(e.memory ?? null);
       // A paused turn has already spent its tokens, so report them now.
@@ -86,7 +107,14 @@ export default function ChatView() {
       setIsStreaming(false);
     } else if (e.type === "complete") {
       setThreadId(e.thread_id);
-      setTasks(e.tasks);
+      const sent = sentRef.current;
+      sentRef.current = null;
+      // The server's list knows nothing of edits made since the turn went out;
+      // replay them on top of it rather than overwrite them.
+      setTasks(sent ? rebaseTasks(e.tasks, sent.tasks, tasksRef.current) : e.tasks);
+      // The thread now remembers the deletions this turn carried; keeping them
+      // would re-send them. Any made since have not been sent yet, so they stay.
+      if (sent) forgetDeletedTaskIds(sent.deletedTaskIds);
       setPeople(e.people);
       setSchedule(e.schedule);
       if (e.schedule) {
@@ -140,7 +168,8 @@ export default function ChatView() {
       setIsStreaming(false);
     }
   }, [
-    appendArtifact, updateLastMessage, setTasks, setPeople, setSchedule, setSchedulePreEdit,
+    appendArtifact, updateLastMessage, setTasks, forgetDeletedTaskIds,
+    setPeople, setSchedule, setSchedulePreEdit,
     setRisks, setAppliedRejected, setAwaitingApproval, setProposals,
     setThreadId, setPreviewProposalId, setIsStreaming,
     setModelSelection, setStochasticResult, setCrashResult, setMemory,
@@ -156,6 +185,7 @@ export default function ChatView() {
     appendMessage({ role: "user", content: text });
     appendMessage({ role: "assistant", content: "", isStreaming: true });
     setIsStreaming(true);
+    sentRef.current = { threadId, tasks, deletedTaskIds };
 
     try {
       let sawTerminal = false;
@@ -163,6 +193,7 @@ export default function ChatView() {
         message: text,
         history: messages,
         current_tasks: tasks,
+        deleted_task_ids: deletedTaskIds,
         schedule,
         resource_capacities: resourceCapacities,
         people,
@@ -190,7 +221,8 @@ export default function ChatView() {
       setIsStreaming(false);
     }
   }, [
-    isStreaming, awaitingApproval, messages, tasks, schedule, resourceCapacities, people,
+    isStreaming, awaitingApproval, messages, tasks, deletedTaskIds, schedule,
+    resourceCapacities, people,
     threadId, brief, budgetPln, handleEvent, clearArtifacts, appendMessage,
     updateLastMessage, setIsStreaming, setLlmError, setPhase, setTurnUsage,
   ]);
@@ -198,6 +230,13 @@ export default function ChatView() {
   const onApproveSubmit = useCallback(async () => {
     if (!threadId) return;
     const decisions = getDecisionsList();
+    // Resuming posts only the decisions: the server finishes from the table the
+    // paused turn posted, so edits made while it ran or waited are measured
+    // against that. With no such turn on this thread (a replayed demo parks
+    // its own gate), the table as it stands is what the server holds.
+    if (sentRef.current?.threadId !== threadId) {
+      sentRef.current = { threadId, tasks: tasksRef.current, deletedTaskIds: [] };
+    }
     clearArtifacts();
     setLlmError(null);
     // Fresh placeholder so "thinking…" shows while the resume stream runs,

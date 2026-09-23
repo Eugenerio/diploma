@@ -146,20 +146,26 @@ def sprint_coach_node(
 def _coach_propose(state: AgentState, *, llm: Optional[LLMProtocol] = None) -> dict[str, Any]:
     from core.blackboard import Blackboard
 
-    if not state.get("optimize_intent"):
-        log.info("[sprint_coach] no optimize_intent, skipping")
-        return {"proposals": [], "blackboard": []}
-
     # Post-approval re-entry: when apply_edits has populated `applied_proposals`
     # or `rejected_proposals`, the user has already decided — do not re-propose.
     # Only non-empty after the interrupt resume, so initial runs pass through.
+    # Checked first: it must clear every proposal, the Planner's table edits
+    # included, or the graph would route back to the gate forever.
     if state.get("applied_proposals") or state.get("rejected_proposals"):
         log.info("[sprint_coach] post-approval re-entry, skipping")
         return {"proposals": [], "blackboard": []}
 
+    # Table edits the Planner proposed this turn travel to the gate with
+    # whatever Sprint Coach adds; they are never Sprint Coach's to discard.
+    table_edits = [p for p in (state.get("proposals") or []) if p.kind == "edit"]
+
+    if not state.get("optimize_intent"):
+        log.info("[sprint_coach] no optimize_intent, skipping")
+        return {"proposals": table_edits, "blackboard": []}
+
     schedule = state.get("schedule")
     if not schedule:
-        return {"proposals": [], "blackboard": []}
+        return {"proposals": table_edits, "blackboard": []}
 
     llm = llm or GeminiLLM()
     bb = Blackboard(existing=state.get("blackboard", []))
@@ -188,8 +194,8 @@ def _coach_propose(state: AgentState, *, llm: Optional[LLMProtocol] = None) -> d
         proposals = _call_propose_with_trace(
             bb, tools["propose_edits"], _strategy_order(state), mem_budget
         )
-    if proposals:
-        updates["proposals"] = proposals
+    if proposals or table_edits:
+        updates["proposals"] = table_edits + list(proposals)
         # bb.latest("Schedule") is safe because the graph runs Scheduler before
         # Sprint Coach serially; by the time we run, the Schedule artifact is
         # already in the reduced blackboard. If the topology ever changes to

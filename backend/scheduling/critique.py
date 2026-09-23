@@ -9,6 +9,7 @@ Rule set (returns Concerns with severity + rule tag + round):
 
 from __future__ import annotations
 
+import json
 import uuid
 from typing import Optional
 
@@ -17,9 +18,12 @@ from core.models import Concern, Proposal
 
 
 def _mutation_signature(p: Proposal) -> tuple:
+    # Payloads are JSON-encoded rather than tupled: an add_task payload holds a
+    # dependency list, and a tuple containing a list cannot go into a set.
     return (p.kind, tuple(sorted(
         (m.op, m.task_id,
-         tuple(sorted(m.payload.items())) if isinstance(m.payload, dict) else ())
+         json.dumps(m.payload, sort_keys=True, default=str)
+         if isinstance(m.payload, dict) else "")
         for m in p.mutations
     )))
 

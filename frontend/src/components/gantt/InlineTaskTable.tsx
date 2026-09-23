@@ -20,7 +20,7 @@ export function InlineTaskTable({
   onRequestReplan?: () => void;
   onSend?: (text: string) => void;
 }) {
-  const { tasks, setTasks, schedule, people } = useApp();
+  const { tasks, setTasks, noteTaskDeleted, deletedTaskIds, schedule, people } = useApp();
   const criticalPath = schedule?.critical_path ?? [];
   const scheduledTasks = schedule?.tasks ?? null;
   const hasPeople = people.length > 0;
@@ -74,13 +74,20 @@ export function InlineTaskTable({
         .filter(t => t.id !== id)
         .map(t => ({ ...t, dependencies: t.dependencies.filter(d => d !== id) })),
     );
+    // Dropping it from this list is not enough: the next turn asks the Planner
+    // for the full list back, and it re-authors that from a conversation that
+    // still names this task. The deletion travels with the turn so the agent
+    // graph can refuse to re-add it.
+    noteTaskDeleted(id);
     setDirty(true);
   };
 
   const addTask = () => {
     let i = tasks.length + 1;
     let newId = `task_${i}`;
-    const taken = new Set(tasks.map(t => t.id));
+    // A deleted id is not free: reusing it would read as the deleted task
+    // coming back, and the backend forgives a deletion when the id returns.
+    const taken = new Set([...tasks.map(t => t.id), ...(deletedTaskIds ?? [])]);
     while (taken.has(newId)) { i += 1; newId = `task_${i}`; }
     setTasks([...tasks, {
       id: newId,

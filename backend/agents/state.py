@@ -113,6 +113,13 @@ class AgentState(TypedDict, total=False):
     memory_recall_intent: bool
     brief_id: Optional[str]
     user_key: Optional[str]
+    # Ids the user removed from the task table since the last turn. The
+    # Planner may not re-introduce them, whatever the model emits.
+    deleted_task_ids: list[str]
+    # The table exactly as the client posted it this turn. The Planner
+    # overwrites current_tasks, so this is what its output is reconciled
+    # against (with_user_values). Empty when the client sent no table.
+    posted_tasks: list[Task]
 
     # Blackboard — append-only typed record stream; reducer = list concat.
     # Nodes return ONLY newly-posted artifacts via bb.drained_new().
@@ -154,6 +161,105 @@ class AgentState(TypedDict, total=False):
     reply: str
 
 
+def without_deleted(tasks: list[Task], deleted_ids: set[str]) -> list[Task]:
+    """Drop deleted tasks, and any dependency edge pointing at one.
+
+    A task the user removed must not come back because a model re-listed it.
+    Leaving a dangling dependency behind would be worse than the resurrection
+    itself: validate_and_topo_sort rejects the whole list, so the Scheduler
+    would lose the plan entirely.
+    """
+    if not deleted_ids:
+        return tasks
+    kept = [t for t in tasks if t.id not in deleted_ids]
+    out: list[Task] = []
+    for t in kept:
+        if any(d in deleted_ids for d in t.dependencies):
+            t = t.model_copy(update={
+                "dependencies": [d for d in t.dependencies if d not in deleted_ids],
+            })
+        out.append(t)
+    return out
+
+
+def with_user_values(model_tasks: list[Task], posted_tasks: list[Task]) -> list[Task]:
+    """Merge the model's task list over the table the user posted, user first.
+
+    The Planner re-authors the list from a conversation that still holds the
+    old values, so on its own it quietly reverts renames, new durations and
+    changed dependencies, and drops rows the user added. The table is the
+    record:
+
+    - a row the user posted keeps the user's name, duration, dependencies and
+      assignees; the model may only fill columns the table never shows
+      (resources, skills, and a PERT estimate — unless the user changed the
+      duration it was built around, in which case it is stale and dropped);
+    - a row the user posted and the model left out is kept;
+    - a row only the model has is new work, appended after the user's rows.
+
+    With nothing posted (a first draft) the model's list stands as it is.
+    """
+    if not posted_tasks:
+        return model_tasks
+    model_by_id = {t.id: t for t in model_tasks}
+    posted_ids = {t.id for t in posted_tasks}
+    out: list[Task] = []
+    for mine in posted_tasks:
+        theirs = model_by_id.get(mine.id)
+        if theirs is None:
+            out.append(mine)
+            continue
+        fill: dict = {}
+        if not mine.resources and theirs.resources:
+            fill["resources"] = theirs.resources
+        if not mine.required_skills and theirs.required_skills:
+            fill["required_skills"] = theirs.required_skills
+        if (mine.duration_estimate is None and theirs.duration_estimate is not None
+                and mine.duration == theirs.duration):
+            fill["duration_estimate"] = theirs.duration_estimate
+        out.append(mine.model_copy(update=fill) if fill else mine)
+    out.extend(t for t in model_tasks if t.id not in posted_ids)
+    return out
+
+
+def _pruned_schedule(
+    schedule: Optional[ScheduleResult], tasks: list[Task],
+) -> Optional[ScheduleResult]:
+    """Reconcile a posted schedule with the task list posted alongside it.
+
+    The UI edits its task list without touching the schedule it is holding, so
+    a turn that follows a deletion posts a schedule that still contains the
+    deleted task. When the Scheduler writes no new schedule — a Q&A turn, say —
+    that stale copy is echoed straight back to the client.
+
+    Dropping the extra rows is not enough: every number in a schedule is
+    derived from the whole graph, so a half-pruned result reports a duration no
+    surviving row supports, and the Explainer reads it out. The timings are
+    recomputed instead, and a list that cannot be solved at all (a dependency
+    on something that no longer exists) yields no schedule rather than a wrong
+    one. Returns the schedule untouched when it already agrees with the tasks.
+    """
+    if schedule is None or not tasks:
+        return schedule
+    live = {t.id for t in tasks}
+    if all(st.id in live for st in schedule.tasks):
+        return schedule
+
+    from scheduling.cpm import compute_cpm
+
+    try:
+        scheduled, duration, critical = compute_cpm(tasks)
+    except ValueError:
+        log.warning("posted schedule is stale and the task list will not solve; dropping it")
+        return None
+    return schedule.model_copy(update={
+        "tasks": scheduled,
+        "project_duration": duration,
+        "critical_path": critical,
+        "solver": "cpm_fallback",
+    })
+
+
 def new_initial_state(
     *,
     message: str,
@@ -165,6 +271,7 @@ def new_initial_state(
     brief_id: Optional[str] = None,
     user_key: Optional[str] = None,
     memory: Optional[WorkingMemory] = None,
+    deleted_task_ids: Optional[list[str]] = None,
 ) -> AgentState:
     from core import persistence as _persistence
 
@@ -194,11 +301,13 @@ def new_initial_state(
         qa_intent=_detect_qa_intent(message, current_tasks or []),
         memory_recall_intent=_detect_memory_recall_intent(message),
         brief_id=brief_id,
+        deleted_task_ids=list(deleted_task_ids or []),
+        posted_tasks=list(current_tasks or []),
         blackboard=[],
         memory=memory if memory is not None else WorkingMemory(),
         draft_tasks=None,
         schedule_pre_edit=None,
-        schedule=schedule,
+        schedule=_pruned_schedule(schedule, current_tasks or []),
         crash_result=None,
         risks=[],
         proposals=[],

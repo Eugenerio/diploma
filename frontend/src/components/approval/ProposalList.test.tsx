@@ -11,6 +11,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ProposalList } from "./ProposalList";
 import { appStub, makeProposal } from "./appStub";
+import type { Proposal } from "@/lib/types";
 
 const state = { current: appStub() };
 
@@ -83,6 +84,39 @@ describe("per-proposal controls", () => {
     expect(screen.getByRole("button", { name: /Reject$/ })).toHaveAttribute(
       "aria-pressed", "false",
     );
+  });
+});
+
+describe("an edit proposal", () => {
+  // A change to the user's own table asked for in chat, gated like any other.
+  const edit: Proposal = {
+    ...makeProposal("P-1", { duration_delta: 2, cost_delta: 0 }),
+    kind: "edit",
+    summary: "Rename T3 and add a QA pass after it",
+    rationale: "You asked for T3 to be called Integration and for testing to follow it.",
+    mutations: [
+      { op: "rename", task_id: "T3", payload: { name: "Integration" } },
+      { op: "add_task", task_id: "T9", payload: { name: "QA pass", duration: 2, dependencies: ["T3"] } },
+    ],
+  };
+
+  it("renders its summary, rationale and effect", () => {
+    renderList({ proposals: [edit] });
+
+    expect(screen.getByTestId("proposal-card")).toHaveTextContent(
+      "P-1 · Rename T3 and add a QA pass after it",
+    );
+    expect(screen.getByText(edit.rationale)).toBeInTheDocument();
+    expect(screen.getByTestId("proposal-effect")).toHaveTextContent(
+      "If accepted: +2 days, no extra cost",
+    );
+  });
+
+  it("offers Accept and Reject like any other proposal", () => {
+    renderList({ proposals: [edit] });
+
+    expect(screen.getByRole("button", { name: /Accept/ })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /Reject$/ })).toBeEnabled();
   });
 });
 

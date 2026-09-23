@@ -112,6 +112,12 @@ def apply_edits_node(state: AgentState) -> dict[str, Any]:
 
     updates: dict[str, Any] = {
         "current_tasks": new_tasks,
+        # An approved deletion becomes a tombstone like one made in the table,
+        # so the Planner cannot quietly re-add it on a later turn.
+        "deleted_task_ids": sorted(
+            set(state.get("deleted_task_ids") or [])
+            | {m.task_id for p in accepted for m in p.mutations if m.op == "delete_task"}
+        ),
         "applied_proposals": applied_ids,
         "rejected_proposals": rejected_ids,
         "schedule_pre_edit": state.get("schedule"),

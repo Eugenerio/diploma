@@ -19,6 +19,7 @@ interface AppState {
 
   // Domain
   tasks: Task[];
+  deletedTaskIds: string[];
   people: Person[];
   resourceCapacities: Record<string, number> | null;
   schedule: ScheduleResult | null;
@@ -72,6 +73,14 @@ interface AppState {
 interface AppActions {
   // Setters
   setTasks: (t: Task[]) => void;
+  // A deletion the backend has not been told about yet. The server cannot
+  // infer one — a missing id may just mean this client is out of date — so it
+  // rides along with the next turn and is forgotten once that turn lands.
+  noteTaskDeleted: (id: string) => void;
+  // Only the ids that turn carried: a row deleted while it was running has not
+  // been sent yet and must wait for the next one.
+  forgetDeletedTaskIds: (ids: string[]) => void;
+  clearDeletedTaskIds: () => void;
   setPeople: (p: Person[]) => void;
   setResourceCapacities: (c: Record<string, number> | null) => void;
   setSchedule: (s: ScheduleResult | null) => void;
@@ -141,6 +150,7 @@ const AppContext = createContext<(AppState & AppActions) | null>(null);
 export function AppProvider({ children }: { children: ReactNode }) {
   const [userKey] = useState<string>(() => getUserKey());
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [deletedTaskIds, setDeletedTaskIds] = useState<string[]>([]);
   const [people, setPeople] = useState<Person[]>([]);
   const [resourceCapacities, setResourceCapacities] = useState<Record<string, number> | null>(null);
   const [schedule, setSchedule] = useState<ScheduleResult | null>(null);
@@ -195,6 +205,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const noteTaskDeleted = useCallback((id: string) => {
+    setDeletedTaskIds(prev => prev.includes(id) ? prev : [...prev, id]);
+  }, []);
+  const forgetDeletedTaskIds = useCallback((ids: string[]) => {
+    setDeletedTaskIds(prev => {
+      const kept = prev.filter(id => !ids.includes(id));
+      return kept.length === prev.length ? prev : kept;
+    });
+  }, []);
+  const clearDeletedTaskIds = useCallback(() => setDeletedTaskIds([]), []);
+
   const appendArtifact = useCallback((a: Artifact) => setArtifacts(prev => [...prev, a]), []);
   const clearArtifacts = useCallback(() => setArtifacts([]), []);
 
@@ -230,6 +251,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const resetAll = useCallback(() => {
     setTasks([]);
+    setDeletedTaskIds([]);
     setPeople([]);
     setResourceCapacities(null);
     setSchedule(null);
@@ -263,6 +285,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
    */
   const applyDemoSession = useCallback((session: DemoReplaySession) => {
     setTasks(session.tasks);
+    // A replayed session starts clean: deletions from the table it replaces
+    // belong to another thread and must not ride along with its next turn.
+    setDeletedTaskIds([]);
     setPeople(session.people);
     setResourceCapacities(
       Object.keys(session.resource_capacities || {}).length
@@ -296,7 +321,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({
     userKey,
-    tasks, people, resourceCapacities, schedule, schedulePreEdit, risks, brief,
+    tasks, deletedTaskIds, people, resourceCapacities, schedule, schedulePreEdit, risks, brief,
     messages, artifacts,
     threadId, awaitingApproval, proposals, decisions, previewProposalId,
     appliedProposalIds, rejectedProposalIds,
@@ -305,7 +330,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     crashResult,
     phase, turnUsage, llmError,
     hoodOpen, isStreaming, budgetPln,
-    setTasks, setPeople, setResourceCapacities, setSchedule, setSchedulePreEdit,
+    setTasks, noteTaskDeleted, forgetDeletedTaskIds, clearDeletedTaskIds,
+    setPeople, setResourceCapacities, setSchedule, setSchedulePreEdit,
     setRisks, setBrief, clearBrief,
     appendMessage, updateLastMessage, appendArtifact, clearArtifacts,
     setThreadId, setAwaitingApproval, setProposals, toggleDecision,
@@ -317,7 +343,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setHoodOpen, setIsStreaming, setBudgetPln, applyDemoSession, resetAll,
   }), [
     userKey,
-    tasks, people, resourceCapacities, schedule, schedulePreEdit, risks, brief,
+    tasks, deletedTaskIds, people, resourceCapacities, schedule, schedulePreEdit, risks, brief,
     messages, artifacts,
     threadId, awaitingApproval, proposals, decisions, previewProposalId,
     appliedProposalIds, rejectedProposalIds,
@@ -326,7 +352,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     crashResult,
     phase, turnUsage, llmError,
     hoodOpen, isStreaming, budgetPln,
-    clearBrief,
+    clearBrief, noteTaskDeleted, forgetDeletedTaskIds, clearDeletedTaskIds,
     appendMessage, updateLastMessage, appendArtifact, clearArtifacts,
     toggleDecision,
     clearDecisions, getDecisionsList, setAppliedRejected,
